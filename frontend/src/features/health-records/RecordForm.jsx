@@ -1,5 +1,5 @@
-import { Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Check } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'

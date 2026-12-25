@@ -1,4 +1,4 @@
-import { HeartPulse } from 'lucide-react'
+import { HeartPulse } from '../common/icons.js'
 
 export default function Brand() {
   return (

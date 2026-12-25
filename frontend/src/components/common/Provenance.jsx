@@ -1,4 +1,4 @@
-import { Info, ShieldCheck } from 'lucide-react'
+import { Info, ShieldCheck } from './icons.js'
 const SOURCES = {
   user: 'Added by you',
   doctor: 'Added by a doctor',

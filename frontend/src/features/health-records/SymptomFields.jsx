@@ -1,4 +1,4 @@
-import { Plus, X } from 'lucide-react'
+import { Plus, X } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { SYMPTOM_FIELDS } from './record-types.js'

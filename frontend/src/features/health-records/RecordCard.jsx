@@ -1,5 +1,5 @@
-import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { Pencil, Trash2 } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import Provenance from '../../components/common/Provenance.jsx'

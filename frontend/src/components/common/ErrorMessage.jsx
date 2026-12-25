@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react'
+import { CircleAlert } from './icons.js'
 
 export default function ErrorMessage({ children }) {
   return (

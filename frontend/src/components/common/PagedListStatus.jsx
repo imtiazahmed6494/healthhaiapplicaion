@@ -1,4 +1,4 @@
-import { RotateCw } from 'lucide-react'
+import { RotateCw } from './icons.js'
 import Button from './Button.jsx'
 import ErrorMessage from './ErrorMessage.jsx'
 

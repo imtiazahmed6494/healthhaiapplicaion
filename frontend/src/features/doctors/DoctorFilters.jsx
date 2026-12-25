@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { Search } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import TextField from '../../components/common/TextField.jsx'
 

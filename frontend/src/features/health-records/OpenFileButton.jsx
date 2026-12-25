@@ -1,4 +1,4 @@
-import { FolderOpen } from 'lucide-react'
+import { FolderOpen } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { getReportFile } from '../../services/health-service.js'

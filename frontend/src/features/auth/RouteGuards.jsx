@@ -1,5 +1,5 @@
-import { RotateCw } from 'lucide-react'
 import { Navigate, Outlet, useLocation } from 'react-router'
+import { RotateCw } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
 
