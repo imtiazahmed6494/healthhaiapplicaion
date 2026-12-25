@@ -5,10 +5,11 @@ import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { today } from '../../utils/dates.js'
+import { newKey } from '../../utils/keys.js'
 import SymptomFields from './SymptomFields.jsx'
 
 const withKeys = (symptoms = []) =>
-  symptoms.map((symptom) => ({ ...symptom, key: crypto.randomUUID() }))
+  symptoms.map((symptom) => ({ ...symptom, key: newKey() }))
 
 function readForm(form, fields) {
   const data = new FormData(form)

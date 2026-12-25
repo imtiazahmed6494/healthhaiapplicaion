@@ -1,6 +1,7 @@
 import { Plus, X } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import TextField from '../../components/common/TextField.jsx'
+import { newKey } from '../../utils/keys.js'
 import { SYMPTOM_FIELDS } from './record-types.js'
 
 const MAX_SYMPTOMS = 20
@@ -48,7 +49,7 @@ export default function SymptomFields({ symptoms, onChange, error }) {
         <Button
           variant="secondary"
           icon={Plus}
-          onClick={() => onChange([...symptoms, { ...NEW_SYMPTOM, key: crypto.randomUUID() }])}
+          onClick={() => onChange([...symptoms, { ...NEW_SYMPTOM, key: newKey() }])}
         >
           Add a symptom
         </Button>
