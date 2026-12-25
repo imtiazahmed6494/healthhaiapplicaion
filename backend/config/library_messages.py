@@ -11,6 +11,7 @@ _("This field may not be blank.")
 _("This field may not be null.")
 _("This list may not be empty.")
 _("This field must be unique.")
+# The Bangla leaves the English names out. xgettext:no-python-format
 _("%(model_name)s with this %(field_label)s already exists.")
 _("Enter a valid email address.")
 _("Ensure this field has no more than {max_length} characters.")
@@ -32,6 +33,7 @@ _("You do not have permission to perform this action.")
 _("Request was throttled.")
 _("This password is too common.")
 _("This password is entirely numeric.")
+# The Bangla leaves the English names out. xgettext:no-python-format
 _("The password is too similar to the %(verbose_name)s.")
 ngettext_lazy(
     "This password is too short. It must contain at least %d character.",

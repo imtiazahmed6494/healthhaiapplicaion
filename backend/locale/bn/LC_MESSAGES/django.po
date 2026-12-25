@@ -132,8 +132,7 @@ msgstr "তালিকাটি ফাঁকা রাখা যাবে ন�
 msgid "This field must be unique."
 msgstr "এটি আগে থেকেই আছে।"
 
-#, fuzzy, python-format
-#| msgid "%(model_name)s with this %(field_label)s already exists."
+#, no-python-format
 msgid "%(model_name)s with this %(field_label)s already exists."
 msgstr "এটি আগে থেকেই আছে।"
 
@@ -160,10 +159,9 @@ msgstr "সময়টি সঠিকভাবে লেখা হয়নি
 msgid "\"{input}\" is not a valid choice."
 msgstr "“{input}” বেছে নেওয়া যাবে না।"
 
-#, fuzzy, python-brace-format
-#| msgid "Object with {slug_name}={value} does not exist."
+#, python-brace-format
 msgid "Object with {slug_name}={value} does not exist."
-msgstr "“{value}” পাওয়া যায়নি।"
+msgstr "“{value}” ({slug_name}) পাওয়া যায়নি।"
 
 msgid "Must be a valid UUID."
 msgstr "আইডিটি সঠিক নয়।"
@@ -206,8 +204,7 @@ msgstr "পাসওয়ার্ডটি খুব সহজে অনুম
 msgid "This password is entirely numeric."
 msgstr "পাসওয়ার্ডে শুধু সংখ্যা আছে। অক্ষরও দিন।"
 
-#, fuzzy, python-format
-#| msgid "The password is too similar to the %(verbose_name)s."
+#, no-python-format
 msgid "The password is too similar to the %(verbose_name)s."
 msgstr "পাসওয়ার্ডটি আপনার ইমেইলের সঙ্গে খুব বেশি মিলে যায়।"
 
