@@ -127,9 +127,10 @@ The assistant needs a Gemini API key. Create one at <https://aistudio.google.com
 LLM_PROVIDER=gemini
 LLM_API_KEY=paste-your-key-here
 LLM_MODEL=gemini-3.8-flash
+LLM_FALLBACK_MODEL=gemini-3.5-flash-lite
 ```
 
-Never commit or share the key. Without one, the assistant only answers messages that match a warning
+The fallback model answers when the main one is busy. Never commit or share the key. Without one, the assistant only answers messages that match a warning
 sign. Messages go to Google, so use invented details only.
 
 ### 4. Frontend

@@ -5,7 +5,7 @@ from django.utils import timezone
 
 from ai_engine import orchestrator
 from ai_engine.llm.base import LLMMessage, Role
-from ai_engine.llm.factory import get_provider
+from ai_engine.llm.factory import get_providers
 from ai_engine.safety.engine import SafetyResult, Urgency
 from ai_engine.tools.catalogue import registry
 from apps.accounts.models import User
@@ -44,7 +44,7 @@ def ask_assistant(
         message=text,
         history=_history(conversation) if conversation else [],
         language=language,
-        provider=get_provider(),
+        providers=get_providers(),
         registry=registry,
     )
     return _save_exchange(

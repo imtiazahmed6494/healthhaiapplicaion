@@ -26,7 +26,11 @@ class FakeProvider(BaseLLMProvider):
         self.requests: list[tuple[str, list[LLMMessage], list[ToolSpec]]] = []
 
     def generate(
-        self, system: str, messages: list[LLMMessage], tools: list[ToolSpec]
+        self,
+        system: str,
+        messages: list[LLMMessage],
+        tools: list[ToolSpec],
+        timeout_seconds: float,
     ) -> LLMResponse:
         self.requests.append((system, list(messages), list(tools)))
         # The last response repeats, which imitates a model that never stops calling tools.

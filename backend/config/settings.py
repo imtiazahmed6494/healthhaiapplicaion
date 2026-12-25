@@ -138,7 +138,8 @@ DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default="SwasthoBondhu AI <no
 LLM_PROVIDER = env.str("LLM_PROVIDER", default="gemini")
 LLM_API_KEY = env.str("LLM_API_KEY", default="").strip()
 LLM_MODEL = env.str("LLM_MODEL", default="").strip()
-LLM_TIMEOUT_SECONDS = 20  # for one request to the provider
+# Used when LLM_MODEL is busy or too slow. Leave empty for none.
+LLM_FALLBACK_MODEL = env.str("LLM_FALLBACK_MODEL", default="").strip()
 
 # Cookies travel over HTTPS only, except in local development.
 REFRESH_COOKIE_SECURE = not DEBUG

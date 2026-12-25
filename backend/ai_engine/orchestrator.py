@@ -13,11 +13,15 @@ from ai_engine import prompts
 from ai_engine.llm.base import (
     BaseLLMProvider,
     FinishReason,
+    LLMError,
     LLMMessage,
+    LLMOverloaded,
+    LLMRateLimited,
     LLMResponse,
     LLMUnavailable,
     Role,
     ToolResult,
+    ToolSpec,
 )
 from ai_engine.tools.registry import ToolRegistry
 from ai_engine.validators.output_validator import find_problem
@@ -26,7 +30,13 @@ logger = logging.getLogger(__name__)
 
 MAX_ROUNDS = 4  # requests to the model for one message
 MAX_TOOL_CALLS = 6  # for one message, across all rounds
-DEADLINE_SECONDS = 40  # no new request to the model after this
+
+# Time limits for one message, in seconds. The browser waits 70.
+TOTAL_SECONDS = 60
+MAIN_MODEL_SECONDS = 30  # when there is a fallback model to leave time for
+REQUEST_SECONDS = 25
+MIN_REQUEST_SECONDS = 10  # not worth starting a request with less time than this
+RETRY_DELAY_SECONDS = 1
 
 
 @dataclass(frozen=True)
@@ -47,24 +57,62 @@ def answer(
     message: str,
     history: list[LLMMessage],
     language: str,
-    provider: BaseLLMProvider,
+    providers: list[BaseLLMProvider],
     registry: ToolRegistry,
 ) -> Answer:
-    """Answers one message. Raises LLMError if the provider fails or never finishes."""
+    """Answers one message with the first provider that works. Raises LLMError if none does.
+
+    Another model starts the message again from the beginning. That is safe because no tool
+    writes anything, and one model cannot use the hidden reasoning data of another.
+    """
+    started = time.monotonic()
+    first_error: LLMError | None = None
+    for index, provider in enumerate(providers):
+        is_last = index == len(providers) - 1
+        try:
+            return _answer_with(
+                provider,
+                started + (TOTAL_SECONDS if is_last else MAIN_MODEL_SECONDS),
+                user=user,
+                message=message,
+                history=history,
+                language=language,
+                registry=registry,
+            )
+        except (LLMUnavailable, LLMRateLimited) as error:
+            first_error = first_error or error
+            if not is_last:
+                logger.warning("AI model failed, trying the fallback: %s", error)
+        except LLMError as error:
+            # A wrong key or model name. For the fallback, the first problem says more.
+            if first_error is None:
+                raise
+            logger.warning("AI fallback model is not usable: %s", error)
+    raise first_error or LLMUnavailable("no provider")
+
+
+def _answer_with(
+    provider: BaseLLMProvider,
+    deadline: float,
+    *,
+    user: Any,
+    message: str,
+    history: list[LLMMessage],
+    language: str,
+    registry: ToolRegistry,
+) -> Answer:
+    """Runs the loop between one model and the tools."""
     system = prompts.system_prompt(language, timezone.localdate())
     messages = [*history, LLMMessage(Role.USER, message)]
     tools_used: list[str] = []
     proposal = None
     calls_left = MAX_TOOL_CALLS
     input_tokens = output_tokens = 0
-    started = time.monotonic()
 
     for round_number in range(1, MAX_ROUNDS + 1):
-        if time.monotonic() - started > DEADLINE_SECONDS:
-            raise LLMUnavailable("deadline reached")
         # Without tools, the last round has to produce an answer.
         tools = registry.specs if round_number < MAX_ROUNDS and calls_left > 0 else []
-        response = provider.generate(system, messages, tools)
+        response = _generate(provider, deadline, system, messages, tools)
         input_tokens += response.input_tokens
         output_tokens += response.output_tokens
 
@@ -97,6 +145,28 @@ def answer(
             LLMMessage(Role.TOOL, tool_results=results),
         ]
     raise LLMUnavailable("no answer within the round limit")
+
+
+def _generate(
+    provider: BaseLLMProvider,
+    deadline: float,
+    system: str,
+    messages: list[LLMMessage],
+    tools: list[ToolSpec],
+) -> LLMResponse:
+    """Sends one request within the time left, and once more if the provider was busy."""
+
+    def attempt() -> LLMResponse:
+        remaining = deadline - time.monotonic()
+        if remaining < MIN_REQUEST_SECONDS:
+            raise LLMUnavailable("deadline reached")
+        return provider.generate(system, messages, tools, min(REQUEST_SECONDS, remaining))
+
+    try:
+        return attempt()
+    except LLMOverloaded:
+        time.sleep(RETRY_DELAY_SECONDS)
+        return attempt()
 
 
 def _check(response: LLMResponse, language: str) -> tuple[str, bool]:
