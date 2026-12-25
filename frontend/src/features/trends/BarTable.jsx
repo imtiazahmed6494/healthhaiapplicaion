@@ -27,7 +27,7 @@ export default function BarTable({ caption, labelHeading, countHeading, rows }) 
                 {row.count > 0 && (
                   <div
                     aria-hidden="true"
-                    className="h-4 rounded-r-sm bg-primary"
+                    className="h-5 rounded-r-md bg-linear-to-r from-primary to-[#2b8fa6]"
                     style={{ width: `${(row.count / highest) * 85}%` }}
                   />
                 )}

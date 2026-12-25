@@ -1,6 +1,13 @@
 import { Outlet } from 'react-router'
+import { Bell, ClipboardList, Stethoscope } from '../common/icons.js'
 import SafetyNotice from '../common/SafetyNotice.jsx'
 import Brand from './Brand.jsx'
+
+const FEATURES = [
+  [ClipboardList, 'Conditions, medicines and reports together'],
+  [Bell, 'Reminders for each day'],
+  [Stethoscope, 'A doctor directory you can search'],
+]
 
 export default function AuthLayout() {
   return (
@@ -16,6 +23,16 @@ export default function AuthLayout() {
           <p className="mt-4 max-w-sm text-lg leading-relaxed text-muted">
             A companion for keeping your health information in one place.
           </p>
+          <ul className="mt-8 space-y-4">
+            {FEATURES.map(([Icon, text]) => (
+              <li key={text} className="flex items-center gap-4">
+                <span className="glass grid size-11 shrink-0 place-items-center rounded-xl text-primary">
+                  <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
         </div>
         <SafetyNotice className="hidden max-w-md text-muted lg:block" />
       </header>

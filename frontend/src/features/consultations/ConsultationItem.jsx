@@ -27,7 +27,15 @@ export default function ConsultationItem({ consultation, onChange }) {
   return (
     <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0 space-y-1 break-words">
-        <p className="text-sm font-medium text-primary">{STATUSES[requestStatus]}</p>
+        <p
+          className={`mb-2 w-fit rounded-lg px-2.5 py-1 text-sm font-medium ${
+            CANCELLABLE.includes(requestStatus)
+              ? 'bg-primary-soft text-primary-dark'
+              : 'bg-slate-200/70 text-ink'
+          }`}
+        >
+          {STATUSES[requestStatus]}
+        </p>
         <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
           {doctor.name}
         </Link>

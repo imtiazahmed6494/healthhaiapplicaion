@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { Link } from 'react-router'
+import { Stethoscope } from '../../components/common/icons.js'
 import PagedListStatus from '../../components/common/PagedListStatus.jsx'
 import { usePagedList } from '../../hooks/usePagedList.js'
 import { searchDoctors } from '../../services/doctor-service.js'
@@ -23,14 +24,19 @@ export default function DoctorResults({ search, specialty, city }) {
       )}
       <ul className="mt-4 grid gap-4 xl:grid-cols-2">
         {list.items.map((doctor) => (
-          <li key={doctor.id} className="card break-words sm:p-6">
-            <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
-              {doctor.name}
-            </Link>
-            <p className="mt-1 mb-4 text-muted">
-              {doctor.specialty.name}, {doctor.facility}, {doctor.city}
-            </p>
-            <DirectoryStatus status={doctor.verification_status} />
+          <li key={doctor.id} className="card flex gap-4 sm:p-6">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+              <Stethoscope aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
+            </span>
+            <div className="min-w-0 break-words">
+              <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
+                {doctor.name}
+              </Link>
+              <p className="mt-1 mb-4 text-muted">
+                {doctor.specialty.name}, {doctor.facility}, {doctor.city}
+              </p>
+              <DirectoryStatus status={doctor.verification_status} />
+            </div>
           </li>
         ))}
       </ul>
