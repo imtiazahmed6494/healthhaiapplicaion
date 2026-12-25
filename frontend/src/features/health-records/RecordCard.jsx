@@ -5,6 +5,7 @@ import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import Provenance from '../../components/common/Provenance.jsx'
 import { describeError } from '../../services/api-errors.js'
 import OpenFileButton from './OpenFileButton.jsx'
+import { t } from '../../i18n/index.js'
 
 export default function RecordCard({ recordType, record, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false)
@@ -41,30 +42,37 @@ export default function RecordCard({ recordType, record, onEdit, onDelete }) {
       </div>
       {confirming ? (
         <div className="shrink-0 space-y-2">
-          <p>Delete this {recordType.singular}? This cannot be undone.</p>
+          <p>
+            {t('Delete this {item}? This cannot be undone.', { item: t(recordType.singular) })}
+          </p>
           {error && <ErrorMessage>{error}</ErrorMessage>}
           <div className="flex gap-3">
             <Button variant="danger" onClick={handleDelete} disabled={pending} autoFocus>
-              {pending ? 'Deleting…' : 'Delete'}
+              {pending ? t('Deleting…') : t('Delete')}
             </Button>
             <Button variant="secondary" onClick={() => setConfirming(false)} disabled={pending}>
-              Keep it
+              {t('Keep it')}
             </Button>
           </div>
         </div>
       ) : (
         <div className="flex shrink-0 flex-wrap items-start gap-3">
           {recordType.hasFile && <OpenFileButton report={record} />}
-          <Button variant="secondary" icon={Pencil} aria-label={`Edit ${name}`} onClick={onEdit}>
-            Edit
+          <Button
+            variant="secondary"
+            icon={Pencil}
+            aria-label={t('Edit {item}', { item: name })}
+            onClick={onEdit}
+          >
+            {t('Edit')}
           </Button>
           <Button
             variant="secondary"
             icon={Trash2}
-            aria-label={`Delete ${name}`}
+            aria-label={t('Delete {item}', { item: name })}
             onClick={() => setConfirming(true)}
           >
-            Delete
+            {t('Delete')}
           </Button>
         </div>
       )}

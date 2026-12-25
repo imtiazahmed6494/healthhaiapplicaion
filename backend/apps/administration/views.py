@@ -7,6 +7,7 @@ from django.contrib.admin.models import ADDITION, CHANGE, DELETION
 from django.db import transaction
 from django.db.models import ProtectedError, QuerySet
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -29,10 +30,10 @@ from .serializers import (
     AccountSerializer,
     AnswerSerializer,
     DirectoryDoctorSerializer,
+    DirectorySearchSerializer,
     DirectorySpecialtySerializer,
     RequestFilterSerializer,
     RequestSerializer,
-    SearchSerializer,
 )
 
 Status = Consultation.Status
@@ -77,7 +78,7 @@ class AccountViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         user = self.get_object()
         if user.is_staff:
             # Also stops administrators from locking themselves out.
-            raise ValidationError({"detail": "Administrator accounts cannot be changed here."})
+            raise ValidationError({"detail": _("Administrator accounts cannot be changed here.")})
         serializer = self.get_serializer(user, data=request.data)
         serializer.is_valid(raise_exception=True)
         user.is_active = serializer.validated_data["is_active"]
@@ -116,7 +117,7 @@ class RequestViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         ).update(request_status=answer, updated_at=timezone.now())
         if not answered:
             raise ValidationError(
-                {"detail": "This request has changed. Reload the page to see its current status."}
+                {"detail": _("This request has changed. Reload the page to see its current status.")}
             )
         record(request.user, CHANGE, consultation, answer.label)
         consultation.refresh_from_db()
@@ -150,12 +151,12 @@ class DirectoryViewSet(viewsets.ModelViewSet):
 class DoctorViewSet(DirectoryViewSet):
     serializer_class = DirectoryDoctorSerializer
     queryset = Doctor.objects.select_related("specialty")
-    in_use_message = "This doctor has consultation requests, so the entry cannot be deleted."
+    in_use_message = _("This doctor has consultation requests, so the entry cannot be deleted.")
 
     def filter_queryset(self, queryset: QuerySet[Doctor]) -> QuerySet[Doctor]:
         if self.action != "list":
             return queryset
-        filters = SearchSerializer(data=self.request.query_params)
+        filters = DirectorySearchSerializer(data=self.request.query_params)
         filters.is_valid(raise_exception=True)
         return search_doctors(**filters.validated_data)
 
@@ -163,4 +164,4 @@ class DoctorViewSet(DirectoryViewSet):
 class SpecialtyViewSet(DirectoryViewSet):
     serializer_class = DirectorySpecialtySerializer
     queryset = Specialty.objects.all()
-    in_use_message = "Doctors are listed under this specialty, so it cannot be deleted."
+    in_use_message = _("Doctors are listed under this specialty, so it cannot be deleted.")

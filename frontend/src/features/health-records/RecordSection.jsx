@@ -16,6 +16,7 @@ import FormPanel from './FormPanel.jsx'
 import RecordCard from './RecordCard.jsx'
 import RecordForm from './RecordForm.jsx'
 import { ICONS } from './record-icons.js'
+import { t } from '../../i18n/index.js'
 
 const NEW = 'new'
 
@@ -50,7 +51,7 @@ export default function RecordSection({ recordType, filters }) {
     <section aria-labelledby="record-section">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <SectionTitle id="record-section" ref={headingRef} tabIndex={-1} icon={ICONS[type]}>
-          {title}
+          {t(title)}
         </SectionTitle>
         {editing !== NEW && (
           <Button
@@ -58,12 +59,16 @@ export default function RecordSection({ recordType, filters }) {
             onClick={() => openForm(NEW)}
             className="shrink-0 max-lg:fixed max-lg:right-4 max-lg:bottom-[calc(var(--tab-bar-space)+1rem)] max-lg:z-10 max-lg:min-h-14 max-lg:rounded-full max-lg:px-5 max-lg:shadow-lg"
           >
-            Add {singular}
+            {t('Add {item}', { item: t(singular) })}
           </Button>
         )}
       </div>
       {editing === NEW && (
-        <FormPanel title={`Add ${singular}`} inlineClass="lg:card lg:mb-6" onClose={closeForm}>
+        <FormPanel 
+          title={t('Add {item}', { item: t(singular) })}
+          inlineClass="lg:card lg:mb-6"
+          onClose={closeForm}
+        >
           <RecordForm
             recordType={recordType}
             onSave={(values) => finish(createRecord(type, values))}
@@ -72,13 +77,17 @@ export default function RecordSection({ recordType, filters }) {
         </FormPanel>
       )}
       {list.status === 'ready' && list.count === 0 && editing !== NEW && (
-        <EmptyState icon={ICONS[type]}>{recordType.empty}</EmptyState>
+        <EmptyState icon={ICONS[type]}>{t(recordType.empty)}</EmptyState>
       )}
       <ul className="card-list">
         {list.items.map((record) => (
           <li key={record.id}>
             {editing === record.id ? (
-              <FormPanel title={`Edit ${singular}`} inlineClass="lg:py-6" onClose={closeForm}>
+              <FormPanel 
+                title={t('Edit {item}', { item: t(singular) })}
+                inlineClass="lg:py-6"
+                onClose={closeForm}
+              >
                 <RecordForm
                   recordType={recordType}
                   record={record}

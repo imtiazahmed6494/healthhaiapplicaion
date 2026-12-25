@@ -1,0 +1,209 @@
+#
+msgid ""
+msgstr ""
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Reset your SwasthoBondhu AI password"
+msgstr "আপনার স্বাস্থ্যবন্ধু AI পাসওয়ার্ড রিসেট করুন"
+
+#, python-brace-format
+msgid ""
+"Someone asked to reset the SwasthoBondhu AI password for this email address.\n"
+"\n"
+"To choose a new password, open this link within {minutes} minutes:\n"
+"\n"
+"{link}\n"
+"\n"
+"If this was not you, ignore this email. Your password has not changed.\n"
+msgstr ""
+"কেউ এই ইমেইল ঠিকানার স্বাস্থ্যবন্ধু AI পাসওয়ার্ড রিসেট করতে চেয়েছেন।\n"
+"\n"
+"নতুন পাসওয়ার্ড ঠিক করতে {minutes} মিনিটের মধ্যে এই লিংকটি খুলুন:\n"
+"\n"
+"{link}\n"
+"\n"
+"আপনি না চেয়ে থাকলে এই ইমেইল উপেক্ষা করুন। আপনার পাসওয়ার্ড বদলায়নি।\n"
+
+msgid "An account with this email already exists."
+msgstr "এই ইমেইলে আগে থেকেই একটি অ্যাকাউন্ট আছে।"
+
+msgid "Email or password is incorrect."
+msgstr "ইমেইল বা পাসওয়ার্ড সঠিক নয়।"
+
+msgid "This password is incorrect."
+msgstr "পাসওয়ার্ডটি সঠিক নয়।"
+
+msgid "This link is not valid or has expired. Ask for a new one."
+msgstr "লিংকটি সঠিক নয় বা এর মেয়াদ শেষ। নতুন লিংক চান।"
+
+msgid "Please sign in."
+msgstr "লগ ইন করুন।"
+
+msgid "Administrator accounts cannot be changed here."
+msgstr "অ্যাডমিন অ্যাকাউন্ট এখানে পরিবর্তন করা যায় না।"
+
+msgid "This request has changed. Reload the page to see its current status."
+msgstr "অনুরোধটির অবস্থা বদলে গেছে। এখনকার অবস্থা দেখতে পেজটি আবার লোড করুন।"
+
+msgid "This doctor has consultation requests, so the entry cannot be deleted."
+msgstr "এই ডাক্তারের কাছে পরামর্শের অনুরোধ আছে, তাই মুছে ফেলা যাবে না।"
+
+msgid "Doctors are listed under this specialty, so it cannot be deleted."
+msgstr "এই বিভাগে ডাক্তার আছেন, তাই বিভাগটি মুছে ফেলা যাবে না।"
+
+msgid "This date is in the future."
+msgstr "তারিখটি এখনও আসেনি।"
+
+msgid "The end date is before the start date."
+msgstr "শেষের তারিখ শুরুর তারিখের আগে।"
+
+msgid ""
+"The administrators of this app may read this request, including my email "
+"address and message, to arrange the consultation. My health records are not "
+"shared."
+msgstr ""
+"পরামর্শের ব্যবস্থা করতে এই অ্যাপের অ্যাডমিনরা আমার ইমেইল ঠিকানা ও বার্তাসহ "
+"এই অনুরোধটি পড়তে পারবেন। আমার স্বাস্থ্য রেকর্ড কাউকে দেখানো হবে না।"
+
+msgid "You need to agree before sending a request."
+msgstr "অনুরোধ পাঠানোর আগে সম্মতি দিতে হবে।"
+
+msgid "This date is in the past."
+msgstr "তারিখটি পার হয়ে গেছে।"
+
+msgid "You already have an open request for this doctor."
+msgstr "এই ডাক্তারের কাছে আপনার একটি অনুরোধ আগে থেকেই আছে।"
+
+msgid "This request can no longer be cancelled."
+msgstr "অনুরোধটি এখন আর বাতিল করা যাবে না।"
+
+msgid "This chat is full. Start a new one."
+msgstr "এই চ্যাটে আর জায়গা নেই। নতুন চ্যাট শুরু করুন।"
+
+msgid "The AI assistant is not set up on this server."
+msgstr "এই সার্ভারে AI সহকারী চালু করা হয়নি।"
+
+msgid "The AI service has reached its limit for now. Try again later."
+msgstr "AI সেবাটির সীমা আপাতত শেষ। পরে আবার চেষ্টা করুন।"
+
+msgid "The AI service did not answer. Try again in a moment."
+msgstr "AI সেবাটি উত্তর দেয়নি। একটু পরে আবার চেষ্টা করুন।"
+
+msgid "This message has nothing to save."
+msgstr "এই বার্তায় সংরক্ষণ করার মতো কিছু নেই।"
+
+msgid "This is already in your records."
+msgstr "এটি আগে থেকেই আপনার রেকর্ডে আছে।"
+
+msgid "This date is too early."
+msgstr "তারিখটি অনেক আগের।"
+
+#, python-brace-format
+msgid "The file is larger than {limit} MB."
+msgstr "ফাইলটি {limit} এমবির চেয়ে বড়।"
+
+msgid "Choose a PDF, PNG or JPEG file."
+msgstr "PDF, PNG বা JPEG ফাইল বেছে নিন।"
+
+#, python-brace-format
+msgid "You can keep up to {limit} reports. Delete one first."
+msgstr "সর্বোচ্চ {limit}টি রিপোর্ট রাখা যায়। আগে একটি মুছুন।"
+
+msgid "This field is required."
+msgstr "এই ঘরটি পূরণ করতে হবে।"
+
+msgid "This field may not be blank."
+msgstr "এই ঘরটি ফাঁকা রাখা যাবে না।"
+
+msgid "This field may not be null."
+msgstr "এই ঘরটি ফাঁকা রাখা যাবে না।"
+
+msgid "This list may not be empty."
+msgstr "তালিকাটি ফাঁকা রাখা যাবে না।"
+
+msgid "This field must be unique."
+msgstr "এটি আগে থেকেই আছে।"
+
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr "এটি আগে থেকেই আছে।"
+
+msgid "Enter a valid email address."
+msgstr "সঠিক ইমেইল ঠিকানা লিখুন।"
+
+#, python-brace-format
+msgid "Ensure this field has no more than {max_length} characters."
+msgstr "সর্বোচ্চ {max_length}টি অক্ষর লেখা যাবে।"
+
+#, python-brace-format
+msgid "Ensure this field has no more than {max_length} elements."
+msgstr "সর্বোচ্চ {max_length}টি যোগ করা যাবে।"
+
+#, python-brace-format
+msgid "Date has wrong format. Use one of these formats instead: {format}."
+msgstr "তারিখটি সঠিকভাবে লেখা হয়নি। এভাবে লিখুন: {format}।"
+
+#, python-brace-format
+msgid "Time has wrong format. Use one of these formats instead: {format}."
+msgstr "সময়টি সঠিকভাবে লেখা হয়নি। এভাবে লিখুন: {format}।"
+
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "“{input}” বেছে নেওয়া যাবে না।"
+
+msgid "Object with {slug_name}={value} does not exist."
+msgstr "“{value}” পাওয়া যায়নি।"
+
+msgid "Must be a valid UUID."
+msgstr "আইডিটি সঠিক নয়।"
+
+msgid "Not a valid string."
+msgstr "লেখাটি সঠিক নয়।"
+
+msgid "No file was submitted."
+msgstr "কোনো ফাইল দেওয়া হয়নি।"
+
+msgid "The submitted file is empty."
+msgstr "ফাইলটি ফাঁকা।"
+
+#, python-brace-format
+msgid ""
+"Ensure this filename has at most {max_length} characters (it has {length})."
+msgstr "ফাইলের নাম সর্বোচ্চ {max_length} অক্ষরের হতে পারে (এখন {length})।"
+
+msgid "Not found."
+msgstr "পাওয়া যায়নি।"
+
+msgid "Invalid page."
+msgstr "পেজটি নেই।"
+
+msgid "Malformed request."
+msgstr "অনুরোধটি সঠিক নয়।"
+
+msgid "Authentication credentials were not provided."
+msgstr "আগে লগ ইন করুন।"
+
+msgid "You do not have permission to perform this action."
+msgstr "এটি করার অনুমতি আপনার নেই।"
+
+msgid "Request was throttled."
+msgstr "অনেকবার চেষ্টা করা হয়েছে।"
+
+msgid "This password is too common."
+msgstr "পাসওয়ার্ডটি খুব সহজে অনুমান করা যায়।"
+
+msgid "This password is entirely numeric."
+msgstr "পাসওয়ার্ডে শুধু সংখ্যা আছে। অক্ষরও দিন।"
+
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "পাসওয়ার্ডটি আপনার ইমেইলের সঙ্গে খুব বেশি মিলে যায়।"
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "পাসওয়ার্ডটি খুব ছোট। কমপক্ষে %dটি অক্ষর দিন।"
+msgstr[1] "পাসওয়ার্ডটি খুব ছোট। কমপক্ষে %dটি অক্ষর দিন।"

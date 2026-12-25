@@ -1,9 +1,9 @@
 {
   "id": "/",
-  "name": "SwasthoBondhu AI",
-  "short_name": "SwasthoBondhu",
-  "description": "An educational health companion prototype.",
-  "lang": "en",
+  "name": "স্বাস্থ্যবন্ধু AI",
+  "short_name": "স্বাস্থ্যবন্ধু",
+  "description": "স্বাস্থ্যের তথ্য রাখার একটি শিক্ষামূলক প্রকল্প।",
+  "lang": "bn",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
@@ -20,7 +20,7 @@
     }
   ],
   "shortcuts": [
-    { "name": "Health records", "url": "/health-records" },
-    { "name": "Daily reminders", "url": "/reminders" }
+    { "name": "স্বাস্থ্য রেকর্ড", "url": "/health-records" },
+    { "name": "প্রতিদিনের রিমাইন্ডার", "url": "/reminders" }
   ]
 }

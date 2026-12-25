@@ -1,13 +1,14 @@
 import { Activity, FileText, HeartPulse, Pill } from '../../components/common/icons.js'
 import Provenance from '../../components/common/Provenance.jsx'
 import { formatDate } from '../../utils/dates.js'
+import { msg, t } from '../../i18n/index.js'
 
 const KINDS = {
-  incident: ['Incident', Activity],
-  condition: ['Diagnosed', HeartPulse],
-  medication_started: ['Medication started', Pill],
-  medication_ended: ['Medication end date', Pill],
-  report: ['Report', FileText],
+  incident: [msg('Incident'), Activity],
+  condition: [msg('Diagnosed'), HeartPulse],
+  medication_started: [msg('Medication started'), Pill],
+  medication_ended: [msg('Medication end date'), Pill],
+  report: [msg('Report'), FileText],
 }
 
 export default function TimelineList({ entries }) {
@@ -24,10 +25,12 @@ export default function TimelineList({ entries }) {
               <time dateTime={entry.date} className="text-sm text-muted">
                 {formatDate(entry.date)}
               </time>
-              <p className="text-sm font-medium text-primary">{label}</p>
+              <p className="text-sm font-medium text-primary">{t(label)}</p>
               <p className="font-semibold whitespace-pre-line">{entry.title}</p>
               {entry.symptoms.length > 0 && (
-                <p className="text-muted">Symptoms: {entry.symptoms.join(', ')}</p>
+                <p className="text-muted">
+                  {t('Symptoms: {list}', { list: entry.symptoms.join(', ') })}
+                </p>
               )}
               <Provenance source={entry.source} verification={entry.verification} />
             </div>

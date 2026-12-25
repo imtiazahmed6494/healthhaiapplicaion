@@ -8,6 +8,7 @@ import AdminRequestItem from '../../features/admin/AdminRequestItem.jsx'
 import { REQUEST_STATUSES } from '../../features/admin/request-statuses.js'
 import { useAnnouncedList } from '../../features/admin/useAnnouncedList.js'
 import { listRequests } from '../../services/admin-service.js'
+import { t } from '../../i18n/index.js'
 
 function Requests({ status }) {
   const { list, announcement, headingRef, change } = useAnnouncedList(
@@ -16,13 +17,13 @@ function Requests({ status }) {
   return (
     <section aria-labelledby="requests">
       <SectionTitle id="requests" ref={headingRef} tabIndex={-1} icon={CalendarClock}>
-        Consultation requests
+        {t('Consultation requests')}
       </SectionTitle>
       <p role="status" className="my-4 min-h-6 text-muted">
         {announcement}
       </p>
       {list.status === 'ready' && list.count === 0 && (
-        <EmptyState icon={CalendarClock}>No requests here.</EmptyState>
+        <EmptyState icon={CalendarClock}>{t('No requests here.')}</EmptyState>
       )}
       <ul className="card-list">
         {list.items.map((consultation) => (
@@ -42,9 +43,12 @@ export default function AdminRequestsPage() {
     <>
       <div className="mb-8 max-w-xs">
         <TextField
-          label="Show"
+          label={t('Show')}
           as="select"
-          options={[...REQUEST_STATUSES, ['', 'All requests']]}
+          options={[
+            ...REQUEST_STATUSES.map(([value, label]) => [value, t(label)]),
+            ['', t('All requests')],
+          ]}
           value={status}
           onChange={(event) => setStatus(event.target.value)}
         />

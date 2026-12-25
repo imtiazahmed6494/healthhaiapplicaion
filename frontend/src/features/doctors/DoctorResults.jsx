@@ -5,21 +5,25 @@ import PagedListStatus from '../../components/common/PagedListStatus.jsx'
 import { usePagedList } from '../../hooks/usePagedList.js'
 import { searchDoctors } from '../../services/doctor-service.js'
 import DirectoryStatus from './DirectoryStatus.jsx'
+import { t } from '../../i18n/index.js'
+import { directoryText, withEnglishSearch } from '../../i18n/directory.js'
 
 export default function DoctorResults({ search, specialty, city }) {
   const list = usePagedList(
     useCallback(
-      (page) => searchDoctors({ search, specialty, city }, page),
+      (page) => searchDoctors({ ...withEnglishSearch(search), specialty, city }, page),
       [search, specialty, city],
     ),
   )
   return (
-    <section aria-label="Results" className="mt-8">
+    <section aria-label={t('Results')} className="mt-8">
       {list.status === 'ready' && (
         <p role="status" className="text-muted">
           {list.count === 0
-            ? 'No doctors match your search.'
-            : `${list.count} ${list.count === 1 ? 'doctor' : 'doctors'}`}
+            ? t('No doctors match your search.')
+            : list.count === 1
+              ? t('1 doctor')
+              : t('{count} doctors', { count: list.count })}
         </p>
       )}
       <ul className="mt-4 grid gap-4 xl:grid-cols-2">
@@ -30,10 +34,10 @@ export default function DoctorResults({ search, specialty, city }) {
             </span>
             <div className="min-w-0 break-words">
               <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
-                {doctor.name}
+                {directoryText(doctor.name)}
               </Link>
               <p className="mt-1 mb-4 text-muted">
-                {doctor.specialty.name}, {doctor.facility}, {doctor.city}
+                {[doctor.specialty.name, doctor.facility, doctor.city].map(directoryText).join(', ')}
               </p>
               <DirectoryStatus status={doctor.verification_status} />
             </div>

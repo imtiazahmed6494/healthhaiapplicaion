@@ -1,3 +1,5 @@
+import { formatNumber } from '../../i18n/index.js'
+
 /**
  * A bar chart that is also a plain table: every bar has its label and value in text.
  * `rows` is a list of { key, label, count }. All bars share one scale and start at zero.
@@ -32,7 +34,7 @@ export default function BarTable({ caption, labelHeading, countHeading, rows }) 
                   />
                 )}
                 <span className={`tabular-nums ${row.count === 0 ? 'pl-2 text-muted' : ''}`}>
-                  {row.count}
+                  {formatNumber(row.count)}
                 </span>
               </div>
             </td>

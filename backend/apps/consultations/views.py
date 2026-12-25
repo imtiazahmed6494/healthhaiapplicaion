@@ -1,5 +1,6 @@
 from django.db.models import QuerySet
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -40,6 +41,6 @@ class ConsultationViewSet(
             pk=consultation.pk, request_status__in=Consultation.CANCELLABLE
         ).update(request_status=Consultation.Status.CANCELLED, updated_at=timezone.now())
         if not cancelled:
-            raise ValidationError({"detail": "This request can no longer be cancelled."})
+            raise ValidationError({"detail": _("This request can no longer be cancelled.")})
         consultation.refresh_from_db()
         return Response(self.get_serializer(consultation).data)

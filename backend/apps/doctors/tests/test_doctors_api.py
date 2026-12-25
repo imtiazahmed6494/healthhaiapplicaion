@@ -31,6 +31,10 @@ class DoctorDirectoryTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         return [doctor["name"] for doctor in response.data["results"]]
 
+    def test_search_in_bangla_also_uses_its_english_version(self) -> None:
+        self.assertEqual(self.names(search="চর্মরোগ"), [])
+        self.assertEqual(self.names(search="চর্মরোগ", search_en="Dermatology"), ["Test Gamma"])
+
     def test_filters_combine(self) -> None:
         self.assertEqual(self.names(), ["Test Alpha", "Test Beta", "Test Gamma"])
         self.assertEqual(self.names(specialty="cardiology"), ["Test Alpha", "Test Beta"])

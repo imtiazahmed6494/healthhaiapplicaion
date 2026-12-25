@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import { Link } from 'react-router'
 import { CalendarClock, RotateCw, Send } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
@@ -9,6 +8,8 @@ import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { useLoad } from '../../hooks/useLoad.js'
 import { getConsentText, requestConsultation } from '../../services/consultation-service.js'
 import { today } from '../../utils/dates.js'
+import { t } from '../../i18n/index.js'
+import LinkedText from '../../components/common/LinkedText.jsx'
 
 export default function ConsultationForm({ doctor }) {
   const consentId = useId()
@@ -31,45 +32,46 @@ export default function ConsultationForm({ doctor }) {
   return (
     <section aria-labelledby="request" className="card mt-8 max-w-3xl">
       <SectionTitle id="request" icon={CalendarClock}>
-        Request a consultation
+        {t('Request a consultation')}
       </SectionTitle>
       {status === 'done' ? (
         <p role="status" className="mt-5 leading-relaxed">
-          Request sent. It is not an appointment until it is confirmed. Follow it under{' '}
-          <Link to="/consultations" className="text-link">
-            your requests
-          </Link>
-          .
+          <LinkedText
+            text={t(
+              'Request sent. It is not an appointment until it is confirmed. Follow it under [your requests].',
+            )}
+            links={[{ to: '/consultations' }]}
+          />
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="mt-5 space-y-5">
           <p className="text-muted">
             {doctor.verification_status === 'sample' &&
-              'This is a sample doctor, so no real consultation will follow. '}
-            Do not use this for anything urgent.
+              `${t('This is a sample doctor, so no real consultation will follow.')} `}
+            {t('Do not use this for anything urgent.')}
           </p>
           {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
           <TextField
-            label="Preferred date"
+            label={t('Preferred date')}
             name="preferred_date"
             type="date"
             min={today()}
             error={error.fields.preferred_date}
           />
           <TextField
-            label="Message"
+            label={t('Message')}
             name="message"
             as="textarea"
             rows={3}
             maxLength={1000}
-            hint="Optional. Write only what is needed to arrange the consultation."
+            hint={t('Optional. Write only what is needed to arrange the consultation.')}
             error={error.fields.message}
           />
           {consent.error && (
             <div className="space-y-3">
-              <ErrorMessage>The consent text could not be loaded.</ErrorMessage>
+              <ErrorMessage>{t('The consent text could not be loaded.')}</ErrorMessage>
               <Button variant="secondary" icon={RotateCw} onClick={consent.retry}>
-                Try again
+                {t('Try again')}
               </Button>
             </div>
           )}
@@ -93,7 +95,7 @@ export default function ConsultationForm({ doctor }) {
             </div>
           )}
           <Button type="submit" icon={Send} disabled={status === 'pending' || !consent.data}>
-            {status === 'pending' ? 'Sending…' : 'Send request'}
+            {status === 'pending' ? t('Sending…') : t('Send request')}
           </Button>
         </form>
       )}

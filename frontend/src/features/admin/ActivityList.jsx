@@ -1,20 +1,28 @@
 import { formatDateTime } from '../../utils/dates.js'
+import { msg, t } from '../../i18n/index.js'
+import { directoryText } from '../../i18n/directory.js'
 
 const TYPES = {
-  consultation: 'a consultation request',
-  user: 'an account',
-  doctor: 'the doctor',
-  specialty: 'the specialty',
+  consultation: msg('a consultation request'),
+  user: msg('an account'),
+  doctor: msg('the doctor'),
+  specialty: msg('the specialty'),
+}
+
+const ACTIONS = {
+  added: msg('Added {target}'),
+  changed: msg('Changed {target}'),
+  deleted: msg('Deleted {target}'),
 }
 
 function describe({ action, type, name, detail }) {
-  const verb = action.charAt(0).toUpperCase() + action.slice(1)
-  const target = [TYPES[type] ?? 'an entry', name].filter(Boolean).join(' ')
-  return `${verb} ${target}${detail ? `: ${detail}` : ''}`
+  const target = [t(TYPES[type] ?? msg('an entry')), directoryText(name)].filter(Boolean).join(' ')
+  // The server stores details in English. Most are request or account statuses.
+  return `${t(ACTIONS[action], { target })}${detail ? `: ${t(detail)}` : ''}`
 }
 
 export default function ActivityList({ entries }) {
-  if (entries.length === 0) return <p className="text-muted">No changes yet.</p>
+  if (entries.length === 0) return <p className="text-muted">{t('No changes yet.')}</p>
   return (
     <ul className="divide-y divide-line">
       {entries.map((entry) => (

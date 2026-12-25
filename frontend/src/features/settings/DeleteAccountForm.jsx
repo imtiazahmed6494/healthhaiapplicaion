@@ -5,6 +5,7 @@ import SectionTitle from '../../components/common/SectionTitle.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useAuth } from '../../context/auth-context.js'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
+import { t } from '../../i18n/index.js'
 
 export default function DeleteAccountForm() {
   const { deleteAccount } = useAuth()
@@ -19,14 +20,16 @@ export default function DeleteAccountForm() {
   return (
     <form onSubmit={handleSubmit} aria-labelledby="delete-account" className="card space-y-5">
       <SectionTitle id="delete-account" icon={Trash2}>
-        Delete account
+        {t('Delete account')}
       </SectionTitle>
       <p className="text-muted">
-        This permanently deletes your account, profile and all health records. It cannot be undone.
+        {t(
+          'This permanently deletes your account, profile and all health records. It cannot be undone.',
+        )}
       </p>
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       <TextField
-        label="Password"
+        label={t('Password')}
         name="current_password"
         type="password"
         autoComplete="current-password"
@@ -34,7 +37,7 @@ export default function DeleteAccountForm() {
         error={error.fields.current_password}
       />
       <Button type="submit" variant="danger" disabled={status === 'pending'}>
-        {status === 'pending' ? 'Deleting…' : 'Delete my account and records'}
+        {status === 'pending' ? t('Deleting…') : t('Delete my account and records')}
       </Button>
     </form>
   )

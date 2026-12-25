@@ -1,11 +1,12 @@
 import { Link } from 'react-router'
 import { Bell, ClipboardList, MessageCircle, Stethoscope } from '../../components/common/icons.js'
+import { msg, t } from '../../i18n/index.js'
 
 const LINKS = [
-  ['/assistant', 'Ask the assistant', 'General health questions', MessageCircle],
-  ['/health-records', 'Update your records', 'Conditions, medicines, reports', ClipboardList],
-  ['/reminders', 'Set a reminder', 'Shown here every day', Bell],
-  ['/doctors', 'Find a doctor', 'Search by specialty or city', Stethoscope],
+  ['/assistant', msg('Ask the assistant'), msg('General health questions'), MessageCircle],
+  ['/health-records', msg('Update your records'), msg('Conditions, medicines, reports'), ClipboardList],
+  ['/reminders', msg('Set a reminder'), msg('Shown here every day'), Bell],
+  ['/doctors', msg('Find a doctor'), msg('Search by specialty or city'), Stethoscope],
 ]
 
 export default function QuickLinks() {
@@ -21,8 +22,8 @@ export default function QuickLinks() {
               <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
             </span>
             <span className="min-w-0">
-              <span className="block font-semibold">{title}</span>
-              <span className="hidden text-sm text-muted sm:block">{description}</span>
+              <span className="block font-semibold">{t(title)}</span>
+              <span className="hidden text-sm text-muted sm:block">{t(description)}</span>
             </span>
           </Link>
         </li>

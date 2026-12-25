@@ -6,6 +6,7 @@ import TextField from '../components/common/TextField.jsx'
 import { useAuth } from '../context/auth-context.js'
 import { useFormSubmit } from '../hooks/useFormSubmit.js'
 import { confirmPasswordReset } from '../services/auth-service.js'
+import { t } from '../i18n/index.js'
 
 /** Opened from an emailed link, which carries the uid and token after the "#". */
 export default function ResetPasswordPage() {
@@ -18,7 +19,7 @@ export default function ResetPasswordPage() {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     if (form.get('new_password') !== form.get('confirm_password')) {
-      rejectField('confirm_password', 'The passwords do not match.')
+      rejectField('confirm_password', t('The passwords do not match.'))
       return
     }
     submit(async () => {
@@ -30,9 +31,9 @@ export default function ResetPasswordPage() {
   if (status === 'done') {
     return (
       <>
-        <PageHeader title="Password changed" />
+        <PageHeader title={t('Password changed')} />
         <Link to="/login" className="text-link">
-          Log in with your new password
+          {t('Log in with your new password')}
         </Link>
       </>
     )
@@ -40,24 +41,24 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <PageHeader title="Choose a new password" />
+      <PageHeader title={t('Choose a new password')} />
       {!uid || !token ? (
-        <ErrorMessage>This link is incomplete. Open it again from your email.</ErrorMessage>
+        <ErrorMessage>{t('This link is incomplete. Open it again from your email.')}</ErrorMessage>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
           {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
           <TextField
-            label="New password"
+            label={t('New password')}
             name="new_password"
             type="password"
             autoComplete="new-password"
             minLength={8}
-            hint="At least 8 characters, and not a common password."
+            hint={t('At least 8 characters, and not a common password.')}
             required
             error={error.fields.new_password}
           />
           <TextField
-            label="Confirm new password"
+            label={t('Confirm new password')}
             name="confirm_password"
             type="password"
             autoComplete="new-password"
@@ -65,13 +66,13 @@ export default function ResetPasswordPage() {
             error={error.fields.confirm_password}
           />
           <Button type="submit" disabled={status === 'pending'} className="w-full">
-            {status === 'pending' ? 'Changing…' : 'Change password'}
+            {status === 'pending' ? t('Changing…') : t('Change password')}
           </Button>
         </form>
       )}
       <p className="mt-6">
         <Link to="/forgot-password" className="text-link">
-          Ask for a new link
+          {t('Ask for a new link')}
         </Link>
       </p>
     </>

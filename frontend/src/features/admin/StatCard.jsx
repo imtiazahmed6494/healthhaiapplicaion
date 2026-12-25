@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { formatNumber } from '../../i18n/index.js'
 
 /** One total that links to the page behind it. */
 export default function StatCard({ to, icon: Icon, label, value, note }) {
@@ -10,7 +11,7 @@ export default function StatCard({ to, icon: Icon, label, value, note }) {
       <span className="min-w-0">
         {/* The spaces separate the parts for screen readers. */}
         <span className="block text-sm font-medium text-muted">{label}</span>{' '}
-        <span className="mt-1 block text-3xl font-semibold tracking-tight">{value}</span>{' '}
+        <span className="mt-1 block text-3xl font-semibold tracking-tight">{formatNumber(value)}</span>{' '}
         <span className="mt-1 block text-sm text-muted">{note}</span>
       </span>
     </Link>

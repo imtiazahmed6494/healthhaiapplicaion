@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router'
 import { ArrowLeft } from '../common/icons.js'
 import Brand from './Brand.jsx'
+import { t } from '../../i18n/index.js'
+import LanguageSwitch from '../common/LanguageSwitch.jsx'
 
 /** The phone title bar. Pages keep their own h1 for screen readers, so this title is hidden from them. */
 export default function MobileTopBar({ screen }) {
@@ -18,7 +20,7 @@ export default function MobileTopBar({ screen }) {
         {screen.nested && (
           <button
             type="button"
-            aria-label="Back"
+            aria-label={t('Back')}
             onClick={goBack}
             className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-primary active:bg-primary/10"
           >
@@ -27,11 +29,12 @@ export default function MobileTopBar({ screen }) {
         )}
         {screen.title ? (
           <p aria-hidden="true" className="truncate text-lg font-semibold">
-            {screen.title}
+            {t(screen.title)}
           </p>
         ) : (
           <Brand />
         )}
+        <LanguageSwitch className="-mr-3 ml-auto" />
       </div>
     </header>
   )

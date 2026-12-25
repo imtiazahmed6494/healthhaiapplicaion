@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/noto-sans-bengali';
 
 /*
  * Design tokens. Every text color here keeps at least 4.5:1 contrast (WCAG AA)
@@ -7,7 +8,7 @@
  */
 @theme {
   --font-sans:
-    'Inter Variable', 'Noto Sans', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
+    'Inter Variable', 'Noto Sans Bengali Variable', 'Nirmala UI', system-ui, sans-serif;
 
   --color-canvas: #eef6fb;
   --color-ink: #12303d;

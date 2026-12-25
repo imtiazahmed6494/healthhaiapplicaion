@@ -1,4 +1,5 @@
 from django.db import transaction
+from django.utils.translation import gettext as _
 from rest_framework import status
 from rest_framework.exceptions import NotAuthenticated
 from rest_framework.request import Request
@@ -68,7 +69,7 @@ class RefreshView(PublicAuthView):
             user_id = refresh[jwt_settings.USER_ID_CLAIM]
             user = User.objects.filter(pk=user_id, is_active=True).first()
         if user is None:
-            raise NotAuthenticated("Please sign in.")
+            raise NotAuthenticated(_("Please sign in."))
         return Response(session_payload(user, refresh))
 
 

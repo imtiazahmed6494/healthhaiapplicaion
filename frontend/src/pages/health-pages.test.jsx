@@ -147,7 +147,8 @@ test('saves the profile and sends an empty date as null', async () => {
   await userEvent.type(await screen.findByLabelText('Name'), 'Synthetic A')
   await userEvent.selectOptions(screen.getByLabelText('Preferred language'), 'bn')
   await click('Save')
-  expect(await screen.findByText('Saved')).toBeVisible()
+  // The whole app changes to the chosen language.
+  expect(await screen.findByLabelText('পছন্দের ভাষা')).toHaveValue('bn')
   expect(sent('PATCH')[0].body).toEqual({
     ...profile,
     display_name: 'Synthetic A',

@@ -45,8 +45,8 @@ test('continues the same chat and says what the answer is based on', async () =>
   await send('Second')
   const sent = calls.filter(({ url }) => url === '/ai/chat/').map(({ body }) => body)
   expect(sent).toEqual([
-    { message: 'First', conversation_id: null },
-    { message: 'Second', conversation_id: 'c1' },
+    { message: 'First', conversation_id: null, language: 'en' },
+    { message: 'Second', conversation_id: 'c1', language: 'en' },
   ])
   // The new address must not load the chat again.
   expect(calls.some(({ url }) => url.startsWith('/ai/conversations'))).toBe(false)

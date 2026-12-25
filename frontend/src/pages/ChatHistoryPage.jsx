@@ -10,21 +10,22 @@ import { useFormSubmit } from '../hooks/useFormSubmit.js'
 import { usePagedList } from '../hooks/usePagedList.js'
 import { deleteConversation, listConversations } from '../services/assistant-service.js'
 import { formatDateTime } from '../utils/dates.js'
+import { t } from '../i18n/index.js'
+import LinkedText from '../components/common/LinkedText.jsx'
 
 export default function ChatHistoryPage() {
   const list = usePagedList(listConversations)
   return (
     <>
-      <PageHeader title="Past chats">
-        Chats are kept until you delete them or your account.
+      <PageHeader title={t('Past chats')}>
+        {t('Chats are kept until you delete them or your account.')}
       </PageHeader>
       {list.status === 'ready' && list.count === 0 && (
         <EmptyState icon={MessageCircle}>
-          You have no chats yet.{' '}
-          <Link to="/assistant" className="text-link">
-            Start one
-          </Link>
-          .
+          <LinkedText
+            text={t('You have no chats yet. [Start one].')}
+            links={[{ to: '/assistant' }]}
+          />
         </EmptyState>
       )}
       <ul className="card-list">
@@ -60,26 +61,26 @@ function ConversationItem({ conversation, onDelete }) {
           <Button
             variant="secondary"
             icon={Trash2}
-            aria-label={`Delete ${conversation.title}`}
+            aria-label={t('Delete {item}', { item: conversation.title })}
             onClick={() => setConfirming(true)}
           >
-            Delete
+            {t('Delete')}
           </Button>
         )}
       </div>
       {confirming && (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="basis-full">Delete this chat? This cannot be undone.</p>
+          <p className="basis-full">{t('Delete this chat? This cannot be undone.')}</p>
           <Button
             variant="danger"
             icon={Trash2}
             onClick={handleDelete}
             disabled={status === 'pending'}
           >
-            Delete chat
+            {t('Delete chat')}
           </Button>
           <Button variant="secondary" onClick={() => setConfirming(false)}>
-            Keep it
+            {t('Keep it')}
           </Button>
         </div>
       )}

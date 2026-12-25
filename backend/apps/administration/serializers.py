@@ -99,6 +99,10 @@ class AccountFilterSerializer(SearchSerializer):
     )
 
 
+class DirectorySearchSerializer(SearchSerializer):
+    search_en = serializers.CharField(required=False, allow_blank=True, max_length=200)
+
+
 class RequestFilterSerializer(serializers.Serializer):
     status = serializers.ChoiceField(
         choices=Consultation.Status.choices, required=False, allow_blank=True

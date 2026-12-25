@@ -1,5 +1,4 @@
 import { useCallback } from 'react'
-import { Link } from 'react-router'
 import { ChartColumn, RotateCw } from '../components/common/icons.js'
 import Button from '../components/common/Button.jsx'
 import EmptyState from '../components/common/EmptyState.jsx'
@@ -9,15 +8,17 @@ import BarTable from '../features/trends/BarTable.jsx'
 import { useLoad } from '../hooks/useLoad.js'
 import { getTrends } from '../services/health-service.js'
 import { formatMonth, today } from '../utils/dates.js'
+import { t } from '../i18n/index.js'
+import LinkedText from '../components/common/LinkedText.jsx'
 
 function Trends({ months, symptoms }) {
   if (months.every(({ count }) => count === 0)) {
     return (
       <EmptyState icon={ChartColumn}>
-        No incidents in the last twelve months.{' '}
-        <Link to="/health-records/incidents" className="text-link">
-          Record an incident
-        </Link>
+        <LinkedText
+          text={t('No incidents in the last twelve months. [Record an incident]')}
+          links={[{ to: '/health-records/incidents' }]}
+        />
       </EmptyState>
     )
   }
@@ -25,9 +26,9 @@ function Trends({ months, symptoms }) {
     <div className="max-w-3xl space-y-6">
       <div className="card">
         <BarTable
-          caption="Incidents each month"
-          labelHeading="Month"
-          countHeading="Incidents"
+          caption={t('Incidents each month')}
+          labelHeading={t('Month')}
+          countHeading={t('Incidents')}
           rows={months.map(({ month, count }) => ({
             key: month,
             label: formatMonth(month),
@@ -38,9 +39,9 @@ function Trends({ months, symptoms }) {
       {symptoms.length > 0 && (
         <div className="card">
           <BarTable
-            caption="Most frequent symptoms"
-            labelHeading="Symptom"
-            countHeading="Incidents with this symptom"
+            caption={t('Most frequent symptoms')}
+            labelHeading={t('Symptom')}
+            countHeading={t('Incidents with this symptom')}
             rows={symptoms.map(({ name, count }) => ({
               key: name,
               label: name.charAt(0).toUpperCase() + name.slice(1),
@@ -57,16 +58,17 @@ export default function TrendsPage() {
   const { data, error, retry } = useLoad(useCallback(() => getTrends(today()), []))
   return (
     <>
-      <PageHeader title="Health trends">
-        Counts of the incidents you recorded in the last twelve months. They show what you wrote
-        down, not whether your health is better or worse.
+      <PageHeader title={t('Health trends')}>
+        {t(
+          'Counts of the incidents you recorded in the last twelve months. They show what you wrote down, not whether your health is better or worse.',
+        )}
       </PageHeader>
-      {!data && !error && <p role="status">Loading…</p>}
+      {!data && !error && <p role="status">{t('Loading…')}</p>}
       {error && (
         <div className="space-y-3">
-          <ErrorMessage>Your trends could not be loaded.</ErrorMessage>
+          <ErrorMessage>{t('Your trends could not be loaded.')}</ErrorMessage>
           <Button variant="secondary" icon={RotateCw} onClick={retry}>
-            Try again
+            {t('Try again')}
           </Button>
         </div>
       )}

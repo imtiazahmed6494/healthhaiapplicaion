@@ -7,6 +7,8 @@ import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { today } from '../../utils/dates.js'
 import { newKey } from '../../utils/keys.js'
 import SymptomFields from './SymptomFields.jsx'
+import { msg, t } from '../../i18n/index.js'
+import { translateField } from './translate-field.js'
 
 const withKeys = (symptoms = []) =>
   symptoms.map((symptom) => ({ ...symptom, key: newKey() }))
@@ -42,7 +44,9 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
       ({ name, rules }) => values[name]?.size > rules?.maxMegabytes * 1024 * 1024,
     )
     if (tooLarge) {
-      rejectField(tooLarge.name, `The file is larger than ${tooLarge.rules.maxMegabytes} MB.`)
+      rejectField(tooLarge.name, 
+        t('The file is larger than {limit} MB.', { limit: tooLarge.rules.maxMegabytes }),
+      )
       return
     }
     if (recordType.hasSymptoms) {
@@ -55,16 +59,16 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      aria-label={record ? `Edit ${recordType.singular}` : `Add ${recordType.singular}`}
+      aria-label={t(record ? msg('Edit {item}') : msg('Add {item}'), { item: t(recordType.singular) })}
       className="space-y-5"
     >
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
-      {recordType.note && <p className="text-sm text-muted">{recordType.note}</p>}
+      {recordType.note && <p className="text-sm text-muted">{t(recordType.note)}</p>}
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map(({ rules, ...field }) => (
           <div key={field.name} className={field.as === 'textarea' ? 'sm:col-span-2' : ''}>
             <TextField
-              {...field}
+              {...translateField(field)}
               max={rules?.past ? today() : undefined}
               defaultValue={
                 record?.[field.name] ?? (rules?.startsToday && !record ? today() : undefined)
@@ -79,7 +83,7 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
       )}
       <div className="flex flex-wrap gap-3">
         <Button type="submit" icon={Check} disabled={pending} className="max-lg:flex-1">
-          {pending ? 'Saving…' : 'Save'}
+          {pending ? t('Saving…') : t('Save')}
         </Button>
         <Button
           variant="secondary"
@@ -87,7 +91,7 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
           disabled={pending}
           className="max-lg:flex-1"
         >
-          Cancel
+          {t('Cancel')}
         </Button>
       </div>
     </form>

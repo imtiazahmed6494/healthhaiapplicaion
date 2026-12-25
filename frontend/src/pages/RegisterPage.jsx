@@ -1,25 +1,24 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import PageHeader from '../components/common/PageHeader.jsx'
 import { useAuth } from '../context/auth-context.js'
 import AuthForm from '../features/auth/AuthForm.jsx'
+import { t } from '../i18n/index.js'
+import LinkedText from '../components/common/LinkedText.jsx'
 
 export default function RegisterPage() {
   const { register } = useAuth()
   const { state } = useLocation()
   return (
     <>
-      <PageHeader title="Create an account" />
+      <PageHeader title={t('Create an account')} />
       <AuthForm
         onSubmit={register}
-        submitLabel="Create account"
-        pendingLabel="Creating account…"
+        submitLabel={t('Create account')}
+        pendingLabel={t('Creating account…')}
         isNewAccount
       />
       <p className="mt-6 text-muted">
-        Already registered?{' '}
-        <Link to="/login" state={state} className="text-link">
-          Log in
-        </Link>
+        <LinkedText text={t('Already registered? [Log in]')} links={[{ to: '/login', state }]} />
       </p>
     </>
   )

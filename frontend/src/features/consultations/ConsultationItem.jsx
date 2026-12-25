@@ -6,13 +6,15 @@ import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { cancelConsultation } from '../../services/consultation-service.js'
 import { formatDate } from '../../utils/dates.js'
 import DirectoryStatus from '../doctors/DirectoryStatus.jsx'
+import { msg, t } from '../../i18n/index.js'
+import { directoryText } from '../../i18n/directory.js'
 
 const STATUSES = {
-  requested: 'Waiting for an answer',
-  confirmed: 'Confirmed',
-  declined: 'Declined',
-  completed: 'Completed',
-  cancelled: 'Cancelled by you',
+  requested: msg('Waiting for an answer'),
+  confirmed: msg('Confirmed'),
+  declined: msg('Declined'),
+  completed: msg('Completed'),
+  cancelled: msg('Cancelled by you'),
 }
 const CANCELLABLE = ['requested', 'confirmed']
 
@@ -34,16 +36,18 @@ export default function ConsultationItem({ consultation, onChange }) {
               : 'bg-slate-200/70 text-ink'
           }`}
         >
-          {STATUSES[requestStatus]}
+          {t(STATUSES[requestStatus])}
         </p>
         <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
-          {doctor.name}
+          {directoryText(doctor.name)}
         </Link>
         <p className="text-muted">
-          {doctor.specialty.name}, {doctor.facility}, {doctor.city}
+          {[doctor.specialty.name, doctor.facility, doctor.city].map(directoryText).join(', ')}
         </p>
         {consultation.preferred_date && (
-          <p className="text-muted">Preferred date: {formatDate(consultation.preferred_date)}</p>
+          <p className="text-muted">
+            {t('Preferred date: {date}', { date: formatDate(consultation.preferred_date) })}
+          </p>
         )}
         {consultation.message && (
           <p className="whitespace-pre-line text-muted">{consultation.message}</p>
@@ -55,12 +59,12 @@ export default function ConsultationItem({ consultation, onChange }) {
         <Button
           variant="secondary"
           icon={X}
-          aria-label={`Cancel request for ${doctor.name}`}
+          aria-label={t('Cancel request for {name}', { name: directoryText(doctor.name) })}
           onClick={handleCancel}
           disabled={status === 'pending'}
           className="shrink-0"
         >
-          Cancel request
+          {t('Cancel request')}
         </Button>
       )}
     </div>

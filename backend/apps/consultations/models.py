@@ -1,16 +1,24 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import TimeStampedModel
 from apps.doctors.models import Doctor
 
 # Change the version whenever CONSENT_TEXT changes, so old requests stay traceable.
 CONSENT_VERSION = "2026-12-25"
-CONSENT_TEXT = (
+CONSENT_TEXT = _(
     "The administrators of this app may read this request, including my email address and "
     "message, to arrange the consultation. My health records are not shared."
 )
+
+
+def consent_version() -> str:
+    """The version of the text in the current language. A translation is a text of its own."""
+    language = get_language()
+    return CONSENT_VERSION if language == "en" else f"{CONSENT_VERSION}-{language}"
 
 
 class Consultation(TimeStampedModel):

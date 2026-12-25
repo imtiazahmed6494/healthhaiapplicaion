@@ -5,6 +5,7 @@ import PageHeader from '../components/common/PageHeader.jsx'
 import { ADMIN_PAGE, MORE_PAGES } from '../components/layout/screens.js'
 import { useAuth } from '../context/auth-context.js'
 import InstallCard from '../features/install/InstallCard.jsx'
+import { t } from '../i18n/index.js'
 
 /** The last bottom tab: everything that does not have a tab of its own. */
 export default function MorePage() {
@@ -13,7 +14,7 @@ export default function MorePage() {
   const pages = user.is_staff ? [...MORE_PAGES, ADMIN_PAGE] : MORE_PAGES
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <PageHeader title="More" />
+      <PageHeader title={t('More')} />
       <div className="card flex items-center gap-4">
         <span
           aria-hidden="true"
@@ -22,7 +23,7 @@ export default function MorePage() {
           {user.email[0]}
         </span>
         <div className="min-w-0">
-          <p className="text-sm text-muted">Signed in as</p>
+          <p className="text-sm text-muted">{t('Signed in as')}</p>
           <p className="font-semibold break-words">{user.email}</p>
         </div>
       </div>
@@ -39,7 +40,7 @@ export default function MorePage() {
                 className="size-5.5 shrink-0 text-primary"
                 strokeWidth={1.75}
               />
-              <span className="flex-1 font-medium">{label}</span>
+              <span className="flex-1 font-medium">{t(label)}</span>
               <ChevronRight
                 aria-hidden="true"
                 className="size-5 shrink-0 text-muted"
@@ -50,7 +51,7 @@ export default function MorePage() {
         ))}
       </ul>
       <Button variant="secondary" icon={LogOut} onClick={onLogout} className="w-full">
-        Log out
+        {t('Log out')}
       </Button>
     </div>
   )

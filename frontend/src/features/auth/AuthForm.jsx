@@ -2,6 +2,7 @@ import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
+import { t } from '../../i18n/index.js'
 
 /** Email and password form shared by the sign-in and registration pages. */
 export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAccount = false }) {
@@ -13,7 +14,7 @@ export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAcc
     const form = new FormData(event.currentTarget)
     const password = form.get('password')
     if (isNewAccount && password !== form.get('confirmPassword')) {
-      rejectField('confirmPassword', 'The passwords do not match.')
+      rejectField('confirmPassword', t('The passwords do not match.'))
       return
     }
     submit(() => onSubmit({ email: form.get('email').trim(), password }))
@@ -23,7 +24,7 @@ export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAcc
     <form onSubmit={handleSubmit} className="space-y-5">
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       <TextField
-        label="Email"
+        label={t('Email')}
         name="email"
         type="email"
         autoComplete="email"
@@ -31,18 +32,18 @@ export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAcc
         error={error.fields.email}
       />
       <TextField
-        label="Password"
+        label={t('Password')}
         name="password"
         type="password"
         autoComplete={isNewAccount ? 'new-password' : 'current-password'}
         minLength={isNewAccount ? 8 : undefined}
-        hint={isNewAccount ? 'At least 8 characters, and not a common password.' : undefined}
+        hint={isNewAccount ? t('At least 8 characters, and not a common password.') : undefined}
         required
         error={error.fields.password}
       />
       {isNewAccount && (
         <TextField
-          label="Confirm password"
+          label={t('Confirm password')}
           name="confirmPassword"
           type="password"
           autoComplete="new-password"

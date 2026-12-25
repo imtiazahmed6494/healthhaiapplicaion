@@ -1,5 +1,6 @@
 import { apiClient } from './api-client.js'
 import { describeError } from './api-errors.js'
+import { getLanguage, t } from '../i18n/index.js'
 
 // Longer than the server's own limit for an answer.
 const CHAT_TIMEOUT_MS = 70_000
@@ -11,7 +12,7 @@ export const sendMessage = (message, conversationId) =>
   getData(
     apiClient.post(
       '/ai/chat/',
-      { message, conversation_id: conversationId ?? null },
+      { message, conversation_id: conversationId ?? null, language: getLanguage() },
       { timeout: CHAT_TIMEOUT_MS },
     ),
   )
@@ -31,7 +32,7 @@ export function describeChatError(error) {
   const { response } = error
   if (response?.status === 503 && response.data?.code) return response.data.detail
   if (response?.status === 429) {
-    return 'You have reached the limit of messages for now. Try again later.'
+    return t('You have reached the limit of messages for now. Try again later.')
   }
   const { message, fields } = describeError(error)
   return message ?? Object.values(fields).join(' ')

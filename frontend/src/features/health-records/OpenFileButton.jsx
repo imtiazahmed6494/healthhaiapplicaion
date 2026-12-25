@@ -2,6 +2,7 @@ import { FolderOpen } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { getReportFile } from '../../services/health-service.js'
+import { t } from '../../i18n/index.js'
 
 const KEEP_FILE_MS = 60_000
 
@@ -39,15 +40,15 @@ export default function OpenFileButton({ report }) {
     <div>
       <Button
         icon={FolderOpen}
-        aria-label={`Open ${report.title}`}
+        aria-label={t('Open {name}', { name: report.title })}
         onClick={handleOpen}
         disabled={status === 'pending'}
       >
-        {status === 'pending' ? 'Opening…' : 'Open'}
+        {status === 'pending' ? t('Opening…') : t('Open')}
       </Button>
       {error.message && (
         <p role="alert" className="mt-1.5 text-sm text-red-800">
-          The file could not be opened.
+          {t('The file could not be opened.')}
         </p>
       )}
     </div>
