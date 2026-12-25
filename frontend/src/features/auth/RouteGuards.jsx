@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
@@ -7,14 +8,16 @@ function SessionPending() {
   return (
     <main className="grid min-h-dvh place-items-center p-6 text-center">
       {status === 'loading' ? (
-        <p role="status" className="text-stone-600">
+        <p role="status" className="text-muted">
           Loading…
         </p>
       ) : (
-        <div role="alert" className="max-w-sm space-y-4">
+        <div role="alert" className="card max-w-sm space-y-4">
           <h1 className="text-xl font-semibold">We could not reach the server</h1>
-          <p className="text-stone-600">Check that the backend is running, then try again.</p>
-          <Button onClick={retry}>Try again</Button>
+          <p className="text-muted">Check that the backend is running, then try again.</p>
+          <Button icon={RotateCw} onClick={retry}>
+            Try again
+          </Button>
         </div>
       )}
     </main>

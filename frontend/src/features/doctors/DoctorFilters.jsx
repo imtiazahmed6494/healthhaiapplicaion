@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react'
 import Button from '../../components/common/Button.jsx'
 import TextField from '../../components/common/TextField.jsx'
 
@@ -12,7 +13,7 @@ export default function DoctorFilters({ filters, specialties, cities, onSearch }
     <form
       onSubmit={handleSubmit}
       role="search"
-      className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto]"
+      className="card grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_auto]"
     >
       <TextField
         label="Name or hospital"
@@ -35,7 +36,9 @@ export default function DoctorFilters({ filters, specialties, cities, onSearch }
         options={[['', 'All cities'], ...cities.map((city) => [city, city])]}
         defaultValue={filters.city}
       />
-      <Button type="submit">Search</Button>
+      <Button type="submit" icon={Search}>
+        Search
+      </Button>
     </form>
   )
 }

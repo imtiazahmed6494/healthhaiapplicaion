@@ -1,3 +1,4 @@
+import { Info, ShieldCheck } from 'lucide-react'
 const SOURCES = {
   user: 'Added by you',
   doctor: 'Added by a doctor',
@@ -14,9 +15,13 @@ const VERIFICATION = {
 
 /** Says where a record came from and whether a clinician has checked it. */
 export default function Provenance({ source, verification }) {
+  const Icon = verification === 'clinician_verified' ? ShieldCheck : Info
   return (
-    <p className="mt-2 text-sm text-stone-600">
-      {SOURCES[source]}, {VERIFICATION[verification]}
-    </p>
+    <div className="mt-2 flex gap-2 text-sm text-muted">
+      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
+      <p className="min-w-0">
+        {SOURCES[source]}, {VERIFICATION[verification]}
+      </p>
+    </div>
   )
 }

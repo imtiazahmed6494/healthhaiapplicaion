@@ -1,12 +1,11 @@
 import { Link, useLocation } from 'react-router'
 import Button from '../components/common/Button.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'
+import PageHeader from '../components/common/PageHeader.jsx'
 import TextField from '../components/common/TextField.jsx'
 import { useAuth } from '../context/auth-context.js'
 import { useFormSubmit } from '../hooks/useFormSubmit.js'
 import { confirmPasswordReset } from '../services/auth-service.js'
-
-const linkClass = 'font-medium text-teal-800 underline'
 
 /** Opened from an emailed link, which carries the uid and token after the "#". */
 export default function ResetPasswordPage() {
@@ -31,8 +30,8 @@ export default function ResetPasswordPage() {
   if (status === 'done') {
     return (
       <>
-        <h1 className="mb-4 text-3xl font-semibold">Password changed</h1>
-        <Link to="/login" className={linkClass}>
+        <PageHeader title="Password changed" />
+        <Link to="/login" className="text-link">
           Log in with your new password
         </Link>
       </>
@@ -41,7 +40,7 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <h1 className="mb-8 text-3xl font-semibold">Choose a new password</h1>
+      <PageHeader title="Choose a new password" />
       {!uid || !token ? (
         <ErrorMessage>This link is incomplete. Open it again from your email.</ErrorMessage>
       ) : (
@@ -71,7 +70,7 @@ export default function ResetPasswordPage() {
         </form>
       )}
       <p className="mt-6">
-        <Link to="/forgot-password" className={linkClass}>
+        <Link to="/forgot-password" className="text-link">
           Ask for a new link
         </Link>
       </p>

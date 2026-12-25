@@ -1,5 +1,7 @@
+import { Trash2 } from 'lucide-react'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
+import SectionTitle from '../../components/common/SectionTitle.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useAuth } from '../../context/auth-context.js'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
@@ -15,15 +17,11 @@ export default function DeleteAccountForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      aria-labelledby="delete-account"
-      className="space-y-5 border-t border-stone-200 pt-10"
-    >
-      <h2 id="delete-account" className="text-xl font-semibold">
+    <form onSubmit={handleSubmit} aria-labelledby="delete-account" className="card space-y-5">
+      <SectionTitle id="delete-account" icon={Trash2}>
         Delete account
-      </h2>
-      <p className="text-stone-600">
+      </SectionTitle>
+      <p className="text-muted">
         This permanently deletes your account, profile and all health records. It cannot be undone.
       </p>
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}

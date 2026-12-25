@@ -1,3 +1,4 @@
+import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
@@ -23,14 +24,14 @@ export default function RecordCard({ recordType, record, onEdit, onDelete }) {
   }
 
   return (
-    <article className="flex flex-col gap-4 py-5 sm:flex-row sm:items-start sm:justify-between">
+    <article className="flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0 break-words">
-        <h3 className="font-semibold whitespace-pre-line">{name}</h3>
+        <h3 className="mb-1 font-semibold whitespace-pre-line">{name}</h3>
         {recordType
           .summary(record)
           .filter(Boolean)
           .map((line, index) => (
-            <p key={index} className="whitespace-pre-line text-stone-700">
+            <p key={index} className="whitespace-pre-line text-muted">
               {line}
             </p>
           ))}
@@ -54,11 +55,12 @@ export default function RecordCard({ recordType, record, onEdit, onDelete }) {
       ) : (
         <div className="flex shrink-0 flex-wrap items-start gap-3">
           {recordType.hasFile && <OpenFileButton report={record} />}
-          <Button variant="secondary" aria-label={`Edit ${name}`} onClick={onEdit}>
+          <Button variant="secondary" icon={Pencil} aria-label={`Edit ${name}`} onClick={onEdit}>
             Edit
           </Button>
           <Button
             variant="secondary"
+            icon={Trash2}
             aria-label={`Delete ${name}`}
             onClick={() => setConfirming(true)}
           >

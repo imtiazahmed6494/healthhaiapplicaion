@@ -1,4 +1,7 @@
+import { CalendarClock } from 'lucide-react'
 import { Link } from 'react-router'
+import EmptyState from '../components/common/EmptyState.jsx'
+import PageHeader from '../components/common/PageHeader.jsx'
 import PagedListStatus from '../components/common/PagedListStatus.jsx'
 import ConsultationItem from '../features/consultations/ConsultationItem.jsx'
 import { usePagedList } from '../hooks/usePagedList.js'
@@ -8,17 +11,17 @@ export default function ConsultationsPage() {
   const list = usePagedList(listConsultations)
   return (
     <>
-      <h1 className="mb-6 text-3xl font-semibold">Consultation requests</h1>
+      <PageHeader title="Consultation requests" />
       {list.status === 'ready' && list.count === 0 && (
-        <p className="text-stone-600">
+        <EmptyState icon={CalendarClock}>
           You have not requested a consultation. Start by{' '}
-          <Link to="/doctors" className="font-medium text-teal-800 underline">
+          <Link to="/doctors" className="text-link">
             finding a doctor
           </Link>
           .
-        </p>
+        </EmptyState>
       )}
-      <ul className="divide-y divide-stone-200">
+      <ul className="card-list">
         {list.items.map((consultation) => (
           <li key={consultation.id}>
             <ConsultationItem consultation={consultation} onChange={list.reload} />

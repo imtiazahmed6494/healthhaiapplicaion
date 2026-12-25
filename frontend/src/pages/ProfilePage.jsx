@@ -1,6 +1,8 @@
+import { Check, RotateCw } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import Button from '../components/common/Button.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'
+import PageHeader from '../components/common/PageHeader.jsx'
 import TextField from '../components/common/TextField.jsx'
 import { describeError } from '../services/api-errors.js'
 import { getProfile, updateProfile } from '../services/health-service.js'
@@ -53,13 +55,13 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="max-w-md">
-      <h1 className="mb-8 text-3xl font-semibold">Profile</h1>
+    <div className="max-w-2xl">
+      <PageHeader title="Profile" />
       {error.message && (
         <div className="mb-5 space-y-3">
           <ErrorMessage>{error.message}</ErrorMessage>
           {!profile && (
-            <Button variant="secondary" onClick={retry}>
+            <Button variant="secondary" icon={RotateCw} onClick={retry}>
               Try again
             </Button>
           )}
@@ -67,7 +69,7 @@ export default function ProfilePage() {
       )}
       {!profile && !error.message && <p role="status">Loading…</p>}
       {profile && (
-        <form onSubmit={handleSubmit} onChange={() => setStatus('idle')} className="space-y-5">
+        <form onSubmit={handleSubmit} onChange={() => setStatus('idle')} className="card space-y-5">
           <TextField
             label="Name"
             name="display_name"
@@ -102,10 +104,10 @@ export default function ProfilePage() {
             error={error.fields.preferred_language}
           />
           <div className="flex items-center gap-4">
-            <Button type="submit" disabled={status === 'saving'}>
+            <Button type="submit" icon={Check} disabled={status === 'saving'}>
               {status === 'saving' ? 'Saving…' : 'Save'}
             </Button>
-            <p role="status" className="text-teal-800">
+            <p role="status" className="text-primary">
               {status === 'saved' && 'Saved'}
             </p>
           </div>

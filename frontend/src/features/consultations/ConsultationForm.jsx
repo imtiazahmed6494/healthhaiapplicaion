@@ -1,7 +1,9 @@
+import { CalendarClock, RotateCw, Send } from 'lucide-react'
 import { useId } from 'react'
 import { Link } from 'react-router'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
+import SectionTitle from '../../components/common/SectionTitle.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { useLoad } from '../../hooks/useLoad.js'
@@ -27,21 +29,21 @@ export default function ConsultationForm({ doctor }) {
   }
 
   return (
-    <section aria-labelledby="request" className="mt-10 max-w-2xl">
-      <h2 id="request" className="text-xl font-semibold">
+    <section aria-labelledby="request" className="card mt-8 max-w-3xl">
+      <SectionTitle id="request" icon={CalendarClock}>
         Request a consultation
-      </h2>
+      </SectionTitle>
       {status === 'done' ? (
-        <p role="status" className="mt-3">
+        <p role="status" className="mt-5 leading-relaxed">
           Request sent. It is not an appointment until it is confirmed. Follow it under{' '}
-          <Link to="/consultations" className="font-medium text-teal-800 underline">
+          <Link to="/consultations" className="text-link">
             your requests
           </Link>
           .
         </p>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-3 space-y-5">
-          <p className="text-stone-600">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-5">
+          <p className="text-muted">
             {doctor.verification_status === 'sample' &&
               'This is a sample doctor, so no real consultation will follow. '}
             Do not use this for anything urgent.
@@ -66,7 +68,7 @@ export default function ConsultationForm({ doctor }) {
           {consent.error && (
             <div className="space-y-3">
               <ErrorMessage>The consent text could not be loaded.</ErrorMessage>
-              <Button variant="secondary" onClick={consent.retry}>
+              <Button variant="secondary" icon={RotateCw} onClick={consent.retry}>
                 Try again
               </Button>
             </div>
@@ -79,7 +81,7 @@ export default function ConsultationForm({ doctor }) {
                   name="consent"
                   type="checkbox"
                   required
-                  className="mt-1 size-5 shrink-0 accent-teal-800"
+                  className="mt-1 size-5 shrink-0 accent-primary"
                 />
                 <label htmlFor={consentId}>{consent.data}</label>
               </div>
@@ -90,7 +92,7 @@ export default function ConsultationForm({ doctor }) {
               )}
             </div>
           )}
-          <Button type="submit" disabled={status === 'pending' || !consent.data}>
+          <Button type="submit" icon={Send} disabled={status === 'pending' || !consent.data}>
             {status === 'pending' ? 'Sending…' : 'Send request'}
           </Button>
         </form>

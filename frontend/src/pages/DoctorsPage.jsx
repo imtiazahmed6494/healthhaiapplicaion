@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
+import PageHeader from '../components/common/PageHeader.jsx'
 import DoctorFilters from '../features/doctors/DoctorFilters.jsx'
 import DoctorResults from '../features/doctors/DoctorResults.jsx'
 import { useLoad } from '../hooks/useLoad.js'
@@ -21,14 +22,13 @@ export default function DoctorsPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">Find a doctor</h1>
-      <p className="mt-2 mb-6 max-w-2xl text-stone-600">
+      <PageHeader title="Find a doctor">
         Being listed is not a recommendation. Open a doctor to request a consultation, or see{' '}
-        <Link to="/consultations" className="font-medium text-teal-800 underline">
+        <Link to="/consultations" className="text-link">
           your requests
         </Link>
         .
-      </p>
+      </PageHeader>
       {/* The keys refill the form and clear old results when the search changes. */}
       <DoctorFilters
         key={`${params}|${Boolean(menus.data)}`}
