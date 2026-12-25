@@ -1,3 +1,4 @@
+import { FolderOpen } from 'lucide-react'
 import Button from '../../components/common/Button.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { getReportFile } from '../../services/health-service.js'
@@ -36,7 +37,12 @@ export default function OpenFileButton({ report }) {
 
   return (
     <div>
-      <Button aria-label={`Open ${report.title}`} onClick={handleOpen} disabled={status === 'pending'}>
+      <Button
+        icon={FolderOpen}
+        aria-label={`Open ${report.title}`}
+        onClick={handleOpen}
+        disabled={status === 'pending'}
+      >
         {status === 'pending' ? 'Opening…' : 'Open'}
       </Button>
       {error.message && (

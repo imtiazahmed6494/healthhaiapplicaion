@@ -1,4 +1,7 @@
+import { History } from 'lucide-react'
 import { Link } from 'react-router'
+import EmptyState from '../components/common/EmptyState.jsx'
+import PageHeader from '../components/common/PageHeader.jsx'
 import PagedListStatus from '../components/common/PagedListStatus.jsx'
 import TimelineList from '../features/timeline/TimelineList.jsx'
 import { usePagedList } from '../hooks/usePagedList.js'
@@ -8,17 +11,16 @@ export default function TimelinePage() {
   const timeline = usePagedList(getTimeline)
   return (
     <>
-      <h1 className="text-3xl font-semibold">Health timeline</h1>
-      <p className="mt-2 mb-6 max-w-2xl text-stone-600">
+      <PageHeader title="Health timeline">
         Your incidents, diagnoses, medication dates and reports, newest first. Records without a
         date are listed under{' '}
-        <Link to="/health-records" className="font-medium text-teal-800 underline">
+        <Link to="/health-records" className="text-link">
           Health records
         </Link>
         .
-      </p>
+      </PageHeader>
       {timeline.status === 'ready' && timeline.count === 0 && (
-        <p className="py-6 text-stone-600">Nothing on your timeline yet.</p>
+        <EmptyState icon={History}>Nothing on your timeline yet.</EmptyState>
       )}
       <TimelineList entries={timeline.items} />
       <PagedListStatus list={timeline} />

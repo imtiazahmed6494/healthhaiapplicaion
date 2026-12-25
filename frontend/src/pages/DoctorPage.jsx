@@ -1,3 +1,4 @@
+import { ArrowLeft, RotateCw } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import Button from '../components/common/Button.jsx'
@@ -17,18 +18,20 @@ function DoctorDetails({ doctor }) {
     ['Contact', doctor.contact_information],
   ].filter(([, value]) => value)
   return (
-    <>
-      <h1 className="mb-3 text-3xl font-semibold break-words">{doctor.name}</h1>
+    <div className="card max-w-3xl">
+      <h1 className="mb-3 text-2xl font-semibold tracking-tight break-words sm:text-3xl">
+        {doctor.name}
+      </h1>
       <DirectoryStatus status={doctor.verification_status} />
-      <dl className="mt-6 max-w-2xl divide-y divide-stone-200 border-y border-stone-200">
+      <dl className="mt-6 divide-y divide-line border-t border-line">
         {rows.map(([label, value]) => (
-          <div key={label} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]">
-            <dt className="text-stone-600">{label}</dt>
+          <div key={label} className="grid gap-1 py-3.5 last:pb-0 sm:grid-cols-[12rem_1fr]">
+            <dt className="text-muted">{label}</dt>
             <dd className="break-words">{value}</dd>
           </div>
         ))}
       </dl>
-    </>
+    </div>
   )
 }
 
@@ -38,7 +41,8 @@ export default function DoctorPage() {
   const missing = error?.response?.status === 404
   return (
     <>
-      <Link to="/doctors" className="mb-6 inline-block font-medium text-teal-800 underline">
+      <Link to="/doctors" className="text-link mb-6 inline-flex min-h-11 items-center gap-2">
+        <ArrowLeft aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
         All doctors
       </Link>
       {!data && !error && <p role="status">Loading…</p>}
@@ -52,7 +56,7 @@ export default function DoctorPage() {
       {error && !missing && (
         <div className="space-y-3">
           <ErrorMessage>This page could not be loaded.</ErrorMessage>
-          <Button variant="secondary" onClick={retry}>
+          <Button variant="secondary" icon={RotateCw} onClick={retry}>
             Try again
           </Button>
         </div>

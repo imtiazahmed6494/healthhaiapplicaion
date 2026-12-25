@@ -1,15 +1,76 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
+/*
+ * Design tokens. Every text color here keeps at least 4.5:1 contrast (WCAG AA)
+ * on the page background, on glass and on the soft teal tint.
+ */
 @theme {
-  --font-sans: 'Segoe UI', system-ui, 'Noto Sans', 'Noto Sans Bengali', 'Nirmala UI', sans-serif;
+  --font-sans:
+    'Inter Variable', 'Noto Sans', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
+
+  --color-canvas: #eef6fb;
+  --color-ink: #12303d;
+  --color-muted: #46596a;
+  --color-line: #cfdfe8; /* decoration only */
+  --color-control: #5f7889; /* input borders need 3:1 */
+  --color-primary: #0f6e84;
+  --color-primary-dark: #0a5366;
+  --color-primary-soft: #dceff4;
+
+  --shadow-glass: 0 1px 2px rgb(18 48 61 / 0.05), 0 12px 32px -12px rgb(18 48 61 / 0.16);
 }
 
 @layer base {
+  html {
+    color-scheme: light;
+  }
+
   body {
-    @apply bg-stone-50 text-stone-900 antialiased;
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  /* Soft light behind the glass. A fixed layer scrolls smoothly on phones. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(40rem 32rem at 8% 0%, #cfe9f4 0%, transparent 70%),
+      radial-gradient(44rem 36rem at 100% 30%, #d3ecf0 0%, transparent 70%),
+      radial-gradient(40rem 32rem at 30% 100%, #dbeafa 0%, transparent 70%),
+      linear-gradient(#f5fafd, #eaf4fa);
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-teal-700;
+    @apply outline-2 outline-offset-2 outline-primary;
   }
+}
+
+/* A frosted white surface. */
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background-color: rgb(255 255 255 / 0.72);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(14px);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: white;
+    backdrop-filter: none;
+  }
+}
+
+/* A glass card with the standard corners and padding. */
+@utility card {
+  @apply glass rounded-2xl p-5 sm:p-7;
+}
+
+/* A glass card holding divided rows. It disappears while the list is empty. */
+@utility card-list {
+  @apply glass divide-y divide-line rounded-2xl px-5 empty:hidden sm:px-7;
+}
+
+@utility text-link {
+  @apply font-medium text-primary underline underline-offset-4 hover:text-primary-dark;
 }

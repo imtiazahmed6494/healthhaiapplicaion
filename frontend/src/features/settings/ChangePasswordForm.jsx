@@ -1,5 +1,7 @@
+import { Lock } from 'lucide-react'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
+import SectionTitle from '../../components/common/SectionTitle.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { changePassword } from '../../services/auth-service.js'
@@ -19,11 +21,11 @@ export default function ChangePasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-labelledby="change-password" className="space-y-5">
-      <h2 id="change-password" className="text-xl font-semibold">
+    <form onSubmit={handleSubmit} aria-labelledby="change-password" className="card space-y-5">
+      <SectionTitle id="change-password" icon={Lock}>
         Change password
-      </h2>
-      <p className="text-stone-600">This signs you out on your other devices.</p>
+      </SectionTitle>
+      <p className="text-muted">This signs you out on your other devices.</p>
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       <TextField
         label="Current password"
@@ -51,11 +53,11 @@ export default function ChangePasswordForm() {
         required
         error={error.fields.confirm_password}
       />
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={status === 'pending'}>
           {status === 'pending' ? 'Changing…' : 'Change password'}
         </Button>
-        <p role="status" className="text-teal-800">
+        <p role="status" className="text-primary">
           {status === 'done' && 'Password changed'}
         </p>
       </div>

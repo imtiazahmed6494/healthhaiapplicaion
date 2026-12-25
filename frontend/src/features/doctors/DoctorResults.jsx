@@ -13,21 +13,21 @@ export default function DoctorResults({ search, specialty, city }) {
     ),
   )
   return (
-    <section aria-label="Results" className="mt-6">
+    <section aria-label="Results" className="mt-8">
       {list.status === 'ready' && (
-        <p role="status" className="text-stone-600">
+        <p role="status" className="text-muted">
           {list.count === 0
             ? 'No doctors match your search.'
             : `${list.count} ${list.count === 1 ? 'doctor' : 'doctors'}`}
         </p>
       )}
-      <ul className="divide-y divide-stone-200">
+      <ul className="mt-4 grid gap-4 xl:grid-cols-2">
         {list.items.map((doctor) => (
-          <li key={doctor.id} className="py-5 break-words">
-            <Link to={`/doctors/${doctor.id}`} className="font-semibold text-teal-800 underline">
+          <li key={doctor.id} className="card break-words sm:p-6">
+            <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
               {doctor.name}
             </Link>
-            <p className="mb-2 text-stone-700">
+            <p className="mt-1 mb-4 text-muted">
               {doctor.specialty.name}, {doctor.facility}, {doctor.city}
             </p>
             <DirectoryStatus status={doctor.verification_status} />

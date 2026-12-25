@@ -1,6 +1,9 @@
+import { Plus } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 import Button from '../../components/common/Button.jsx'
+import EmptyState from '../../components/common/EmptyState.jsx'
 import PagedListStatus from '../../components/common/PagedListStatus.jsx'
+import SectionTitle from '../../components/common/SectionTitle.jsx'
 import { usePagedList } from '../../hooks/usePagedList.js'
 import {
   createRecord,
@@ -10,6 +13,7 @@ import {
 } from '../../services/health-service.js'
 import RecordCard from './RecordCard.jsx'
 import RecordForm from './RecordForm.jsx'
+import { ICONS } from './record-icons.js'
 
 const NEW = 'new'
 
@@ -34,32 +38,33 @@ export default function RecordSection({ recordType }) {
 
   return (
     <section aria-labelledby="record-section">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <h2
-          id="record-section"
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-xl font-semibold outline-none"
-        >
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <SectionTitle id="record-section" ref={headingRef} tabIndex={-1} icon={ICONS[type]}>
           {title}
-        </h2>
-        {editing !== NEW && <Button onClick={() => setEditing(NEW)}>Add {singular}</Button>}
+        </SectionTitle>
+        {editing !== NEW && (
+          <Button icon={Plus} onClick={() => setEditing(NEW)} className="shrink-0">
+            Add {singular}
+          </Button>
+        )}
       </div>
       {editing === NEW && (
-        <RecordForm
-          recordType={recordType}
-          onSave={(values) => finish(createRecord(type, values))}
-          onCancel={close}
-        />
+        <div className="card mb-6">
+          <RecordForm
+            recordType={recordType}
+            onSave={(values) => finish(createRecord(type, values))}
+            onCancel={close}
+          />
+        </div>
       )}
       {list.status === 'ready' && list.count === 0 && editing !== NEW && (
-        <p className="py-6 text-stone-600">{recordType.empty}</p>
+        <EmptyState icon={ICONS[type]}>{recordType.empty}</EmptyState>
       )}
-      <ul className="divide-y divide-stone-200">
+      <ul className="card-list">
         {list.items.map((record) => (
           <li key={record.id}>
             {editing === record.id ? (
-              <div className="py-5">
+              <div className="py-6">
                 <RecordForm
                   recordType={recordType}
                   record={record}

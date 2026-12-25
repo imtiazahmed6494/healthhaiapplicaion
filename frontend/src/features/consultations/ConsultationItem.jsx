@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { Link } from 'react-router'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
@@ -24,22 +25,20 @@ export default function ConsultationItem({ consultation, onChange }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-start sm:justify-between">
+    <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0 space-y-1 break-words">
-        <p className="font-medium text-teal-800">{STATUSES[requestStatus]}</p>
-        <Link to={`/doctors/${doctor.id}`} className="font-semibold underline">
+        <p className="text-sm font-medium text-primary">{STATUSES[requestStatus]}</p>
+        <Link to={`/doctors/${doctor.id}`} className="text-link font-semibold">
           {doctor.name}
         </Link>
-        <p className="text-stone-700">
+        <p className="text-muted">
           {doctor.specialty.name}, {doctor.facility}, {doctor.city}
         </p>
         {consultation.preferred_date && (
-          <p className="text-stone-700">
-            Preferred date: {formatDate(consultation.preferred_date)}
-          </p>
+          <p className="text-muted">Preferred date: {formatDate(consultation.preferred_date)}</p>
         )}
         {consultation.message && (
-          <p className="whitespace-pre-line text-stone-700">{consultation.message}</p>
+          <p className="whitespace-pre-line text-muted">{consultation.message}</p>
         )}
         <DirectoryStatus status={doctor.verification_status} />
         {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
@@ -47,6 +46,7 @@ export default function ConsultationItem({ consultation, onChange }) {
       {CANCELLABLE.includes(requestStatus) && (
         <Button
           variant="secondary"
+          icon={X}
           aria-label={`Cancel request for ${doctor.name}`}
           onClick={handleCancel}
           disabled={status === 'pending'}

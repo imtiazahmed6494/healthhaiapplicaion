@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react'
 import Button from './Button.jsx'
 import ErrorMessage from './ErrorMessage.jsx'
 
@@ -5,7 +6,7 @@ import ErrorMessage from './ErrorMessage.jsx'
 export default function PagedListStatus({ list }) {
   if (list.status === 'loading') {
     return (
-      <p role="status" className="py-6 text-stone-600">
+      <p role="status" className="py-6 text-muted">
         Loading…
       </p>
     )
@@ -14,7 +15,7 @@ export default function PagedListStatus({ list }) {
     return (
       <div className="space-y-3 py-6">
         <ErrorMessage>This list could not be loaded.</ErrorMessage>
-        <Button variant="secondary" onClick={list.retry}>
+        <Button variant="secondary" icon={RotateCw} onClick={list.retry}>
           Try again
         </Button>
       </div>
@@ -26,7 +27,7 @@ export default function PagedListStatus({ list }) {
       <Button variant="secondary" onClick={list.loadMore}>
         Show more
       </Button>
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         Showing {list.items.length} of {list.count}
       </p>
     </div>

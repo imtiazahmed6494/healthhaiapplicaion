@@ -1,26 +1,46 @@
+import {
+  Bell,
+  ChartColumn,
+  ClipboardList,
+  History,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Settings,
+  Stethoscope,
+  UserRound,
+  X,
+} from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../../context/auth-context.js'
 import Button from '../common/Button.jsx'
+import ErrorMessage from '../common/ErrorMessage.jsx'
 import SafetyNotice from '../common/SafetyNotice.jsx'
+import Brand from './Brand.jsx'
 
 const PAGES = [
-  ['/dashboard', 'Dashboard'],
-  ['/health-records', 'Health records'],
-  ['/health-timeline', 'Timeline'],
-  ['/health-trends', 'Trends'],
-  ['/reminders', 'Reminders'],
-  ['/doctors', 'Doctors'],
-  ['/profile', 'Profile'],
-  ['/settings', 'Settings'],
+  ['/dashboard', 'Dashboard', LayoutDashboard],
+  ['/health-records', 'Health records', ClipboardList],
+  ['/health-timeline', 'Timeline', History],
+  ['/health-trends', 'Trends', ChartColumn],
+  ['/reminders', 'Reminders', Bell],
+  ['/doctors', 'Doctors', Stethoscope],
+  ['/profile', 'Profile', UserRound],
+  ['/settings', 'Settings', Settings],
 ]
 
 const navClass = ({ isActive }) =>
-  `flex min-h-11 items-center ${isActive ? 'font-semibold text-teal-900' : 'text-stone-700'}`
+  `flex min-h-11 items-center gap-3 rounded-xl px-3 transition-colors ${
+    isActive
+      ? 'bg-primary-soft font-semibold text-primary-dark'
+      : 'text-muted hover:bg-white/80 hover:text-ink'
+  }`
 
 export default function AppLayout() {
   const { user, logout } = useAuth()
   const [failed, setFailed] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false) // small screens only
 
   async function handleLogout() {
     setFailed(false)
@@ -33,38 +53,68 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
-          <Link to="/dashboard" className="font-semibold text-teal-900">
-            SwasthoBondhu AI
-          </Link>
-          <div className="flex min-w-0 items-center gap-4">
-            <span className="hidden truncate text-sm text-stone-600 sm:block">{user.email}</span>
-            <Button variant="secondary" onClick={handleLogout} className="shrink-0">
-              Log out
+    <div className="mx-auto min-h-dvh max-w-7xl lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10 lg:px-6">
+      <header className="sticky top-0 z-10 p-3 lg:h-dvh lg:px-0 lg:py-6">
+        <div className="glass flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-y-auto rounded-2xl p-3 lg:h-full lg:max-h-none lg:p-4">
+          <div className="flex items-center justify-between gap-2">
+            <Link to="/dashboard" className="min-w-0 rounded-xl lg:mb-6">
+              <Brand />
+            </Link>
+            <Button
+              variant="secondary"
+              icon={menuOpen ? X : Menu}
+              aria-expanded={menuOpen}
+              aria-controls="main-menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="shrink-0 lg:hidden"
+            >
+              Menu
             </Button>
           </div>
+          <div
+            id="main-menu"
+            className={`${menuOpen ? 'flex' : 'hidden'} mt-3 flex-1 flex-col gap-4 lg:mt-0 lg:flex`}
+          >
+            <nav aria-label="Main" className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
+              {PAGES.map(([path, label, Icon]) => (
+                <NavLink
+                  key={path}
+                  to={path}
+                  className={navClass}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
+            <div className="mt-auto space-y-3 border-t border-line pt-4">
+              <span className="block truncate px-1 text-sm text-muted" title={user.email}>
+                {user.email}
+              </span>
+              <Button variant="secondary" icon={LogOut} onClick={handleLogout} className="w-full">
+                Log out
+              </Button>
+            </div>
+          </div>
         </div>
-        <nav aria-label="Main" className="mx-auto flex max-w-5xl flex-wrap gap-x-6 px-6">
-          {PAGES.map(([path, label]) => (
-            <NavLink key={path} to={path} className={navClass}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
       </header>
-      {failed && (
-        <p role="alert" className="bg-red-50 px-6 py-3 text-center text-sm text-red-800">
-          You are still signed in because the server could not be reached. Try logging out again.
-        </p>
-      )}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
-        <Outlet />
-      </main>
-      <footer className="mx-auto w-full max-w-5xl px-6 py-8 text-stone-600">
-        <SafetyNotice className="max-w-2xl" />
-      </footer>
+      <div className="flex min-w-0 flex-col px-4 sm:px-6 lg:px-0">
+        {failed && (
+          <div className="mt-4 lg:mt-6">
+            <ErrorMessage>
+              You are still signed in because the server could not be reached. Try logging out
+              again.
+            </ErrorMessage>
+          </div>
+        )}
+        <main className="w-full flex-1 py-6 lg:py-10">
+          <Outlet />
+        </main>
+        <footer className="mt-4 border-t border-line py-8 text-muted">
+          <SafetyNotice className="max-w-2xl" />
+        </footer>
+      </div>
     </div>
   )
 }

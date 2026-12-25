@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
@@ -54,17 +55,19 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
       ref={formRef}
       onSubmit={handleSubmit}
       aria-label={record ? `Edit ${recordType.singular}` : `Add ${recordType.singular}`}
-      className="space-y-5 rounded-xl border border-stone-300 bg-white p-5"
+      className="space-y-5"
     >
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
-      {recordType.note && <p className="text-sm text-stone-600">{recordType.note}</p>}
+      {recordType.note && <p className="text-sm text-muted">{recordType.note}</p>}
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map(({ rules, ...field }) => (
           <div key={field.name} className={field.as === 'textarea' ? 'sm:col-span-2' : ''}>
             <TextField
               {...field}
               max={rules?.past ? today() : undefined}
-              defaultValue={record?.[field.name] ?? (rules?.startsToday && !record ? today() : undefined)}
+              defaultValue={
+                record?.[field.name] ?? (rules?.startsToday && !record ? today() : undefined)
+              }
               error={error.fields[field.name]}
             />
           </div>
@@ -73,8 +76,8 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
       {recordType.hasSymptoms && (
         <SymptomFields symptoms={symptoms} onChange={setSymptoms} error={error.fields.symptoms} />
       )}
-      <div className="flex gap-3">
-        <Button type="submit" disabled={pending}>
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" icon={Check} disabled={pending}>
           {pending ? 'Saving…' : 'Save'}
         </Button>
         <Button variant="secondary" onClick={onCancel} disabled={pending}>

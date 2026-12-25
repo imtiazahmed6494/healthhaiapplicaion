@@ -5,7 +5,14 @@ import { CONTROL } from './fieldStyles.js'
  * A labelled control with an optional hint or error.
  * `as` is input, textarea or select. For a select, pass `options` as [value, label] pairs.
  */
-export default function TextField({ label, hint, error, as: Control = 'input', options, ...props }) {
+export default function TextField({
+  label,
+  hint,
+  error,
+  as: Control = 'input',
+  options,
+  ...props
+}) {
   const id = useId()
   const note = error ?? hint
   return (
@@ -30,7 +37,7 @@ export default function TextField({ label, hint, error, as: Control = 'input', o
         <p
           id={`${id}-note`}
           role={error ? 'alert' : undefined}
-          className={`mt-1.5 text-sm ${error ? 'text-red-800' : 'text-stone-600'}`}
+          className={`mt-1.5 text-sm ${error ? 'text-red-800' : 'text-muted'}`}
         >
           {note}
         </p>
