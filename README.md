@@ -16,19 +16,20 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | 4 | Personal health memory | Not started |
 | 5 | Medical RAG with pgvector | Not started |
 | 6 | Safety engine | Not started |
-| 7 | Doctor directory | Not started |
+| 7 | Doctor directory | Done, with sample data |
 | 8 | End-to-end testing and demo guide | Not started |
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
-decisions in [documentation/phase-2.md](documentation/phase-2.md).
+decisions in [phase-2.md](documentation/phase-2.md) and
+[phase-7.md](documentation/phase-7.md). Phase 7 was built before the AI phases (3 to 6).
 
 ## Structure
 
 ```
 backend/
   config/        Django settings and root URLs
-  apps/          One Django app per domain (accounts, profiles, health_records, incidents)
+  apps/          One Django app per domain (accounts, profiles, doctors and so on)
   ai_engine/     LLM, tools, memory, RAG, safety, validators (empty until Phase 3)
 frontend/src/
   pages/         One component per route
@@ -96,7 +97,8 @@ Then create the tables and start the API:
 
 ```bash
 python manage.py migrate
-python manage.py createsuperuser   # optional, for http://localhost:8000/admin/
+python manage.py load_sample_doctors   # invented doctors for demos
+python manage.py createsuperuser       # optional, for http://localhost:8000/admin/
 python manage.py runserver
 ```
 
@@ -131,6 +133,8 @@ cd frontend && npm test && npm run lint && npm run build
 | POST | `/api/auth/refresh/` | Refresh cookie |
 | POST | `/api/auth/logout/` | Refresh cookie |
 | GET | `/api/auth/me/` | Access token |
+| POST | `/api/auth/change-password/` | Access token and current password |
+| POST | `/api/auth/delete-account/` | Access token and current password |
 | GET, PATCH | `/api/profile/` | Own profile |
 | GET, POST | `/api/health/history/` | Own records |
 | GET, POST | `/api/health/allergies/` | Own records |
@@ -138,5 +142,8 @@ cd frontend && npm test && npm run lint && npm run build
 | GET, POST | `/api/health/incidents/` | Own records, with a `symptoms` list |
 | GET, PATCH, DELETE | `/api/health/<type>/<id>/` | Own record. Anyone else's is a 404 |
 | GET | `/api/health/timeline/` | Own dated records, newest first |
+| GET | `/api/doctors/` | Signed in. Filters: `search`, `specialty` (slug), `city` |
+| GET | `/api/doctors/<id>/` | Signed in |
+| GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |
 
 Lists return 20 records a page as `count`, `next`, `previous` and `results`. Use `?page=2` for more.

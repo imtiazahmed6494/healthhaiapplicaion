@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'
-import { describeError } from '../../services/api-errors.js'
+import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { today } from '../../utils/dates.js'
 import SymptomFields from './SymptomFields.jsx'
-
-const NO_ERROR = { message: null, fields: {} }
 
 const withKeys = (symptoms = []) =>
   symptoms.map((symptom) => ({ ...symptom, key: crypto.randomUUID() }))
@@ -26,27 +24,20 @@ function readForm(form, fields) {
 export default function RecordForm({ recordType, record, onSave, onCancel }) {
   const formRef = useRef(null)
   const [symptoms, setSymptoms] = useState(() => withKeys(record?.symptoms))
-  const [error, setError] = useState(NO_ERROR)
-  const [pending, setPending] = useState(false)
+  const { error, status, submit } = useFormSubmit()
+  const pending = status === 'pending'
 
   useEffect(() => {
     formRef.current.elements[0].focus()
   }, [])
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault()
     const values = readForm(event.currentTarget, recordType.fields)
     if (recordType.hasSymptoms) {
       values.symptoms = symptoms.map((symptom) => ({ ...symptom, key: undefined }))
     }
-    setError(NO_ERROR)
-    setPending(true)
-    try {
-      await onSave(values)
-    } catch (requestError) {
-      setError(describeError(requestError))
-      setPending(false)
-    }
+    submit(() => onSave(values))
   }
 
   return (

@@ -48,9 +48,7 @@ export default function DashboardPage() {
           </Link>
         )}
       </section>
-      <p className="text-stone-600">
-        The AI assistant and doctor directory are not available yet.
-      </p>
+      <p className="text-stone-600">The AI assistant is not available yet.</p>
     </div>
   )
 }

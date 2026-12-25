@@ -62,3 +62,24 @@ class LoginSerializer(serializers.Serializer):
             raise AuthenticationFailed("Email or password is incorrect.")
         attrs["user"] = user
         return attrs
+
+
+class ConfirmPasswordSerializer(serializers.Serializer):
+    """Asks signed-in users for their password again before a sensitive change."""
+
+    current_password = serializers.CharField(
+        write_only=True, max_length=128, trim_whitespace=False
+    )
+
+    def validate_current_password(self, value: str) -> str:
+        if not self.context["request"].user.check_password(value):
+            raise serializers.ValidationError("This password is incorrect.")
+        return value
+
+
+class ChangePasswordSerializer(ConfirmPasswordSerializer):
+    new_password = serializers.CharField(write_only=True, max_length=128, trim_whitespace=False)
+
+    def validate_new_password(self, value: str) -> str:
+        validate_password(value, user=self.context["request"].user)
+        return value

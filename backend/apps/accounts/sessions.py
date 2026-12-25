@@ -7,6 +7,7 @@ from django.conf import settings
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import User
@@ -46,4 +47,12 @@ def read_refresh_token(request: Request) -> RefreshToken | None:
 def clear_session_cookie(response: Response) -> None:
     response.delete_cookie(
         settings.REFRESH_COOKIE_NAME, path=settings.REFRESH_COOKIE_PATH, samesite="Lax"
+    )
+
+
+def revoke_all_sessions(user: User) -> None:
+    """Revokes every refresh token of this user, on all devices."""
+    BlacklistedToken.objects.bulk_create(
+        [BlacklistedToken(token=token) for token in OutstandingToken.objects.filter(user=user)],
+        ignore_conflicts=True,
     )

@@ -3,11 +3,14 @@ import AppLayout from './components/layout/AppLayout.jsx'
 import AuthLayout from './components/layout/AuthLayout.jsx'
 import { GuestRoute, ProtectedRoute } from './features/auth/RouteGuards.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
+import DoctorPage from './pages/DoctorPage.jsx'
+import DoctorsPage from './pages/DoctorsPage.jsx'
 import HealthRecordsPage from './pages/HealthRecordsPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import SettingsPage from './pages/SettingsPage.jsx'
 import TimelinePage from './pages/TimelinePage.jsx'
 
 export default function App() {
@@ -25,6 +28,9 @@ export default function App() {
           <Route path="/health-records/:section?" element={<HealthRecordsPage />} />
           <Route path="/health-timeline" element={<TimelinePage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/doctors" element={<DoctorsPage />} />
+          <Route path="/doctors/:id" element={<DoctorPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

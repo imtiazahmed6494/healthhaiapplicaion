@@ -42,6 +42,10 @@ export function AuthProvider({ children }) {
         await authService.logout()
         setSession(SIGNED_OUT)
       },
+      deleteAccount: async (confirmation) => {
+        await authService.deleteAccount(confirmation)
+        setSession(SIGNED_OUT)
+      },
     }),
     [session, restore],
   )

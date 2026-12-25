@@ -8,7 +8,9 @@ const PAGES = [
   ['/dashboard', 'Dashboard'],
   ['/health-records', 'Health records'],
   ['/health-timeline', 'Timeline'],
+  ['/doctors', 'Doctors'],
   ['/profile', 'Profile'],
+  ['/settings', 'Settings'],
 ]
 
 const navClass = ({ isActive }) =>

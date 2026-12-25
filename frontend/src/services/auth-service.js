@@ -1,4 +1,4 @@
-import { publicClient, setAccessToken } from './api-client.js'
+import { apiClient, publicClient, setAccessToken } from './api-client.js'
 
 async function startSession(path, credentials) {
   const { data } = await publicClient.post(path, credentials)
@@ -12,5 +12,16 @@ export const register = (credentials) => startSession('/auth/register/', credent
 
 export async function logout() {
   await publicClient.post('/auth/logout/')
+  setAccessToken(null)
+}
+
+/** Ends every other session. This one continues with new tokens. */
+export async function changePassword(passwords) {
+  const { data } = await apiClient.post('/auth/change-password/', passwords)
+  setAccessToken(data.access)
+}
+
+export async function deleteAccount(confirmation) {
+  await apiClient.post('/auth/delete-account/', confirmation)
   setAccessToken(null)
 }

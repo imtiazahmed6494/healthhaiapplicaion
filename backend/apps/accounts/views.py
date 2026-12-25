@@ -1,3 +1,4 @@
+from django.db import transaction
 from rest_framework import status
 from rest_framework.exceptions import NotAuthenticated
 from rest_framework.request import Request
@@ -7,8 +8,20 @@ from rest_framework_simplejwt.settings import api_settings as jwt_settings
 
 from .models import User
 from .permissions import IsTrustedOrigin
-from .serializers import LoginSerializer, RegisterSerializer, UserSerializer
-from .sessions import clear_session_cookie, read_refresh_token, session_payload, start_session
+from .serializers import (
+    ChangePasswordSerializer,
+    ConfirmPasswordSerializer,
+    LoginSerializer,
+    RegisterSerializer,
+    UserSerializer,
+)
+from .sessions import (
+    clear_session_cookie,
+    read_refresh_token,
+    revoke_all_sessions,
+    session_payload,
+    start_session,
+)
 
 
 class PublicAuthView(APIView):
@@ -65,6 +78,38 @@ class LogoutView(PublicAuthView):
         refresh = read_refresh_token(request)
         if refresh is not None:
             refresh.blacklist()
+        response = Response(status=status.HTTP_204_NO_CONTENT)
+        clear_session_cookie(response)
+        return response
+
+
+class ChangePasswordView(APIView):
+    """Changes the password and signs out every other device."""
+
+    throttle_scope = "credentials"
+
+    @transaction.atomic
+    def post(self, request: Request) -> Response:
+        serializer = ChangePasswordSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        user = request.user
+        user.set_password(serializer.validated_data["new_password"])
+        user.save(update_fields=["password"])
+        revoke_all_sessions(user)
+        return start_session(user, status.HTTP_200_OK)
+
+
+class DeleteAccountView(APIView):
+    """Permanently deletes the account and every record that belongs to it."""
+
+    throttle_scope = "credentials"
+
+    @transaction.atomic
+    def post(self, request: Request) -> Response:
+        serializer = ConfirmPasswordSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        revoke_all_sessions(request.user)
+        request.user.delete()
         response = Response(status=status.HTTP_204_NO_CONTENT)
         clear_session_cookie(response)
         return response

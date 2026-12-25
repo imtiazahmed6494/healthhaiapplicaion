@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "apps.profiles",
     "apps.health_records",
     "apps.incidents",
+    "apps.doctors",
 ]
 
 MIDDLEWARE = [
@@ -94,7 +95,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 20,
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {
-        "credentials": "10/min",  # register and login, per client IP
+        "credentials": "10/min",  # anything that checks a password, per client IP or user
         "session": "60/min",  # refresh and logout, per client IP
     },
 }

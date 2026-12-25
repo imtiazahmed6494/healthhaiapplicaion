@@ -10,7 +10,7 @@ export function fakeApi(routes) {
   const adapter = async (config) => {
     const method = config.method.toUpperCase()
     const body = config.data ? JSON.parse(config.data) : undefined
-    calls.push({ method, url: config.url, body })
+    calls.push({ method, url: config.url, params: config.params, body })
     const route = routes[`${method} ${config.url}`] ?? routes[config.url]
     const result = await route(config, body)
     if (!result) throw new AxiosError('Network Error', 'ERR_NETWORK', config)
