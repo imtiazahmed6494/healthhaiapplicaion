@@ -1,6 +1,11 @@
 import { useId } from 'react'
+import { CONTROL } from './fieldStyles.js'
 
-export default function TextField({ label, hint, error, ...inputProps }) {
+/**
+ * A labelled control with an optional hint or error.
+ * `as` is input, textarea or select. For a select, pass `options` as [value, label] pairs.
+ */
+export default function TextField({ label, hint, error, as: Control = 'input', options, ...props }) {
   const id = useId()
   const note = error ?? hint
   return (
@@ -8,13 +13,19 @@ export default function TextField({ label, hint, error, ...inputProps }) {
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
         {label}
       </label>
-      <input
+      <Control
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={note ? `${id}-note` : undefined}
-        className="block min-h-11 w-full rounded-lg border border-stone-400 bg-white px-3 py-2 aria-invalid:border-red-700"
-        {...inputProps}
-      />
+        className={CONTROL}
+        {...props}
+      >
+        {options?.map(([value, text]) => (
+          <option key={value} value={value}>
+            {text}
+          </option>
+        ))}
+      </Control>
       {note && (
         <p
           id={`${id}-note`}

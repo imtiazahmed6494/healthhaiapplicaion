@@ -7,4 +7,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/status/", StatusView.as_view(), name="status"),
     path("api/auth/", include("apps.accounts.urls")),
+    path("api/profile/", include("apps.profiles.urls")),
+    path("api/health/", include("apps.health_records.urls")),
+    path("api/health/", include("apps.incidents.urls")),
 ]

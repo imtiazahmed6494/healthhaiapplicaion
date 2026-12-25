@@ -11,7 +11,7 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | Phase | Scope | State |
 | --- | --- | --- |
 | 1 | Project foundation and authentication | Done |
-| 2 | Profile, health records, incidents, timeline | Not started |
+| 2 | Profile, health records, incidents, timeline | Done |
 | 3 | AI assistant and controlled tool calling | Not started |
 | 4 | Personal health memory | Not started |
 | 5 | Medical RAG with pgvector | Not started |
@@ -20,14 +20,15 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | 8 | End-to-end testing and demo guide | Not started |
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
-decisions are in [documentation/phase-1.md](documentation/phase-1.md).
+decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
+decisions in [documentation/phase-2.md](documentation/phase-2.md).
 
 ## Structure
 
 ```
 backend/
   config/        Django settings and root URLs
-  apps/          One Django app per domain (currently accounts)
+  apps/          One Django app per domain (accounts, profiles, health_records, incidents)
   ai_engine/     LLM, tools, memory, RAG, safety, validators (empty until Phase 3)
 frontend/src/
   pages/         One component per route
@@ -116,7 +117,7 @@ Open <http://localhost:5173>.
 ## Checks
 
 ```bash
-cd backend && python manage.py test
+cd backend && python manage.py test --parallel
 cd frontend && npm test && npm run lint && npm run build
 ```
 
@@ -130,3 +131,12 @@ cd frontend && npm test && npm run lint && npm run build
 | POST | `/api/auth/refresh/` | Refresh cookie |
 | POST | `/api/auth/logout/` | Refresh cookie |
 | GET | `/api/auth/me/` | Access token |
+| GET, PATCH | `/api/profile/` | Own profile |
+| GET, POST | `/api/health/history/` | Own records |
+| GET, POST | `/api/health/allergies/` | Own records |
+| GET, POST | `/api/health/medications/` | Own records |
+| GET, POST | `/api/health/incidents/` | Own records, with a `symptoms` list |
+| GET, PATCH, DELETE | `/api/health/<type>/<id>/` | Own record. Anyone else's is a 404 |
+| GET | `/api/health/timeline/` | Own dated records, newest first |
+
+Lists return 20 records a page as `count`, `next`, `previous` and `results`. Use `?page=2` for more.

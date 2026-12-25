@@ -1,30 +1,56 @@
+import { Link } from 'react-router'
+import PagedListStatus from '../components/common/PagedListStatus.jsx'
 import { useAuth } from '../context/auth-context.js'
+import TimelineList from '../features/timeline/TimelineList.jsx'
+import { usePagedList } from '../hooks/usePagedList.js'
+import { getTimeline } from '../services/health-service.js'
 
-const PLANNED = [
-  ['Health records', 'Medical history, allergies, medications and past incidents.'],
-  ['AI assistant', 'General health information with sources you can check.'],
-  ['Doctor directory', 'Search by specialty and location.'],
-]
+const RECENT = 3
+const linkClass = 'font-medium text-teal-800 underline'
 
 export default function DashboardPage() {
   const { user } = useAuth()
+  const timeline = usePagedList(getTimeline)
+  const isEmpty = timeline.status === 'ready' && timeline.count === 0
   return (
-    <>
-      <h1 className="text-3xl font-semibold">Your account is ready</h1>
-      <p className="mt-2 break-words text-stone-600">Signed in as {user.email}</p>
-      <section aria-labelledby="planned" className="mt-10 max-w-2xl">
-        <h2 id="planned" className="text-lg font-semibold">
-          Not available yet
+    <div className="max-w-2xl space-y-12">
+      <div>
+        <h1 className="text-3xl font-semibold">Dashboard</h1>
+        <p className="mt-2 break-words text-stone-600">Signed in as {user.email}</p>
+      </div>
+      <section aria-labelledby="recent">
+        <h2 id="recent" className="text-xl font-semibold">
+          Recent health events
         </h2>
-        <ul className="mt-3 divide-y divide-stone-200 border-y border-stone-200">
-          {PLANNED.map(([name, description]) => (
-            <li key={name} className="py-4">
-              <p className="font-medium">{name}</p>
-              <p className="text-stone-600">{description}</p>
-            </li>
-          ))}
-        </ul>
+        {isEmpty ? (
+          <p className="mt-3 text-stone-600">
+            Nothing here yet. Start with your{' '}
+            <Link to="/health-records/conditions" className={linkClass}>
+              conditions
+            </Link>
+            ,{' '}
+            <Link to="/health-records/allergies" className={linkClass}>
+              allergies
+            </Link>{' '}
+            or{' '}
+            <Link to="/health-records/medications" className={linkClass}>
+              medications
+            </Link>
+            .
+          </p>
+        ) : (
+          <TimelineList entries={timeline.items.slice(0, RECENT)} />
+        )}
+        <PagedListStatus list={{ ...timeline, hasMore: false }} />
+        {timeline.count > RECENT && (
+          <Link to="/health-timeline" className={linkClass}>
+            See all {timeline.count} events
+          </Link>
+        )}
       </section>
-    </>
+      <p className="text-stone-600">
+        The AI assistant and doctor directory are not available yet.
+      </p>
+    </div>
   )
 }

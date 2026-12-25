@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Button from '../../components/common/Button.jsx'
+import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { describeError } from '../../services/api-errors.js'
 
@@ -30,11 +31,7 @@ export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAcc
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {error.message && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
-          {error.message}
-        </p>
-      )}
+      {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       <TextField
         label="Email"
         name="email"

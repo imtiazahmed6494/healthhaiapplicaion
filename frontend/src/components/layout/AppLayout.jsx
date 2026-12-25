@@ -1,8 +1,18 @@
 import { useState } from 'react'
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../../context/auth-context.js'
 import Button from '../common/Button.jsx'
 import SafetyNotice from '../common/SafetyNotice.jsx'
+
+const PAGES = [
+  ['/dashboard', 'Dashboard'],
+  ['/health-records', 'Health records'],
+  ['/health-timeline', 'Timeline'],
+  ['/profile', 'Profile'],
+]
+
+const navClass = ({ isActive }) =>
+  `flex min-h-11 items-center ${isActive ? 'font-semibold text-teal-900' : 'text-stone-700'}`
 
 export default function AppLayout() {
   const { user, logout } = useAuth()
@@ -32,6 +42,13 @@ export default function AppLayout() {
             </Button>
           </div>
         </div>
+        <nav aria-label="Main" className="mx-auto flex max-w-5xl flex-wrap gap-x-6 px-6">
+          {PAGES.map(([path, label]) => (
+            <NavLink key={path} to={path} className={navClass}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
       </header>
       {failed && (
         <p role="alert" className="bg-red-50 px-6 py-3 text-center text-sm text-red-800">

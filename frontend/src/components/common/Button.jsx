@@ -1,6 +1,7 @@
 const VARIANTS = {
   primary: 'bg-teal-800 text-white hover:bg-teal-900',
   secondary: 'border border-stone-300 bg-white text-stone-800 hover:bg-stone-100',
+  danger: 'bg-red-800 text-white hover:bg-red-900',
 }
 
 export default function Button({ variant = 'primary', type = 'button', className = '', ...props }) {
