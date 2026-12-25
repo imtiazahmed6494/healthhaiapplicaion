@@ -16,7 +16,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition-colors disabled:cursor-wait disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition active:scale-[0.97] motion-reduce:transform-none disabled:cursor-wait disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
       {...props}
     >
       {Icon && <Icon aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.75} />}

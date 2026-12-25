@@ -41,7 +41,7 @@ export default function DoctorPage() {
   const missing = error?.response?.status === 404
   return (
     <>
-      <Link to="/doctors" className="text-link mb-6 inline-flex min-h-11 items-center gap-2">
+      <Link to="/doctors" className="text-link mb-6 hidden min-h-11 items-center gap-2 lg:inline-flex">
         <ArrowLeft aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
         All doctors
       </Link>

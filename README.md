@@ -20,13 +20,15 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | - | Password reset, account settings, reminders, trends | Done |
 | - | Admin dashboard | Done, without knowledge documents (Phase 5) |
 | - | Medical report upload | Done, without reading text from files |
+| - | Phone app layout and home screen installation | Done, needs https to install fully |
 | 8 | End-to-end testing and demo guide | Not started |
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
 decisions in [phase-2.md](documentation/phase-2.md) and
 [phase-7.md](documentation/phase-7.md),
-[report-upload.md](documentation/report-upload.md)
+[report-upload.md](documentation/report-upload.md),
+[phone-app.md](documentation/phone-app.md)
 and [admin-dashboard.md](documentation/admin-dashboard.md). All non-AI features were built before the AI phases (3 to 6).
 
 ## Structure

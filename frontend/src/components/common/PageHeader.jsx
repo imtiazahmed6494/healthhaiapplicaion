@@ -1,10 +1,10 @@
-/** The page title with an optional introduction. */
+/** The page title with an optional introduction. On phones the top bar shows the title. */
 export default function PageHeader({ title, children }) {
   return (
-    <div className="mb-8">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+    <div className={children ? 'mb-5 lg:mb-8' : 'max-lg:contents lg:mb-8'}>
+      <h1 className="text-3xl font-semibold tracking-tight max-lg:sr-only">{title}</h1>
       {children && (
-        <p className="mt-2 max-w-2xl leading-relaxed break-words text-muted">{children}</p>
+        <p className="max-w-2xl lg:mt-2 leading-relaxed break-words text-muted">{children}</p>
       )}
     </div>
   )

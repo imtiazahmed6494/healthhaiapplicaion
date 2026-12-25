@@ -12,7 +12,7 @@ const FEATURES = [
 export default function AuthLayout() {
   return (
     <div className="mx-auto grid min-h-dvh max-w-6xl grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1 lg:gap-12">
-      <header className="flex flex-col justify-between gap-8 px-6 pt-8 sm:px-10 lg:py-14">
+      <header className="flex flex-col justify-between gap-8 px-6 pt-[calc(2rem+env(safe-area-inset-top))] sm:px-10 lg:py-14">
         <p className="mx-auto w-full max-w-md text-lg lg:mx-0">
           <Brand />
         </p>

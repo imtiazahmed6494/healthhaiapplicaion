@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { RotateCw } from '../../components/common/icons.js'
+import Brand from '../../components/layout/Brand.jsx'
 import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
 
@@ -8,9 +9,12 @@ function SessionPending() {
   return (
     <main className="grid min-h-dvh place-items-center p-6 text-center">
       {status === 'loading' ? (
-        <p role="status" className="text-muted">
-          Loading…
-        </p>
+        <div className="grid justify-items-center gap-4">
+          <Brand />
+          <p role="status" className="text-muted">
+            Loading…
+          </p>
+        </div>
       ) : (
         <div role="alert" className="card max-w-sm space-y-4">
           <h1 className="text-xl font-semibold">We could not reach the server</h1>

@@ -58,7 +58,7 @@ test('adds, edits and deletes a record', async () => {
   await click('Edit Synthetic condition')
   await userEvent.type(screen.getByLabelText('Notes'), 'A note')
   await click('Save')
-  expect(await screen.findByText('A note')).toBeVisible()
+  expect(await screen.findByText('A note', { selector: 'p' })).toBeVisible()
 
   await click('Delete Synthetic condition')
   expect(sent('DELETE')).toHaveLength(0)
