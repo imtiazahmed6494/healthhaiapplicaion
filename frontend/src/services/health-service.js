@@ -12,9 +12,12 @@ export const updateProfile = (changes) => getData(apiClient.patch('/profile/', c
 export const getTimeline = (page = 1) =>
   getData(apiClient.get('/health/timeline/', { params: { page } }))
 
-/** `type` is the API path of a list, such as health/allergies or reminders. */
-export const listRecords = (type, page = 1) =>
-  getData(apiClient.get(`/${type}/`, { params: { page } }))
+/**
+ * `type` is the API path of a list, such as health/allergies or reminders.
+ * `filters` holds further query parameters.
+ */
+export const listRecords = (type, page = 1, filters = {}) =>
+  getData(apiClient.get(`/${type}/`, { params: { ...filters, page } }))
 export function createRecord(type, record) {
   const hasFile = Object.values(record).some((value) => value instanceof File)
   if (!hasFile) return getData(apiClient.post(`/${type}/`, record))

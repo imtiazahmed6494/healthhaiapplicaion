@@ -9,7 +9,7 @@ trends. Built before Phases 3 to 6 because none of it depends on AI.
 | --- | --- |
 | Entries are `sample`, `unverified` or `verified`, and the status is shown everywhere | Users can always tell invented or unchecked entries apart. |
 | Sample doctors are named "Sample Cardiologist 1" and have no contact details | An invented realistic name or number could belong to a real person. |
-| Administrators manage doctors and specialties in Django admin | It already provides the forms and permissions. |
+| Administrators first managed doctors and specialties in Django admin | It already provides the forms and permissions. The [admin dashboard](admin-dashboard.md) came later. |
 | Changing the password ends every other session | Someone who knew the old password is signed out. |
 | Deleting an account deletes all its records immediately | Users keep control over their health data. |
 | Password reset gives the same answer whether or not the account exists | It does not reveal who uses the app. |
@@ -23,8 +23,8 @@ trends. Built before Phases 3 to 6 because none of it depends on AI.
 
 - `verified` means an administrator checked the entry. The app does not check it against a register.
 - After a password change, an access token already issued to another device works for up to 15 minutes.
-- Doctors have no accounts. An administrator answers requests in Django admin, and the user sees the new
-  status but gets no email.
+- Doctors have no accounts. An administrator answers requests, and the user sees the new status but gets
+  no email.
 - Reset emails are sent while the visitor waits, so response time could hint that an account exists.
   Registration already reveals whether an email is taken.
 

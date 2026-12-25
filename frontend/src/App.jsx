@@ -1,7 +1,13 @@
 import { Navigate, Route, Routes } from 'react-router'
 import AppLayout from './components/layout/AppLayout.jsx'
 import AuthLayout from './components/layout/AuthLayout.jsx'
-import { GuestRoute, ProtectedRoute } from './features/auth/RouteGuards.jsx'
+import { GuestRoute, ProtectedRoute, StaffRoute } from './features/auth/RouteGuards.jsx'
+import AdminDoctorsPage from './pages/admin/AdminDoctorsPage.jsx'
+import AdminLayout from './pages/admin/AdminLayout.jsx'
+import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx'
+import AdminRequestsPage from './pages/admin/AdminRequestsPage.jsx'
+import AdminSpecialtiesPage from './pages/admin/AdminSpecialtiesPage.jsx'
+import AdminUsersPage from './pages/admin/AdminUsersPage.jsx'
 import ConsultationsPage from './pages/ConsultationsPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import DoctorPage from './pages/DoctorPage.jsx'
@@ -44,6 +50,15 @@ export default function App() {
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/health-trends" element={<TrendsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route element={<StaffRoute />}>
+            <Route path="/admin-dashboard" element={<AdminLayout />}>
+              <Route index element={<AdminOverviewPage />} />
+              <Route path="requests" element={<AdminRequestsPage />} />
+              <Route path="doctors" element={<AdminDoctorsPage />} />
+              <Route path="specialties" element={<AdminSpecialtiesPage />} />
+              <Route path="users" element={<AdminUsersPage />} />
+            </Route>
+          </Route>
         </Route>
       </Route>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

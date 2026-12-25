@@ -41,7 +41,7 @@ class RegisterTests(AuthTestCase):
         response = self.register()
         self.assertEqual(response.status_code, 201)
         self.assertEqual(set(response.data), {"access", "user"})
-        self.assertEqual(set(response.data["user"]), {"id", "email", "date_joined"})
+        self.assertEqual(set(response.data["user"]), {"id", "email", "date_joined", "is_staff"})
         self.assertEqual(self.me(response.data["access"]).data["email"], EMAIL)
         user = User.objects.get()
         self.assertNotEqual(user.password, PASSWORD)

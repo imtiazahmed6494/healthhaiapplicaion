@@ -14,7 +14,7 @@ EMAIL_TAKEN = "An account with this email already exists."
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["id", "email", "date_joined"]
+        fields = ["id", "email", "date_joined", "is_staff"]
         read_only_fields = fields
 
 
