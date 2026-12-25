@@ -8,6 +8,7 @@ import {
   History,
   House,
   LayoutDashboard,
+  MessageCircle,
   Settings,
   ShieldCheck,
   Stethoscope,
@@ -17,6 +18,7 @@ import {
 /** The sidebar on large screens. */
 export const PAGES = [
   ['/dashboard', 'Dashboard', LayoutDashboard],
+  ['/assistant', 'Assistant', MessageCircle],
   ['/health-records', 'Health records', ClipboardList],
   ['/health-timeline', 'Timeline', History],
   ['/health-trends', 'Trends', ChartColumn],
@@ -31,13 +33,14 @@ export const ADMIN_PAGE = ['/admin-dashboard', 'Admin', ShieldCheck]
 export const TABS = [
   ['/dashboard', 'Home', House],
   ['/health-records', 'Records', ClipboardList],
-  ['/reminders', 'Reminders', Bell],
+  ['/assistant', 'Assistant', MessageCircle],
   ['/doctors', 'Doctors', Stethoscope],
   ['/more', 'More', Ellipsis],
 ]
 
 /** The pages listed on the More screen, for phones and tablets. */
 export const MORE_PAGES = [
+  ['/reminders', 'Reminders', Bell],
   ['/health-timeline', 'Timeline', History],
   ['/health-trends', 'Trends', ChartColumn],
   ['/consultations', 'Consultation requests', CalendarClock],
@@ -52,7 +55,9 @@ export const MORE_PAGES = [
 const SCREENS = [
   { path: '/dashboard', tab: '/dashboard' },
   { path: '/health-records/*', title: 'Health records', tab: '/health-records' },
-  { path: '/reminders', title: 'Daily reminders', tab: '/reminders' },
+  { path: '/assistant/history', title: 'Past chats', tab: '/assistant', nested: true },
+  { path: '/assistant/:conversationId?', title: 'Assistant', tab: '/assistant' },
+  { path: '/reminders', title: 'Daily reminders', tab: '/more', nested: true },
   { path: '/doctors', title: 'Find a doctor', tab: '/doctors' },
   { path: '/doctors/:id', title: 'Doctor', tab: '/doctors', nested: true },
   { path: '/consultations', title: 'Consultation requests', tab: '/more', nested: true },

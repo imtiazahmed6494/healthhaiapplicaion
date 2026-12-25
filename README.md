@@ -12,10 +12,10 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | --- | --- | --- |
 | 1 | Project foundation and authentication | Done |
 | 2 | Profile, health records, incidents, timeline | Done |
-| 3 | AI assistant and controlled tool calling | Not started |
+| 3 | AI assistant, controlled tool calling, basic warning-sign check | Done, needs your own Gemini key |
 | 4 | Personal health memory | Not started |
 | 5 | Medical RAG with pgvector | Not started |
-| 6 | Safety engine | Not started |
+| 6 | Safety engine | Only the basic check from Phase 3 |
 | 7 | Doctor directory and consultation requests | Done, with sample data |
 | - | Password reset, account settings, reminders, trends | Done |
 | - | Admin dashboard | Done, without knowledge documents (Phase 5) |
@@ -25,11 +25,11 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
-decisions in [phase-2.md](documentation/phase-2.md) and
+decisions in [phase-2.md](documentation/phase-2.md), [phase-3.md](documentation/phase-3.md),
 [phase-7.md](documentation/phase-7.md),
 [report-upload.md](documentation/report-upload.md),
 [phone-app.md](documentation/phone-app.md)
-and [admin-dashboard.md](documentation/admin-dashboard.md). All non-AI features were built before the AI phases (3 to 6).
+and [admin-dashboard.md](documentation/admin-dashboard.md). The non-AI features were built before the AI phases (3 to 6).
 
 ## Structure
 
@@ -37,7 +37,7 @@ and [admin-dashboard.md](documentation/admin-dashboard.md). All non-AI features 
 backend/
   config/        Django settings and root URLs
   apps/          One Django app per domain (accounts, profiles, doctors and so on)
-  ai_engine/     LLM, tools, memory, RAG, safety, validators (empty until Phase 3)
+  ai_engine/     LLM, tools, memory, RAG, safety, validators
 frontend/src/
   pages/         One component per route
   features/      Components belonging to one feature
@@ -115,7 +115,21 @@ Password reset emails are printed in this terminal. To send real ones, set `EMAI
 `backend/.env`; the template shows how. To answer consultation requests and
 manage doctors and users, log in to the app with the superuser account and open **Admin**.
 
-### 3. Frontend
+### 3. AI key (optional)
+
+The assistant needs a Gemini API key. Create one at <https://aistudio.google.com/apikey>, then set it in
+`backend/.env` and restart the backend:
+
+```
+LLM_PROVIDER=gemini
+LLM_API_KEY=paste-your-key-here
+LLM_MODEL=gemini-3.8-flash
+```
+
+Never commit or share the key. Without one, the assistant only answers messages that match a warning
+sign. Messages go to Google, so use invented details only.
+
+### 4. Frontend
 
 In a second terminal:
 
@@ -182,6 +196,11 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/doctors/` | Signed in. Filters: `search`, `specialty` (slug), `city` |
 | GET | `/api/doctors/<id>/` | Signed in |
 | GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |
+| POST | `/api/ai/chat/` | Signed in. `message`, optional `conversation_id` and `language`. 60 AI answers an hour |
+| GET | `/api/ai/conversations/` | Own chats |
+| GET, DELETE | `/api/ai/conversations/<id>/` | Own chat with its messages |
+| POST | `/api/ai/feedback/` | Own chat. `message_id` and `feedback` |
+| POST | `/api/ai/messages/<id>/save-incident/` | Own chat. The user's confirmation, with `incident_date` |
 | GET | `/api/admin/overview/` | Staff. Totals and recent admin changes |
 | GET | `/api/admin/users/` | Staff. Filters: `search`, `status` (`active` or `inactive`) |
 | PATCH | `/api/admin/users/<id>/` | Staff. `is_active` of an ordinary account |

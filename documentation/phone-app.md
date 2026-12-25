@@ -5,7 +5,7 @@ behaves like a phone app. From 1024 pixels it keeps the sidebar layout.
 
 ## On phones and tablets
 
-- A bottom bar holds Home, Records, Reminders, Doctors and More. More lists every other page and
+- A bottom bar holds Home, Records, Assistant, Doctors and More. More lists every other page and
   Log out.
 - A top bar shows the page title, with a back button on pages that are not in the bottom bar.
   `frontend/src/components/layout/screens.js` describes every page. **A new page inside `AppLayout`

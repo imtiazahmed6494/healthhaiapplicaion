@@ -1,0 +1,135 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { History, MessageCircle, Plus, RotateCw } from '../components/common/icons.js'
+import Button from '../components/common/Button.jsx'
+import ErrorMessage from '../components/common/ErrorMessage.jsx'
+import PageHeader from '../components/common/PageHeader.jsx'
+import ChatMessage from '../features/assistant/ChatMessage.jsx'
+import Composer from '../features/assistant/Composer.jsx'
+import { useChat } from '../features/assistant/useChat.js'
+
+const EXAMPLES = [
+  'What can help me sleep better?',
+  'Which kind of doctor treats skin problems?',
+  'Record a headache I had yesterday',
+]
+const LINK =
+  'inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-medium text-primary hover:bg-white/80'
+
+export default function AssistantPage() {
+  const { conversationId } = useParams()
+  const navigate = useNavigate()
+  const showCreated = useCallback((id) => navigate(`/assistant/${id}`, { replace: true }), [navigate])
+  const chat = useChat(conversationId, showCreated)
+  const [text, setText] = useState('')
+  const input = useRef(null)
+  const lastMessage = useRef(null)
+  const lastId = chat.messages.at(-1)?.id
+
+  // Shows the newest message from its first line.
+  useEffect(() => {
+    if (lastId) lastMessage.current?.scrollIntoView?.({ block: 'start' })
+  }, [lastId])
+
+  async function handleSend(message) {
+    setText('')
+    // A message that failed goes back into the box, unless something new was typed.
+    if (!(await chat.send(message))) setText((current) => current || message)
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <PageHeader title="Assistant" />
+      <div className="-mx-3 mb-4 flex justify-between lg:justify-start">
+        <Link to="/assistant" className={LINK}>
+          <Plus aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
+          New chat
+        </Link>
+        <Link to="/assistant/history" className={LINK}>
+          <History aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
+          Past chats
+        </Link>
+      </div>
+
+      {chat.status === 'loading' && (
+        <p role="status" className="py-6 text-muted">
+          Loading…
+        </p>
+      )}
+      {chat.status === 'missing' && <ErrorMessage>This chat does not exist.</ErrorMessage>}
+      {chat.status === 'error' && (
+        <div className="space-y-3">
+          <ErrorMessage>This chat could not be loaded.</ErrorMessage>
+          <Button variant="secondary" icon={RotateCw} onClick={chat.retry}>
+            Try again
+          </Button>
+        </div>
+      )}
+
+      {chat.status === 'ready' && (
+        <>
+          {chat.messages.length === 0 && (
+            <Welcome
+              onPick={(example) => {
+                setText(example)
+                input.current.focus()
+              }}
+            />
+          )}
+          <ol role="log" aria-label="Messages" className="space-y-5">
+            {chat.messages.map((message) => (
+              <li
+                key={message.id}
+                ref={message.id === lastId ? lastMessage : null}
+                className="scroll-mt-4"
+              >
+                <ChatMessage message={message} />
+              </li>
+            ))}
+          </ol>
+          {chat.sending && (
+            <p role="status" className="mt-5 animate-pulse text-muted motion-reduce:animate-none">
+              Writing an answer…
+            </p>
+          )}
+          {chat.error && (
+            <div className="mt-5">
+              <ErrorMessage>{chat.error}</ErrorMessage>
+            </div>
+          )}
+          <Composer
+            text={text}
+            onChange={setText}
+            onSend={handleSend}
+            busy={chat.sending}
+            inputRef={input}
+          />
+        </>
+      )}
+    </div>
+  )
+}
+
+function Welcome({ onPick }) {
+  return (
+    <div className="card">
+      <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+        <MessageCircle aria-hidden="true" className="size-6" strokeWidth={1.75} />
+      </span>
+      <h2 className="mt-4 text-xl font-semibold">Ask a general health question</h2>
+      <p className="mt-2 leading-relaxed text-muted">
+        You can write in English or Bangla. The assistant cannot diagnose, prescribe or see your
+        health records. In an emergency, call 999.
+      </p>
+      <ul className="mt-5 flex flex-col items-start gap-2">
+        {EXAMPLES.map((example) => (
+          <li key={example}>
+            <Button variant="secondary" onClick={() => onPick(example)} className="text-left">
+              {example}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ClipboardList, HeartPulse, History, Info } from '../components/common/icons.js'
+import { ClipboardList, HeartPulse, History } from '../components/common/icons.js'
 import EmptyState from '../components/common/EmptyState.jsx'
 import PagedListStatus from '../components/common/PagedListStatus.jsx'
 import SectionTitle from '../components/common/SectionTitle.jsx'
@@ -64,10 +64,6 @@ export default function DashboardPage() {
             </Link>
           )}
         </section>
-      </div>
-      <div className="mt-10 flex gap-3 rounded-2xl border border-line bg-white/40 px-5 py-4 text-muted">
-        <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
-        <p>The AI assistant is not available yet.</p>
       </div>
     </div>
   )

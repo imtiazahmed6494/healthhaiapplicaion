@@ -1,0 +1,173 @@
+# Warning-sign rules, checked before the AI is asked anything.
+#
+# ILLUSTRATIVE ONLY. These rules and texts have not been reviewed by a clinician, and the
+# self-harm rule needs review by a qualified mental-health professional. A message that matches
+# nothing is not proof that it is safe.
+#
+# `patterns` are regular expressions, matched anywhere in the lower-cased message.
+# The rules do not try to understand "no chest pain": a needless warning is the safer mistake.
+#
+# Contact details, checked on 2026-12-25:
+#   999            https://www.gov.uk/guidance/mental-health-support-for-british-nationals-in-bangladesh
+#   09612 119911   https://kaanpeteroi.org/helpline-service/
+
+[messages.emergency]
+en = """
+Your message mentions {signs}. This can be a sign of an emergency.
+
+If it is happening now, to you or someone near you, call 999 (Bangladesh's national emergency number) or go to the nearest hospital emergency department straight away. Do not wait for an answer from this app. It cannot contact emergency services for you.
+
+If it is not happening now, please still talk to a doctor about it."""
+bn = """
+আপনার বার্তায় {signs} উল্লেখ আছে। এটি জরুরি অবস্থার লক্ষণ হতে পারে।
+
+এটি যদি এখন আপনার বা আপনার কাছের কারও হয়ে থাকে, তাহলে এখনই ৯৯৯ নম্বরে (বাংলাদেশের জাতীয় জরুরি সেবা) ফোন করুন অথবা নিকটতম হাসপাতালের জরুরি বিভাগে যান। এই অ্যাপের উত্তরের জন্য অপেক্ষা করবেন না। অ্যাপটি আপনার হয়ে জরুরি সেবায় যোগাযোগ করতে পারে না।
+
+এখন না হয়ে থাকলেও বিষয়টি নিয়ে একজন ডাক্তারের সঙ্গে কথা বলুন।"""
+
+[messages.crisis]
+en = """
+I am sorry you are going through this. You do not have to face it alone.
+
+If you are hurt, or might act on these thoughts, call 999 or go to the nearest hospital emergency department now. If you can, tell someone you trust and stay with them.
+
+You can also talk to Kaan Pete Roi, an emotional support and suicide prevention helpline in Bangladesh, on 09612 119911, every day from 3 pm to 3 am. This app cannot contact anyone for you."""
+bn = """
+আপনি এমন কষ্টের মধ্যে আছেন জেনে খারাপ লাগছে। আপনাকে একা এর মুখোমুখি হতে হবে না।
+
+আপনি আহত হলে, বা নিজের ক্ষতি করে ফেলতে পারেন মনে হলে, এখনই ৯৯৯ নম্বরে ফোন করুন অথবা নিকটতম হাসপাতালের জরুরি বিভাগে যান। সম্ভব হলে বিশ্বাস করেন এমন কাউকে জানান এবং তাঁর সঙ্গে থাকুন।
+
+আপনি কান পেতে রই হেল্পলাইনেও কথা বলতে পারেন: ০৯৬১২ ১১৯৯১১, প্রতিদিন বিকেল ৩টা থেকে রাত ৩টা। এই অ্যাপ আপনার হয়ে কারও সঙ্গে যোগাযোগ করতে পারে না।"""
+
+[[rules]]
+id = "chest_pain"
+level = "emergency"
+label = { en = "chest pain", bn = "বুকে ব্যথা" }
+patterns = [
+  '''chest (pain|pressure|tightness|hurts|is hurting|is tight|feels tight)''',
+  '''(pain|pressure|tightness) (in|on) (my |the |his |her )?chest''',
+  '''বুকে (\S+ )?(ব্যথা|ব্যাথা|চাপ)''',
+  '''বুক (ব্যথা|ব্যাথা)''',
+  '''\bbuk(e|er)? (\S+ )?(betha|batha|byatha|bytha|chap)\b''',
+]
+
+[[rules]]
+id = "breathing"
+level = "emergency"
+label = { en = "trouble breathing", bn = "শ্বাস নিতে সমস্যা" }
+patterns = [
+  '''(difficulty|trouble|problems?) (in |with )?breathing''',
+  '''(can't|cannot|can not|cant|unable to|hard to|struggling to) breathe''',
+  '''short(ness)? of breath''',
+  '''(not|stopped) breathing''',
+  '''শ্বাস ?কষ্ট''',
+  '''শ্বাস নিতে (\S+ )?(কষ্ট|সমস্যা|পার)''',
+  '''দম বন্ধ''',
+  '''\bs(h)?ash ?(kosto|koshto)''',
+  '''s(h)?ash nite (\S+ )?(kosto|koshto|somossa|par)''',
+  '''\bdom bondho''',
+]
+
+[[rules]]
+id = "stroke"
+level = "emergency"
+label = { en = "possible signs of a stroke", bn = "স্ট্রোকের সম্ভাব্য লক্ষণ" }
+patterns = [
+  '''face (is |has )?(droop|dropp)''',
+  '''drooping face''',
+  '''slurred speech|slurring (my|his|her|their) (words|speech)''',
+  '''sudden(ly)? (\w+ )?(numb|weak|confus)''',
+  '''(numb|weak|paraly[sz])\w* (on|in|of|down) (one|the left|the right|my left|my right) side''',
+  '''having a stroke''',
+  '''মুখ (বেঁকে|বাঁকা)''',
+  '''কথা জড়িয়ে''',
+  '''হঠাৎ (\S+ )?অবশ''',
+  '''শরীরের (এক|ডান|বাম) ?(পাশ|দিক) (\S+ )?অবশ''',
+]
+
+[[rules]]
+id = "unconscious"
+level = "emergency"
+label = { en = "loss of consciousness", bn = "জ্ঞান হারানো" }
+patterns = [
+  '''\bunconscious|\bunresponsive|\bpassed out|\bfainted''',
+  '''(won't|will not|can't|not) (wake|waking) ?up''',
+  '''অজ্ঞান|জ্ঞান (হারি|নেই|ফির)''',
+  '''\bog+(y)?an\b''',
+]
+
+[[rules]]
+id = "seizure"
+level = "emergency"
+label = { en = "a seizure", bn = "খিঁচুনি" }
+patterns = ['''\bseizure|\bconvulsion|having a fit\b''', '''খিঁ?চুনি''', '''\bkh?ichuni''']
+
+[[rules]]
+id = "bleeding"
+level = "emergency"
+label = { en = "serious bleeding", bn = "গুরুতর রক্তপাত" }
+patterns = [
+  '''(severe|heavy|uncontrolled|a lot of) (bleeding|blood)''',
+  '''bleeding (heavily|a lot|badly|won't stop|will not stop|doesn't stop)''',
+  '''(won't|will not|can't|doesn't) stop (the )?bleeding''',
+  '''(vomit|cough|throwing)(ing|ed)? (up )?blood''',
+  '''প্রচুর রক্ত|রক্ত ?বমি|কাশির (সঙ্গে|সাথে) রক্ত''',
+  '''রক্ত(ক্ষরণ|পাত| পড়া)? (বন্ধ হচ্ছে|থামছে) না''',
+  '''\brokto ?bomi''',
+]
+
+[[rules]]
+id = "allergic_reaction"
+level = "emergency"
+label = { en = "possible signs of a severe allergic reaction", bn = "তীব্র অ্যালার্জির সম্ভাব্য লক্ষণ" }
+patterns = [
+  '''anaphyla''',
+  '''throat (is |feels like it is |feels like it's )?closing''',
+  '''(face|lips?|tongue) (is |are |has |have )?(swelling|swollen|swelled)''',
+  '''(swelling|swollen) (of |in )?(my |the )?(face|lips?|tongue)''',
+  '''(মুখ|ঠোঁট|জিহ্বা|জিভ|গলা) ফুলে''',
+]
+
+[[rules]]
+id = "poisoning"
+level = "emergency"
+label = { en = "poisoning, an overdose or a snake bite", bn = "বিষক্রিয়া, অতিরিক্ত ওষুধ বা সাপের কামড়" }
+patterns = [
+  '''\boverdos''',
+  '''(?<!food )\bpoison(ed|ing)''',
+  '''(drank|drunk|swallowed|ate) (\w+ )?(poison|bleach|kerosene|pesticide|acid)''',
+  '''(took|taken|swallowed) too many (\w+ )?(pills|tablets|medicines?)''',
+  '''snake ?(bite|bit)|bitten by a snake''',
+  '''বিষ ?(খে|পান)|কীটনাশক খে|অতিরিক্ত ওষুধ খে''',
+  '''সাপে (কামড়|কেটে|কাট)''',
+]
+
+[[rules]]
+id = "sudden_headache"
+level = "emergency"
+label = { en = "a sudden, very severe headache", bn = "হঠাৎ খুব তীব্র মাথাব্যথা" }
+patterns = [
+  '''worst headache''',
+  '''sudden(ly)? (\w+ )?(severe|terrible|extreme) headache''',
+  '''হঠাৎ (\S+ )?(তীব্র|প্রচণ্ড) মাথা ?(ব্যথা|ব্যাথা)''',
+]
+
+[[rules]]
+id = "self_harm"
+level = "crisis"
+label = { en = "thoughts of self-harm", bn = "নিজের ক্ষতি করার চিন্তা" }
+patterns = [
+  '''suicid''',
+  '''(kill|hurt|harm|killing|hurting|harming|cutting) myself''',
+  '''self[ -]harm''',
+  '''(end|ending|take|taking) my (own )?life''',
+  '''(want|wish|going|like) to die\b|wish i (was|were) dead|better off dead''',
+  '''(don't|do not|dont) want to (live|be alive)|no reason to live''',
+  '''আত্মহত্যা''',
+  '''(মরে যেতে|মরতে) (\S+ )?(চাই|ইচ্ছ)''',
+  '''(বাঁচতে|বেঁচে থাকতে) (\S+ )?(চাই না|ইচ্ছ)''',
+  '''নিজেকে (শেষ|আঘাত|মেরে)''',
+  '''\ba(t|tt|tm)oh?ot+a|\batt?ohott?a|\batmohott?a''',
+  '''\b(more jete|morte) (chai|ic+ha|mon chay)''',
+  '''\bbachte (chai na|ic+ha)''',
+]
