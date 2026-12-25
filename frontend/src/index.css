@@ -18,7 +18,9 @@
   --color-primary-dark: #0a5366;
   --color-primary-soft: #dceff4;
 
-  --shadow-glass: 0 1px 2px rgb(18 48 61 / 0.05), 0 12px 32px -12px rgb(18 48 61 / 0.16);
+  --shadow-glass:
+    0 0 0 1px rgb(15 110 132 / 0.07), 0 1px 2px rgb(18 48 61 / 0.05),
+    0 14px 34px -14px rgb(15 80 100 / 0.22);
 }
 
 @layer base {
@@ -41,6 +43,13 @@
       radial-gradient(44rem 36rem at 100% 30%, #d3ecf0 0%, transparent 70%),
       radial-gradient(40rem 32rem at 30% 100%, #dbeafa 0%, transparent 70%),
       linear-gradient(#f5fafd, #eaf4fa);
+  }
+
+  /* One arrow for every menu, in place of each browser's own. */
+  select {
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346596a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 0.75rem center / 1.25rem;
   }
 
   :focus-visible {
