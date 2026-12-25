@@ -17,10 +17,15 @@ import { ICONS } from './record-icons.js'
 
 const NEW = 'new'
 
-/** Lists one record type and lets the user add, edit and delete entries. */
-export default function RecordSection({ recordType }) {
+/**
+ * Lists one record type and lets the user add, edit and delete entries.
+ * `filters` narrows the list and must keep the same identity between renders.
+ */
+export default function RecordSection({ recordType, filters }) {
   const { type, title, singular } = recordType
-  const list = usePagedList(useCallback((page) => listRecords(type, page), [type]))
+  const list = usePagedList(
+    useCallback((page) => listRecords(type, page, filters), [type, filters]),
+  )
   const [editing, setEditing] = useState(null) // null, NEW or a record id
   const headingRef = useRef(null)
 

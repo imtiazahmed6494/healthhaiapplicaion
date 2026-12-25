@@ -30,6 +30,7 @@ const PAGES = [
   ['/profile', 'Profile', UserRound],
   ['/settings', 'Settings', Settings],
 ]
+const STAFF_PAGES = [...PAGES, ['/admin-dashboard', 'Admin', ShieldCheck]]
 
 const navClass = ({ isActive }) =>
   `flex min-h-11 items-center gap-3 rounded-xl px-3 transition-colors ${
@@ -77,7 +78,7 @@ export default function AppLayout() {
             className={`${menuOpen ? 'flex' : 'hidden'} mt-3 flex-1 flex-col gap-4 lg:mt-0 lg:flex`}
           >
             <nav aria-label="Main" className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
-              {PAGES.map(([path, label, Icon]) => (
+              {(user.is_staff ? STAFF_PAGES : PAGES).map(([path, label, Icon]) => (
                 <NavLink
                   key={path}
                   to={path}

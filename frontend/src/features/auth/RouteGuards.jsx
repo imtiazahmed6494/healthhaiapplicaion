@@ -33,6 +33,12 @@ export function ProtectedRoute() {
   return <SessionPending />
 }
 
+/** For pages inside ProtectedRoute that only administrators use. */
+export function StaffRoute() {
+  const { user } = useAuth()
+  return user.is_staff ? <Outlet /> : <Navigate to="/dashboard" replace />
+}
+
 /** Sends signed-in users to the page they first asked for. */
 export function GuestRoute() {
   const { status } = useAuth()

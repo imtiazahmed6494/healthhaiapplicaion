@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.consultations",
     "apps.reminders",
     "apps.reports",
+    "apps.administration",
 ]
 
 MIDDLEWARE = [

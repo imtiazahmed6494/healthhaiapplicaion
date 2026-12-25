@@ -1,0 +1,18 @@
+import { apiClient } from './api-client.js'
+
+const getData = async (request) => (await request).data
+
+/** For staff accounts only. The server refuses everyone else. */
+export const getOverview = () => getData(apiClient.get('/admin/overview/'))
+
+/** `status` is a request status, or empty for all. */
+export const listRequests = (status, page = 1) =>
+  getData(apiClient.get('/admin/consultations/', { params: { status, page } }))
+export const answerRequest = (id, status) =>
+  getData(apiClient.post(`/admin/consultations/${id}/answer/`, { request_status: status }))
+
+/** `filters` may hold search and status ("active" or "inactive"). */
+export const listUsers = (filters, page = 1) =>
+  getData(apiClient.get('/admin/users/', { params: { ...filters, page } }))
+export const setUserActive = (id, isActive) =>
+  getData(apiClient.patch(`/admin/users/${id}/`, { is_active: isActive }))

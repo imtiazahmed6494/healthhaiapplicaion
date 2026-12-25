@@ -4,8 +4,8 @@ from django.urls import reverse
 from rest_framework.test import APITestCase
 
 from apps.accounts.models import User
+from apps.common.dates import months_ending
 from apps.incidents.models import HealthIncident, IncidentSymptom
-from apps.incidents.trends import months_ending
 
 
 class TrendTests(APITestCase):
@@ -24,7 +24,7 @@ class TrendTests(APITestCase):
         return self.client.get(reverse("trends"), {"until": until})
 
     def test_months_cross_a_year_boundary(self) -> None:
-        months = months_ending(date(2026, 3, 15))
+        months = months_ending(date(2026, 3, 15), 12)
         self.assertEqual((len(months), months[0], months[-1]), (12, date(2025, 4, 1), date(2026, 3, 1)))
         self.assertIn(date(2025, 12, 1), months)
 

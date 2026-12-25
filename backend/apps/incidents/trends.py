@@ -5,6 +5,7 @@ from django.db.models import Count
 from django.db.models.functions import Lower, TruncMonth
 
 from apps.accounts.models import User
+from apps.common.dates import months_ending
 
 from .models import HealthIncident, IncidentSymptom
 
@@ -12,16 +13,8 @@ MONTHS = 12
 TOP_SYMPTOMS = 5
 
 
-def months_ending(last_day: date) -> list[date]:
-    """The first day of each of the last MONTHS months, oldest first."""
-    index = last_day.year * 12 + last_day.month - 1
-    return [
-        date(month // 12, month % 12 + 1, 1) for month in range(index - MONTHS + 1, index + 1)
-    ]
-
-
 def trends_for(user: User, last_day: date) -> dict:
-    months = months_ending(last_day)
+    months = months_ending(last_day, MONTHS)
     incidents = HealthIncident.objects.filter(
         user=user, incident_date__gte=months[0], incident_date__lte=last_day
     )

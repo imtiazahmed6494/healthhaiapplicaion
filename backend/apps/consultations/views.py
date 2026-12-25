@@ -16,7 +16,7 @@ class ConsultationViewSet(
     mixins.ListModelMixin,
     viewsets.GenericViewSet,
 ):
-    """The signed-in user's own requests. Administrators answer them in Django admin."""
+    """The signed-in user's own requests. Administrators answer them in apps.administration."""
 
     queryset = Consultation.objects.select_related("doctor__specialty")
     serializer_class = ConsultationSerializer

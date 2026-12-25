@@ -4,6 +4,8 @@ import {
   FileText,
   HeartPulse,
   Pill,
+  Stethoscope,
+  Tags,
   TriangleAlert,
 } from '../../components/common/icons.js'
 
@@ -15,4 +17,6 @@ export const ICONS = {
   'health/incidents': Activity,
   'health/reports': FileText,
   reminders: Bell,
+  'admin/doctors': Stethoscope,
+  'admin/specialties': Tags,
 }

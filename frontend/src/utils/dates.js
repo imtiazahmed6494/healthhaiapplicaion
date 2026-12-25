@@ -23,3 +23,8 @@ export function formatMonth(isoDate) {
     timeZone: 'UTC',
   })
 }
+
+/** Formats an API timestamp in the user's own time zone. */
+export function formatDateTime(timestamp) {
+  return new Date(timestamp).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+}
