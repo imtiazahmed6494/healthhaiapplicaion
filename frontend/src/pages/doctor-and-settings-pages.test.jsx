@@ -23,6 +23,7 @@ function open(path, routes) {
   const calls = fakeApi({
     '/auth/refresh/': () => [200, { access: 'token', user }],
     '/specialties/': () => [200, [cardiology]],
+    '/consultations/consent/': () => [200, { text: 'Synthetic consent text.' }],
     '/doctors/cities/': () => [200, ['Dhaka', 'Sylhet']],
     ...routes,
   })

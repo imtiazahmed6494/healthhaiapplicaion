@@ -1,6 +1,5 @@
-from rest_framework import serializers
-
 from apps.common.api import RECORD_FIELDS, HealthRecordSerializer
+from apps.common.validators import validate_date_order
 
 from .models import Allergy, Medication, MedicalHistory
 
@@ -34,11 +33,5 @@ class MedicationSerializer(HealthRecordSerializer):
         read_only_fields = RECORD_FIELDS
 
     def validate(self, attrs: dict) -> dict:
-        # A PATCH may send only one of the two dates.
-        start = attrs.get("start_date", getattr(self.instance, "start_date", None))
-        end = attrs.get("end_date", getattr(self.instance, "end_date", None))
-        if start and end and end < start:
-            raise serializers.ValidationError(
-                {"end_date": "The end date is before the start date."}
-            )
+        validate_date_order(attrs, self.instance)
         return attrs

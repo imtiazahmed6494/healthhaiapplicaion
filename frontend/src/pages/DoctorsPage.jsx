@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import DoctorFilters from '../features/doctors/DoctorFilters.jsx'
 import DoctorResults from '../features/doctors/DoctorResults.jsx'
 import { useLoad } from '../hooks/useLoad.js'
@@ -23,7 +23,11 @@ export default function DoctorsPage() {
     <>
       <h1 className="text-3xl font-semibold">Find a doctor</h1>
       <p className="mt-2 mb-6 max-w-2xl text-stone-600">
-        A directory only. Being listed is not a recommendation, and you cannot book here.
+        Being listed is not a recommendation. Open a doctor to request a consultation, or see{' '}
+        <Link to="/consultations" className="font-medium text-teal-800 underline">
+          your requests
+        </Link>
+        .
       </p>
       {/* The keys refill the form and clear old results when the search changes. */}
       <DoctorFilters

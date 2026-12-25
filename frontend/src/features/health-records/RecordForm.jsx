@@ -50,12 +50,12 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       {recordType.note && <p className="text-sm text-stone-600">{recordType.note}</p>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {recordType.fields.map(({ past, ...field }) => (
+        {recordType.fields.map(({ past, startsToday, ...field }) => (
           <div key={field.name} className={field.as === 'textarea' ? 'sm:col-span-2' : ''}>
             <TextField
               {...field}
               max={past ? today() : undefined}
-              defaultValue={record?.[field.name] ?? undefined}
+              defaultValue={record?.[field.name] ?? (startsToday && !record ? today() : undefined)}
               error={error.fields[field.name]}
             />
           </div>

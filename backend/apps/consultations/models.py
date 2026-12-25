@@ -1,0 +1,51 @@
+from django.conf import settings
+from django.db import models
+from django.db.models import Q
+
+from apps.common.models import TimeStampedModel
+from apps.doctors.models import Doctor
+
+# Change the version whenever CONSENT_TEXT changes, so old requests stay traceable.
+CONSENT_VERSION = "2026-12-25"
+CONSENT_TEXT = (
+    "The administrators of this app may read this request, including my email address and "
+    "message, to arrange the consultation. My health records are not shared."
+)
+
+
+class Consultation(TimeStampedModel):
+    """A request to see a doctor. It never gives anyone access to health records."""
+
+    class Status(models.TextChoices):
+        REQUESTED = "requested", "Requested"
+        CONFIRMED = "confirmed", "Confirmed"
+        DECLINED = "declined", "Declined"
+        COMPLETED = "completed", "Completed"
+        CANCELLED = "cancelled", "Cancelled"
+
+    CANCELLABLE = (Status.REQUESTED, Status.CONFIRMED)
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="consultations"
+    )
+    doctor = models.ForeignKey(Doctor, on_delete=models.PROTECT, related_name="consultations")
+    message = models.TextField(max_length=1000, blank=True)
+    preferred_date = models.DateField(null=True, blank=True)
+    request_status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.REQUESTED
+    )
+    consent_version = models.CharField(max_length=20)
+
+    class Meta:
+        ordering = ["-created_at", "id"]
+        indexes = [models.Index(fields=["user", "-created_at"])]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "doctor"],
+                condition=Q(request_status="requested"),
+                name="one_open_request_per_doctor",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"Request {self.pk}"

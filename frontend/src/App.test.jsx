@@ -9,11 +9,14 @@ import { fakeApi } from './test/fake-api.js'
 const user = { id: '1', email: 'synthetic.user@example.com' }
 const session = { access: 'token', user }
 const emptyPage = { count: 0, next: null, results: [] }
-const timeline = { '/health/timeline/': () => [200, emptyPage] }
+const dashboard = {
+  '/health/timeline/': () => [200, emptyPage],
+  '/reminders/': () => [200, emptyPage],
+}
 const signedOut = { '/auth/refresh/': () => [401, {}] }
 
 function open(path, routes) {
-  const calls = fakeApi({ ...timeline, ...routes })
+  const calls = fakeApi({ ...dashboard, ...routes })
   render(
     <MemoryRouter initialEntries={[path]}>
       <AuthProvider>

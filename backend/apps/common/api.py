@@ -19,10 +19,10 @@ class HealthRecordSerializer(serializers.ModelSerializer):
         return super().update(instance, validated_data)
 
 
-class HealthRecordViewSet(viewsets.ModelViewSet):
-    """CRUD limited to the signed-in user's own records.
+class OwnedViewSet(viewsets.ModelViewSet):
+    """CRUD limited to rows whose `user` is the signed-in user.
 
-    Another user's record is a 404, so its existence is not revealed.
+    Another user's row is a 404, so its existence is not revealed.
     """
 
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]

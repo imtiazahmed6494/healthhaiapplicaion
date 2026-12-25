@@ -2,16 +2,21 @@ import { Navigate, Route, Routes } from 'react-router'
 import AppLayout from './components/layout/AppLayout.jsx'
 import AuthLayout from './components/layout/AuthLayout.jsx'
 import { GuestRoute, ProtectedRoute } from './features/auth/RouteGuards.jsx'
+import ConsultationsPage from './pages/ConsultationsPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import DoctorPage from './pages/DoctorPage.jsx'
 import DoctorsPage from './pages/DoctorsPage.jsx'
+import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import HealthRecordsPage from './pages/HealthRecordsPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import RemindersPage from './pages/RemindersPage.jsx'
+import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
 import SettingsPage from './pages/SettingsPage.jsx'
 import TimelinePage from './pages/TimelinePage.jsx'
+import TrendsPage from './pages/TrendsPage.jsx'
 
 export default function App() {
   return (
@@ -20,7 +25,12 @@ export default function App() {
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         </Route>
+      </Route>
+      {/* Emailed links must also work in a browser that is still signed in. */}
+      <Route element={<AuthLayout />}>
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
@@ -30,6 +40,9 @@ export default function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/doctors" element={<DoctorsPage />} />
           <Route path="/doctors/:id" element={<DoctorPage />} />
+          <Route path="/consultations" element={<ConsultationsPage />} />
+          <Route path="/reminders" element={<RemindersPage />} />
+          <Route path="/health-trends" element={<TrendsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>

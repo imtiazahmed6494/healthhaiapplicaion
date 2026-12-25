@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import Button from '../components/common/Button.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'
+import ConsultationForm from '../features/consultations/ConsultationForm.jsx'
 import DirectoryStatus from '../features/doctors/DirectoryStatus.jsx'
 import { useLoad } from '../hooks/useLoad.js'
 import { getDoctor } from '../services/doctor-service.js'
@@ -41,7 +42,12 @@ export default function DoctorPage() {
         All doctors
       </Link>
       {!data && !error && <p role="status">Loading…</p>}
-      {data && <DoctorDetails doctor={data} />}
+      {data && (
+        <>
+          <DoctorDetails doctor={data} />
+          <ConsultationForm doctor={data} />
+        </>
+      )}
       {missing && <h1 className="text-2xl font-semibold">This doctor is not in the directory</h1>}
       {error && !missing && (
         <div className="space-y-3">

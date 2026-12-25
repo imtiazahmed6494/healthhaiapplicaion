@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { refreshSession, setSessionExpiredHandler } from '../services/api-client.js'
+import {
+  refreshSession,
+  setAccessToken,
+  setSessionExpiredHandler,
+} from '../services/api-client.js'
 import * as authService from '../services/auth-service.js'
 import { AuthContext } from './auth-context.js'
 
@@ -40,6 +44,11 @@ export function AuthProvider({ children }) {
         setSession({ status: 'signed-in', user: await authService.register(credentials) }),
       logout: async () => {
         await authService.logout()
+        setSession(SIGNED_OUT)
+      },
+      /** Forgets a session that the server has already ended. */
+      endSession: () => {
+        setAccessToken(null)
         setSession(SIGNED_OUT)
       },
       deleteAccount: async (confirmation) => {

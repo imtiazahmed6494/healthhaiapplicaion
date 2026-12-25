@@ -7,11 +7,14 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.settings import api_settings as jwt_settings
 
 from .models import User
+from .password_reset import send_reset_email
 from .permissions import IsTrustedOrigin
 from .serializers import (
     ChangePasswordSerializer,
     ConfirmPasswordSerializer,
     LoginSerializer,
+    PasswordResetConfirmSerializer,
+    PasswordResetSerializer,
     RegisterSerializer,
     UserSerializer,
 )
@@ -113,6 +116,34 @@ class DeleteAccountView(APIView):
         response = Response(status=status.HTTP_204_NO_CONTENT)
         clear_session_cookie(response)
         return response
+
+
+class PasswordResetView(PublicAuthView):
+    """Emails a reset link. Answers the same whether or not the account exists."""
+
+    throttle_scope = "password_reset"
+
+    def post(self, request: Request) -> Response:
+        serializer = PasswordResetSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        send_reset_email(serializer.validated_data["email"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PasswordResetConfirmView(PublicAuthView):
+    """Sets a new password from an emailed link and signs out every device."""
+
+    throttle_scope = "credentials"
+
+    @transaction.atomic
+    def post(self, request: Request) -> Response:
+        serializer = PasswordResetConfirmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data["user"]
+        user.set_password(serializer.validated_data["new_password"])
+        user.save(update_fields=["password"])
+        revoke_all_sessions(user)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class MeView(APIView):

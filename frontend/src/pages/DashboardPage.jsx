@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import PagedListStatus from '../components/common/PagedListStatus.jsx'
 import { useAuth } from '../context/auth-context.js'
+import TodaysReminders from '../features/reminders/TodaysReminders.jsx'
 import TimelineList from '../features/timeline/TimelineList.jsx'
 import { usePagedList } from '../hooks/usePagedList.js'
 import { getTimeline } from '../services/health-service.js'
@@ -18,6 +19,7 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-semibold">Dashboard</h1>
         <p className="mt-2 break-words text-stone-600">Signed in as {user.email}</p>
       </div>
+      <TodaysReminders />
       <section aria-labelledby="recent">
         <h2 id="recent" className="text-xl font-semibold">
           Recent health events

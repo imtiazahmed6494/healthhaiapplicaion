@@ -21,6 +21,6 @@ export function describeError(error) {
     Object.entries(rest).map(([name, messages]) => [name, [...new Set(messagesIn(messages))].join(' ')]),
   )
   const hasFields = Object.keys(fields).length > 0
-  const message = detail ?? general?.join(' ') ?? null
+  const message = messagesIn([detail, general]).join(' ') || null
   return { message: message ?? (hasFields ? null : 'Something went wrong. Try again.'), fields }
 }

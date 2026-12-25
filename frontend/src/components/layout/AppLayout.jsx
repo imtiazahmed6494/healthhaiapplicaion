@@ -8,6 +8,8 @@ const PAGES = [
   ['/dashboard', 'Dashboard'],
   ['/health-records', 'Health records'],
   ['/health-timeline', 'Timeline'],
+  ['/health-trends', 'Trends'],
+  ['/reminders', 'Reminders'],
   ['/doctors', 'Doctors'],
   ['/profile', 'Profile'],
   ['/settings', 'Settings'],

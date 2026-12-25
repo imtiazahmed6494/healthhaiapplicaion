@@ -15,6 +15,13 @@ export async function logout() {
   setAccessToken(null)
 }
 
+export const requestPasswordReset = (email) =>
+  publicClient.post('/auth/password-reset/', { email })
+
+/** `link` holds the uid and token from the emailed link. */
+export const confirmPasswordReset = (link, newPassword) =>
+  publicClient.post('/auth/password-reset/confirm/', { ...link, new_password: newPassword })
+
 /** Ends every other session. This one continues with new tokens. */
 export async function changePassword(passwords) {
   const { data } = await apiClient.post('/auth/change-password/', passwords)

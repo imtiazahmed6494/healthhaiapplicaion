@@ -16,13 +16,14 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | 4 | Personal health memory | Not started |
 | 5 | Medical RAG with pgvector | Not started |
 | 6 | Safety engine | Not started |
-| 7 | Doctor directory | Done, with sample data |
+| 7 | Doctor directory and consultation requests | Done, with sample data |
+| - | Password reset, account settings, reminders, trends | Done |
 | 8 | End-to-end testing and demo guide | Not started |
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
 decisions in [phase-2.md](documentation/phase-2.md) and
-[phase-7.md](documentation/phase-7.md). Phase 7 was built before the AI phases (3 to 6).
+[phase-7.md](documentation/phase-7.md). All non-AI features were built before the AI phases (3 to 6).
 
 ## Structure
 
@@ -104,6 +105,10 @@ python manage.py runserver
 
 <http://localhost:8000/api/status/> should answer `{"status":"ok","database":"ok"}`.
 
+Password reset emails are printed in this terminal. To send real ones, set `EMAIL_URL` in
+`backend/.env`; the template shows how. Consultation requests are answered at
+<http://localhost:8000/admin/>, which needs the superuser account.
+
 ### 3. Frontend
 
 In a second terminal:
@@ -135,6 +140,8 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/auth/me/` | Access token |
 | POST | `/api/auth/change-password/` | Access token and current password |
 | POST | `/api/auth/delete-account/` | Access token and current password |
+| POST | `/api/auth/password-reset/` | Public, 5 requests an hour per IP |
+| POST | `/api/auth/password-reset/confirm/` | Emailed link |
 | GET, PATCH | `/api/profile/` | Own profile |
 | GET, POST | `/api/health/history/` | Own records |
 | GET, POST | `/api/health/allergies/` | Own records |
@@ -142,6 +149,13 @@ cd frontend && npm test && npm run lint && npm run build
 | GET, POST | `/api/health/incidents/` | Own records, with a `symptoms` list |
 | GET, PATCH, DELETE | `/api/health/<type>/<id>/` | Own record. Anyone else's is a 404 |
 | GET | `/api/health/timeline/` | Own dated records, newest first |
+| GET | `/api/health/trends/` | Own incident counts for twelve months. Optional `until` date |
+| GET, POST | `/api/reminders/` | Own reminders. `on` lists those for one day |
+| GET, PATCH, DELETE | `/api/reminders/<id>/` | Own reminder |
+| GET, POST | `/api/consultations/` | Own requests |
+| GET | `/api/consultations/<id>/` | Own request |
+| POST | `/api/consultations/<id>/cancel/` | Own request, while open |
+| GET | `/api/consultations/consent/` | Signed in |
 | GET | `/api/doctors/` | Signed in. Filters: `search`, `specialty` (slug), `city` |
 | GET | `/api/doctors/<id>/` | Signed in |
 | GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |

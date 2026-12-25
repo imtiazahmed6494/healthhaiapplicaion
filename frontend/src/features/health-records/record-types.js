@@ -28,7 +28,7 @@ export const SYMPTOM_FIELDS = [
 export const RECORD_TYPES = [
   {
     path: 'conditions',
-    type: 'history',
+    type: 'health/history',
     title: 'Conditions',
     singular: 'condition',
     empty: 'No conditions recorded.',
@@ -45,7 +45,7 @@ export const RECORD_TYPES = [
   },
   {
     path: 'allergies',
-    type: 'allergies',
+    type: 'health/allergies',
     title: 'Allergies',
     singular: 'allergy',
     empty: 'No allergies recorded. This does not mean you have none.',
@@ -59,7 +59,7 @@ export const RECORD_TYPES = [
   },
   {
     path: 'medications',
-    type: 'medications',
+    type: 'health/medications',
     title: 'Medications',
     singular: 'medication',
     empty: 'No medications recorded.',
@@ -82,7 +82,7 @@ export const RECORD_TYPES = [
   },
   {
     path: 'incidents',
-    type: 'incidents',
+    type: 'health/incidents',
     title: 'Incidents',
     singular: 'incident',
     empty: 'No incidents recorded.',

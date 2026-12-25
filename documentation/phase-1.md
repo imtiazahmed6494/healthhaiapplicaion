@@ -17,7 +17,7 @@ the uploaded detailed project plan.
 | Retention | A policy is required but not defined. | Decide in Phase 3, when conversations are first stored. |
 | Bangla | Warning-sign matching and retrieval may be weaker than in English. | Evaluate each language separately. |
 | Crisis disclosures | The plan requires a separate, reviewed mental-health policy. | Needs a qualified reviewer. Do not improvise it. |
-| Account recovery | No password reset is specified. | Not built. It needs an email service. |
+| Account recovery | No password reset is specified. | Built after Phase 7. Real emails need a mail provider. |
 
 ## Decisions
 

@@ -33,7 +33,9 @@ export default function RecordCard({ recordType, record, onEdit, onDelete }) {
               {line}
             </p>
           ))}
-        <Provenance source={record.source_type} verification={record.verification_status} />
+        {record.source_type && (
+          <Provenance source={record.source_type} verification={record.verification_status} />
+        )}
       </div>
       {confirming ? (
         <div className="shrink-0 space-y-2">
