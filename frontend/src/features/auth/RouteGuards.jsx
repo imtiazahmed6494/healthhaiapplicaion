@@ -1,0 +1,42 @@
+import { Navigate, Outlet, useLocation } from 'react-router'
+import Button from '../../components/common/Button.jsx'
+import { useAuth } from '../../context/auth-context.js'
+
+function SessionPending() {
+  const { status, retry } = useAuth()
+  return (
+    <main className="grid min-h-dvh place-items-center p-6 text-center">
+      {status === 'loading' ? (
+        <p role="status" className="text-stone-600">
+          Loading…
+        </p>
+      ) : (
+        <div role="alert" className="max-w-sm space-y-4">
+          <h1 className="text-xl font-semibold">We could not reach the server</h1>
+          <p className="text-stone-600">Check that the backend is running, then try again.</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      )}
+    </main>
+  )
+}
+
+/** Improves navigation only. The backend checks every request itself. */
+export function ProtectedRoute() {
+  const { status } = useAuth()
+  const location = useLocation()
+  if (status === 'signed-in') return <Outlet />
+  if (status === 'signed-out') return <Navigate to="/login" replace state={{ from: location }} />
+  return <SessionPending />
+}
+
+/** Sends signed-in users to the page they first asked for. */
+export function GuestRoute() {
+  const { status } = useAuth()
+  const location = useLocation()
+  if (status === 'signed-out') return <Outlet />
+  if (status === 'signed-in') {
+    return <Navigate to={location.state?.from ?? '/dashboard'} replace />
+  }
+  return <SessionPending />
+}

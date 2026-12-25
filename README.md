@@ -1,0 +1,132 @@
+# SwasthoBondhu AI
+
+A web-based personal health companion, built as an honours semester project. It will combine
+personal health records, an AI assistant with checked sources, and a rule-based safety engine.
+
+> **This is an educational prototype, not a medical device.** It does not diagnose, prescribe or
+> replace professional care, and it has not been clinically validated. Use synthetic data only.
+
+## Status
+
+| Phase | Scope | State |
+| --- | --- | --- |
+| 1 | Project foundation and authentication | Done |
+| 2 | Profile, health records, incidents, timeline | Not started |
+| 3 | AI assistant and controlled tool calling | Not started |
+| 4 | Personal health memory | Not started |
+| 5 | Medical RAG with pgvector | Not started |
+| 6 | Safety engine | Not started |
+| 7 | Doctor directory | Not started |
+| 8 | End-to-end testing and demo guide | Not started |
+
+The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
+decisions are in [documentation/phase-1.md](documentation/phase-1.md).
+
+## Structure
+
+```
+backend/
+  config/        Django settings and root URLs
+  apps/          One Django app per domain (currently accounts)
+  ai_engine/     LLM, tools, memory, RAG, safety, validators (empty until Phase 3)
+frontend/src/
+  pages/         One component per route
+  features/      Components belonging to one feature
+  components/    Shared layout and form components
+  context/       Signed-in user state
+  services/      All API calls
+documentation/   Decisions and phase notes
+diagrams/        Architecture diagrams
+research/        Evaluation plans and results
+```
+
+## Setup
+
+You need Python 3.12 or newer, Node.js 22.22.2 or newer, and Docker Desktop (or your own
+PostgreSQL 16).
+
+### 1. PostgreSQL
+
+With Docker, from the project root:
+
+```bash
+docker compose up -d
+```
+
+Or, with PostgreSQL already installed, run this in `psql` as an administrator:
+
+```sql
+CREATE ROLE swasthobondhu LOGIN CREATEDB PASSWORD 'swasthobondhu_dev';
+CREATE DATABASE swasthobondhu OWNER swasthobondhu;
+```
+
+`CREATEDB` lets Django create its temporary test database. Docker is the easier choice because the
+image already includes pgvector, which Phase 5 needs.
+
+### 2. Backend
+
+macOS and Linux:
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Windows PowerShell:
+
+```powershell
+cd backend
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Generate a secret key and paste it after `SECRET_KEY=` in `backend/.env`:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(64))"
+```
+
+Then create the tables and start the API:
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser   # optional, for http://localhost:8000/admin/
+python manage.py runserver
+```
+
+<http://localhost:8000/api/status/> should answer `{"status":"ok","database":"ok"}`.
+
+### 3. Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>.
+
+## Checks
+
+```bash
+cd backend && python manage.py test
+cd frontend && npm test && npm run lint && npm run build
+```
+
+## API
+
+| Method | Path | Access |
+| --- | --- | --- |
+| GET | `/api/status/` | Public |
+| POST | `/api/auth/register/` | Public, 10 requests a minute per IP, shared with login |
+| POST | `/api/auth/login/` | Public, same limit |
+| POST | `/api/auth/refresh/` | Refresh cookie |
+| POST | `/api/auth/logout/` | Refresh cookie |
+| GET | `/api/auth/me/` | Access token |

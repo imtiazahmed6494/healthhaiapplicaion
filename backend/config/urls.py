@@ -1,0 +1,10 @@
+from django.contrib import admin
+from django.urls import include, path
+
+from config.views import StatusView
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/status/", StatusView.as_view(), name="status"),
+    path("api/auth/", include("apps.accounts.urls")),
+]

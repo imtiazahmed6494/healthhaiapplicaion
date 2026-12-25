@@ -1,0 +1,8 @@
+export default function SafetyNotice({ className = '' }) {
+  return (
+    <p className={`text-sm leading-relaxed ${className}`}>
+      SwasthoBondhu AI is a student project, not a medical service. It does not diagnose conditions
+      or prescribe treatment. In an emergency, contact your local emergency service.
+    </p>
+  )
+}

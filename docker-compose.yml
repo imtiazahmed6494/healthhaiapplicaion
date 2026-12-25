@@ -1,0 +1,20 @@
+# Local PostgreSQL only. The password is for development on your own machine.
+services:
+  db:
+    image: pgvector/pgvector:pg16  # PostgreSQL 16 with pgvector, which Phase 5 needs
+    environment:
+      POSTGRES_USER: swasthobondhu
+      POSTGRES_PASSWORD: swasthobondhu_dev
+      POSTGRES_DB: swasthobondhu
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swasthobondhu"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:
