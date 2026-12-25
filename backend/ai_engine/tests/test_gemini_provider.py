@@ -8,13 +8,14 @@ from ai_engine.llm.base import (
     FinishReason,
     LLMMessage,
     LLMNotConfigured,
+    LLMOverloaded,
     LLMRateLimited,
     LLMUnavailable,
     Role,
     ToolResult,
     ToolSpec,
 )
-from ai_engine.llm.factory import get_provider
+from ai_engine.llm.factory import get_providers
 from ai_engine.llm.gemini_provider import GeminiProvider
 
 TOOL = ToolSpec("find", "Finds.", {"type": "object", "properties": {}})
@@ -29,13 +30,13 @@ def reply(*parts: types.Part, finish: str = "STOP") -> types.GenerateContentResp
 
 class GeminiProviderTests(SimpleTestCase):
     def setUp(self) -> None:
-        self.provider = GeminiProvider("not-a-real-key", "test-model", 5)
+        self.provider = GeminiProvider("not-a-real-key", "test-model")
         patcher = patch.object(self.provider._client.models, "generate_content")
         self.request = patcher.start()
         self.addCleanup(patcher.stop)
 
     def generate(self, *messages: LLMMessage):
-        return self.provider.generate("System", list(messages), [TOOL])
+        return self.provider.generate("System", list(messages), [TOOL], 12.5)
 
     def test_hides_reasoning_from_the_text(self) -> None:
         self.request.return_value = reply(
@@ -43,6 +44,7 @@ class GeminiProviderTests(SimpleTestCase):
         )
         response = self.generate(LLMMessage(Role.USER, "Hi"))
         self.assertEqual((response.text, response.finish_reason), ("Hello", FinishReason.STOP))
+        self.assertEqual(self.request.call_args.kwargs["config"].http_options.timeout, 12500)
 
     def test_tool_round_trip_keeps_id_and_signature(self) -> None:
         call = types.Part(
@@ -75,12 +77,14 @@ class GeminiProviderTests(SimpleTestCase):
             (400, LLMNotConfigured),
             (404, LLMNotConfigured),
             (429, LLMRateLimited),
-            (503, LLMUnavailable),
+            (503, LLMOverloaded),
+            (504, LLMUnavailable),
         ):
             body = {"error": {"status": "FAILED", "message": "private text"}}
             self.request.side_effect = errors.APIError(code, body)
             with self.subTest(code=code), self.assertRaises(expected) as caught:
                 self.generate()
+            self.assertIs(type(caught.exception), expected)
             self.assertNotIn("private", str(caught.exception))
         self.request.side_effect = TimeoutError("private text")
         with self.assertRaises(LLMUnavailable):
@@ -91,13 +95,15 @@ class FactoryTests(SimpleTestCase):
     @override_settings(LLM_API_KEY="", LLM_MODEL="test-model")
     def test_needs_a_key(self) -> None:
         with self.assertRaises(LLMNotConfigured):
-            get_provider()
+            get_providers()
 
     @override_settings(LLM_API_KEY="not-a-real-key", LLM_MODEL="m", LLM_PROVIDER="other")
     def test_rejects_an_unknown_provider(self) -> None:
         with self.assertRaises(LLMNotConfigured):
-            get_provider()
+            get_providers()
 
     @override_settings(LLM_API_KEY="not-a-real-key", LLM_MODEL="m", LLM_PROVIDER="gemini")
-    def test_builds_gemini(self) -> None:
-        self.assertIsInstance(get_provider(), GeminiProvider)
+    def test_builds_the_main_and_the_fallback_model(self) -> None:
+        for fallback, expected in (("", ["m"]), ("m", ["m"]), ("lite", ["m", "lite"])):
+            with self.settings(LLM_FALLBACK_MODEL=fallback):
+                self.assertEqual([provider.model for provider in get_providers()], expected)

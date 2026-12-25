@@ -4,7 +4,14 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from ai_engine import orchestrator, prompts
-from ai_engine.llm.base import FinishReason, LLMUnavailable, ToolCall
+from ai_engine.llm.base import (
+    FinishReason,
+    LLMNotConfigured,
+    LLMOverloaded,
+    LLMRateLimited,
+    LLMUnavailable,
+    ToolCall,
+)
 from ai_engine.tools.catalogue import registry
 from apps.accounts.models import User
 from apps.incidents.models import HealthIncident
@@ -65,13 +72,18 @@ class OrchestratorTests(TestCase):
     def setUpTestData(cls) -> None:
         cls.user = User.objects.create_user("synthetic.a@example.com")
 
-    def answer(self, provider: FakeProvider) -> orchestrator.Answer:
+    def setUp(self) -> None:
+        patcher = patch.object(orchestrator, "RETRY_DELAY_SECONDS", 0)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def answer(self, *providers: FakeProvider) -> orchestrator.Answer:
         return orchestrator.answer(
             user=self.user,
             message="Synthetic question",
             history=[],
             language="en",
-            provider=provider,
+            providers=list(providers),
             registry=registry,
         )
 
@@ -94,8 +106,44 @@ class OrchestratorTests(TestCase):
         self.assertEqual(provider.requests[-1][2], [])  # no tools in the last round
 
     def test_stops_at_the_deadline(self) -> None:
-        with patch.object(orchestrator, "DEADLINE_SECONDS", -1), self.assertRaises(LLMUnavailable):
+        with patch.object(orchestrator, "TOTAL_SECONDS", 9), self.assertRaises(LLMUnavailable):
             self.answer(FakeProvider(says("Too late.")))
+
+    def test_retries_once_when_the_provider_is_busy(self) -> None:
+        busy = LLMOverloaded("503 UNAVAILABLE")
+        self.assertEqual(self.answer(FakeProvider(busy, says("Hello."))).text, "Hello.")
+        provider = FakeProvider(busy)
+        with self.assertRaises(LLMOverloaded):
+            self.answer(provider)
+        self.assertEqual(len(provider.requests), 2)
+
+    def test_does_not_retry_a_timeout_on_the_same_model(self) -> None:
+        provider = FakeProvider(LLMUnavailable("504 DEADLINE_EXCEEDED"))
+        with self.assertRaises(LLMUnavailable):
+            self.answer(provider)
+        self.assertEqual(len(provider.requests), 1)
+
+    def test_fallback_starts_the_message_again(self) -> None:
+        for error in (LLMOverloaded("503"), LLMUnavailable("504"), LLMRateLimited("429")):
+            main = FakeProvider(calls("propose_health_incident", description="x"), error)
+            fallback = FakeProvider(says("From the fallback."))
+            with self.subTest(error=error), self.assertLogs("ai_engine", "WARNING"):
+                result = self.answer(main, fallback)
+            self.assertEqual(result.text, "From the fallback.")
+            self.assertEqual(len(fallback.requests[0][1]), 1)  # only the user's message
+            self.assertEqual((result.tools_used, result.incident_proposal), ([], None))
+
+    def test_a_wrong_key_or_model_is_reported_at_once(self) -> None:
+        fallback = FakeProvider(says("Unused."))
+        with self.assertRaises(LLMNotConfigured):
+            self.answer(FakeProvider(LLMNotConfigured("404")), fallback)
+        self.assertEqual(fallback.requests, [])
+
+    def test_a_broken_fallback_does_not_hide_the_first_problem(self) -> None:
+        with self.assertLogs("ai_engine", "WARNING"), self.assertRaises(LLMOverloaded):
+            self.answer(
+                FakeProvider(LLMOverloaded("503")), FakeProvider(LLMNotConfigured("404"))
+            )
 
     def test_withholds_unsafe_and_blocked_answers(self) -> None:
         for response in (says("Take 500 mg now."), says("", FinishReason.BLOCKED)):

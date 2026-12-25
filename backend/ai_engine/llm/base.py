@@ -79,9 +79,17 @@ class LLMUnavailable(LLMError):
     """Timeout, network failure or an error on the provider's side."""
 
 
+class LLMOverloaded(LLMUnavailable):
+    """The provider refused the request because it is busy. Trying again soon can work."""
+
+
 class BaseLLMProvider(ABC):
     @abstractmethod
     def generate(
-        self, system: str, messages: list[LLMMessage], tools: list[ToolSpec]
+        self,
+        system: str,
+        messages: list[LLMMessage],
+        tools: list[ToolSpec],
+        timeout_seconds: float,
     ) -> LLMResponse:
-        """Sends one request. Raises an LLMError subclass if it fails."""
+        """Sends one request, without retrying. Raises an LLMError subclass if it fails."""

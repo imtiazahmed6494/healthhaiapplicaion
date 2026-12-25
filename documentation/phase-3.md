@@ -6,8 +6,10 @@
 2. `ai_engine/safety` looks for warning signs. A match returns fixed guidance at once. The AI, the
    rate limit and an API key are not involved.
 3. Otherwise `ai_engine/orchestrator.py` asks the model, runs the tools it requests, and asks again.
-   Limits: 4 requests to the model, 6 tool calls, 20 seconds per request, no new request after
-   40 seconds.
+   Limits: 4 requests to the model, 6 tool calls, 25 seconds per request, 60 seconds in total.
+   If Google is busy (500 or 503), the request is sent once more after a second. If the model still
+   fails, is too slow or has no quota left, `LLM_FALLBACK_MODEL` starts the message again. With a
+   fallback set, the main model gets at most 30 of the 60 seconds.
 4. `ai_engine/validators` checks the answer. A failed answer is replaced by a fixed text.
 5. The question and the answer are stored together. If the AI fails, nothing is stored and the
    message returns to the message box.

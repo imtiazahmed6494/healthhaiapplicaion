@@ -106,7 +106,7 @@ class ChatView(APIView):
                     "busy", "The AI service has reached its limit for now. Try again later."
                 ) from None
             raise AssistantUnavailable(
-                "unavailable", "The AI service did not answer. Try again in a moment."
+                "unavailable", "The AI service is too busy to answer right now. Try again in a few minutes."
             ) from None
 
 
