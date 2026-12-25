@@ -3,4 +3,6 @@ Django>=5.2.20,<5.3
 djangorestframework>=3.18.3,<3.19
 djangorestframework-simplejwt>=5.5.1,<5.6
 django-environ>=0.14,<0.15
+# The only provider SDK. Used in ai_engine/llm/gemini_provider.py.
+google-genai>=3.12,<4
 psycopg[binary]>=3.3.11,<3.4

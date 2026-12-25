@@ -100,7 +100,7 @@ export default function ProfilePage() {
             as="select"
             options={LANGUAGES}
             defaultValue={profile.preferred_language}
-            hint="Saved for the AI assistant. The app itself is in English for now."
+            hint="Used by the AI assistant. The app itself is in English for now."
             error={error.fields.preferred_language}
           />
           <div className="flex items-center gap-4">

@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.reminders",
     "apps.reports",
     "apps.administration",
+    "apps.conversations",
 ]
 
 MIDDLEWARE = [
@@ -106,6 +107,7 @@ REST_FRAMEWORK = {
         "credentials": "10/min",  # anything that checks a password, per client IP or user
         "password_reset": "5/hour",  # reset emails, per client IP
         "uploads": "60/hour",  # report files, per user
+        "ai_chat": "60/hour",  # messages sent to the AI, per user
         "session": "60/min",  # refresh and logout, per client IP
     },
 }
@@ -127,6 +129,12 @@ PASSWORD_RESET_TIMEOUT = 60 * 60  # one hour, in seconds
 # By default, emails are printed in the backend's terminal instead of being sent.
 vars().update(env.email("EMAIL_URL", default="consolemail://"))
 DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default="SwasthoBondhu AI <noreply@localhost>")
+
+# The AI assistant. Without a key, the rest of the app and the warning-sign check still work.
+LLM_PROVIDER = env.str("LLM_PROVIDER", default="gemini")
+LLM_API_KEY = env.str("LLM_API_KEY", default="").strip()
+LLM_MODEL = env.str("LLM_MODEL", default="").strip()
+LLM_TIMEOUT_SECONDS = 20  # for one request to the provider
 
 # Cookies travel over HTTPS only, except in local development.
 REFRESH_COOKIE_SECURE = not DEBUG

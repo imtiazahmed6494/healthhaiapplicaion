@@ -8,6 +8,8 @@ import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx'
 import AdminRequestsPage from './pages/admin/AdminRequestsPage.jsx'
 import AdminSpecialtiesPage from './pages/admin/AdminSpecialtiesPage.jsx'
 import AdminUsersPage from './pages/admin/AdminUsersPage.jsx'
+import AssistantPage from './pages/AssistantPage.jsx'
+import ChatHistoryPage from './pages/ChatHistoryPage.jsx'
 import ConsultationsPage from './pages/ConsultationsPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import DoctorPage from './pages/DoctorPage.jsx'
@@ -48,6 +50,8 @@ export default function App() {
           <Route path="/doctors" element={<DoctorsPage />} />
           <Route path="/doctors/:id" element={<DoctorPage />} />
           <Route path="/consultations" element={<ConsultationsPage />} />
+          <Route path="/assistant/history" element={<ChatHistoryPage />} />
+          <Route path="/assistant/:conversationId?" element={<AssistantPage />} />
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/health-trends" element={<TrendsPage />} />
           <Route path="/more" element={<MorePage />} />

@@ -1,1 +1,1 @@
-"""Rule-based warning-sign engine, independent of the LLM (Phase 6)."""
+"""Rule-based warning-sign engine, independent of the LLM."""

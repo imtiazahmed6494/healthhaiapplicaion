@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
-import { Bell, ChartColumn, ClipboardList, Stethoscope } from '../../components/common/icons.js'
+import { Bell, ClipboardList, MessageCircle, Stethoscope } from '../../components/common/icons.js'
 
 const LINKS = [
+  ['/assistant', 'Ask the assistant', 'General health questions', MessageCircle],
   ['/health-records', 'Update your records', 'Conditions, medicines, reports', ClipboardList],
   ['/reminders', 'Set a reminder', 'Shown here every day', Bell],
-  ['/health-trends', 'See your trends', 'The last twelve months', ChartColumn],
   ['/doctors', 'Find a doctor', 'Search by specialty or city', Stethoscope],
 ]
 
