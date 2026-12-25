@@ -11,23 +11,26 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | Phase | Scope | State |
 | --- | --- | --- |
 | 1 | Project foundation and authentication | Done |
-| 2 | Profile, health records, incidents, timeline | Not started |
+| 2 | Profile, health records, incidents, timeline | Done |
 | 3 | AI assistant and controlled tool calling | Not started |
 | 4 | Personal health memory | Not started |
 | 5 | Medical RAG with pgvector | Not started |
 | 6 | Safety engine | Not started |
-| 7 | Doctor directory | Not started |
+| 7 | Doctor directory and consultation requests | Done, with sample data |
+| - | Password reset, account settings, reminders, trends | Done |
 | 8 | End-to-end testing and demo guide | Not started |
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
-decisions are in [documentation/phase-1.md](documentation/phase-1.md).
+decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
+decisions in [phase-2.md](documentation/phase-2.md) and
+[phase-7.md](documentation/phase-7.md). All non-AI features were built before the AI phases (3 to 6).
 
 ## Structure
 
 ```
 backend/
   config/        Django settings and root URLs
-  apps/          One Django app per domain (currently accounts)
+  apps/          One Django app per domain (accounts, profiles, doctors and so on)
   ai_engine/     LLM, tools, memory, RAG, safety, validators (empty until Phase 3)
 frontend/src/
   pages/         One component per route
@@ -95,11 +98,16 @@ Then create the tables and start the API:
 
 ```bash
 python manage.py migrate
-python manage.py createsuperuser   # optional, for http://localhost:8000/admin/
+python manage.py load_sample_doctors   # invented doctors for demos
+python manage.py createsuperuser       # optional, for http://localhost:8000/admin/
 python manage.py runserver
 ```
 
 <http://localhost:8000/api/status/> should answer `{"status":"ok","database":"ok"}`.
+
+Password reset emails are printed in this terminal. To send real ones, set `EMAIL_URL` in
+`backend/.env`; the template shows how. Consultation requests are answered at
+<http://localhost:8000/admin/>, which needs the superuser account.
 
 ### 3. Frontend
 
@@ -116,7 +124,7 @@ Open <http://localhost:5173>.
 ## Checks
 
 ```bash
-cd backend && python manage.py test
+cd backend && python manage.py test --parallel
 cd frontend && npm test && npm run lint && npm run build
 ```
 
@@ -130,3 +138,26 @@ cd frontend && npm test && npm run lint && npm run build
 | POST | `/api/auth/refresh/` | Refresh cookie |
 | POST | `/api/auth/logout/` | Refresh cookie |
 | GET | `/api/auth/me/` | Access token |
+| POST | `/api/auth/change-password/` | Access token and current password |
+| POST | `/api/auth/delete-account/` | Access token and current password |
+| POST | `/api/auth/password-reset/` | Public, 5 requests an hour per IP |
+| POST | `/api/auth/password-reset/confirm/` | Emailed link |
+| GET, PATCH | `/api/profile/` | Own profile |
+| GET, POST | `/api/health/history/` | Own records |
+| GET, POST | `/api/health/allergies/` | Own records |
+| GET, POST | `/api/health/medications/` | Own records |
+| GET, POST | `/api/health/incidents/` | Own records, with a `symptoms` list |
+| GET, PATCH, DELETE | `/api/health/<type>/<id>/` | Own record. Anyone else's is a 404 |
+| GET | `/api/health/timeline/` | Own dated records, newest first |
+| GET | `/api/health/trends/` | Own incident counts for twelve months. Optional `until` date |
+| GET, POST | `/api/reminders/` | Own reminders. `on` lists those for one day |
+| GET, PATCH, DELETE | `/api/reminders/<id>/` | Own reminder |
+| GET, POST | `/api/consultations/` | Own requests |
+| GET | `/api/consultations/<id>/` | Own request |
+| POST | `/api/consultations/<id>/cancel/` | Own request, while open |
+| GET | `/api/consultations/consent/` | Signed in |
+| GET | `/api/doctors/` | Signed in. Filters: `search`, `specialty` (slug), `city` |
+| GET | `/api/doctors/<id>/` | Signed in |
+| GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |
+
+Lists return 20 records a page as `count`, `next`, `previous` and `results`. Use `?page=2` for more.

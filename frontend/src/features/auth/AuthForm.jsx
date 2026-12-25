@@ -1,40 +1,27 @@
-import { useState } from 'react'
 import Button from '../../components/common/Button.jsx'
+import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'
-import { describeError } from '../../services/api-errors.js'
-
-const NO_ERROR = { message: null, fields: {} }
+import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 
 /** Email and password form shared by the sign-in and registration pages. */
 export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAccount = false }) {
-  const [error, setError] = useState(NO_ERROR)
-  const [pending, setPending] = useState(false)
+  const { error, status, submit, rejectField } = useFormSubmit()
+  const pending = status === 'pending'
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     const password = form.get('password')
     if (isNewAccount && password !== form.get('confirmPassword')) {
-      setError({ message: null, fields: { confirmPassword: 'The passwords do not match.' } })
+      rejectField('confirmPassword', 'The passwords do not match.')
       return
     }
-    setError(NO_ERROR)
-    setPending(true)
-    try {
-      await onSubmit({ email: form.get('email').trim(), password })
-    } catch (requestError) {
-      setError(describeError(requestError))
-      setPending(false)
-    }
+    submit(() => onSubmit({ email: form.get('email').trim(), password }))
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {error.message && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
-          {error.message}
-        </p>
-      )}
+      {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       <TextField
         label="Email"
         name="email"

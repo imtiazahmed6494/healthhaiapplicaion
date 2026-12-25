@@ -3,13 +3,16 @@ import { apiClient, publicClient, setAccessToken } from '../services/api-client.
 
 /**
  * Replaces the network under both clients.
- * `routes` maps a path to a function returning [status, body], or null for no connection.
+ * `routes` maps a path, or "METHOD path", to a function returning [status, body], or null for no connection.
  */
 export function fakeApi(routes) {
   const calls = []
   const adapter = async (config) => {
-    calls.push({ url: config.url, authorization: config.headers.Authorization })
-    const result = await routes[config.url](config)
+    const method = config.method.toUpperCase()
+    const body = config.data ? JSON.parse(config.data) : undefined
+    calls.push({ method, url: config.url, params: config.params, body })
+    const route = routes[`${method} ${config.url}`] ?? routes[config.url]
+    const result = await route(config, body)
     if (!result) throw new AxiosError('Network Error', 'ERR_NETWORK', config)
     const [status, data] = result
     const response = { status, data, config, headers: {} }

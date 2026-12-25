@@ -11,13 +11,13 @@ the uploaded detailed project plan.
 | --- | --- | --- |
 | Safety rules | No clinically reviewed rules are available. | Configurable rules labelled as illustrative. Find a clinician to review them before Phase 6 is presented as more than a demo. |
 | Phase order | Chat (Phase 3) comes before the safety engine (Phase 6). | Add a minimal warning-sign check in front of chat in Phase 3, then extend it. |
-| Consent | The plan uses consent from Phase 4 but does not schedule its model. | Create `UserConsent` in Phase 2, with memory use off by default. |
+| Consent | The plan uses consent from Phase 4 but does not schedule its model. | Create `UserConsent` in Phase 4, where it first controls something, with memory use off by default. |
 | Privacy | Chat messages go to an external LLM provider. | Check the provider's data-use terms before Phase 3. Use synthetic data only. |
 | Medical sources | WHO, NHS, MedlinePlus and DGHS have different reuse terms. | Check and record the terms for each document before ingesting it. |
 | Retention | A policy is required but not defined. | Decide in Phase 3, when conversations are first stored. |
 | Bangla | Warning-sign matching and retrieval may be weaker than in English. | Evaluate each language separately. |
 | Crisis disclosures | The plan requires a separate, reviewed mental-health policy. | Needs a qualified reviewer. Do not improvise it. |
-| Account recovery | No password reset is specified. | Not built. It needs an email service. |
+| Account recovery | No password reset is specified. | Built after Phase 7. Real emails need a mail provider. |
 
 ## Decisions
 

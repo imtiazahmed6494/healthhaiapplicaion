@@ -27,6 +27,12 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "apps.accounts",
+    "apps.profiles",
+    "apps.health_records",
+    "apps.incidents",
+    "apps.doctors",
+    "apps.consultations",
+    "apps.reminders",
 ]
 
 MIDDLEWARE = [
@@ -91,7 +97,8 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 20,
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {
-        "credentials": "10/min",  # register and login, per client IP
+        "credentials": "10/min",  # anything that checks a password, per client IP or user
+        "password_reset": "5/hour",  # reset emails, per client IP
         "session": "60/min",  # refresh and logout, per client IP
     },
 }
@@ -105,6 +112,14 @@ SIMPLE_JWT = {
 REFRESH_COOKIE_NAME = "sb_refresh"
 REFRESH_COOKIE_PATH = "/api/auth/"
 FRONTEND_ORIGINS = env.list("FRONTEND_ORIGINS", default=[])
+
+# Address used for links in emails.
+FRONTEND_URL = env.str("FRONTEND_URL", default=(FRONTEND_ORIGINS or [""])[0]).rstrip("/")
+PASSWORD_RESET_TIMEOUT = 60 * 60  # one hour, in seconds
+
+# By default, emails are printed in the backend's terminal instead of being sent.
+vars().update(env.email("EMAIL_URL", default="consolemail://"))
+DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default="SwasthoBondhu AI <noreply@localhost>")
 
 # Cookies travel over HTTPS only, except in local development.
 REFRESH_COOKIE_SECURE = not DEBUG
