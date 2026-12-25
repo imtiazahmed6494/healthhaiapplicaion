@@ -3,6 +3,7 @@ import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import Provenance from '../../components/common/Provenance.jsx'
 import { describeError } from '../../services/api-errors.js'
+import OpenFileButton from './OpenFileButton.jsx'
 
 export default function RecordCard({ recordType, record, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false)
@@ -51,7 +52,8 @@ export default function RecordCard({ recordType, record, onEdit, onDelete }) {
           </div>
         </div>
       ) : (
-        <div className="flex shrink-0 gap-3">
+        <div className="flex shrink-0 flex-wrap items-start gap-3">
+          {recordType.hasFile && <OpenFileButton report={record} />}
           <Button variant="secondary" aria-label={`Edit ${name}`} onClick={onEdit}>
             Edit
           </Button>

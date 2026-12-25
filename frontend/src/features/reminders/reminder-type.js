@@ -15,7 +15,7 @@ export const REMINDER_TYPE = {
   fields: [
     { name: 'title', label: 'Remind me to', required: true, maxLength: 200 },
     { name: 'time_of_day', label: 'Time', type: 'time', required: true },
-    { name: 'start_date', label: 'From', type: 'date', required: true, startsToday: true },
+    { name: 'start_date', label: 'From', type: 'date', required: true, rules: { startsToday: true } },
     { name: 'end_date', label: 'Until', type: 'date' },
   ],
 }

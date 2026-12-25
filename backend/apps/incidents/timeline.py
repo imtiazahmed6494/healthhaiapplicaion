@@ -4,6 +4,7 @@ from django.db.models.functions import Cast
 
 from apps.accounts.models import User
 from apps.health_records.models import MedicalHistory, Medication
+from apps.reports.models import MedicalReport
 
 from .models import HealthIncident, IncidentSymptom
 
@@ -16,7 +17,8 @@ def _entries(queryset: QuerySet, kind: str, date_field: str, title_field: str) -
             kind=Value(kind, output_field=CharField()),
             record_id=F("id"),
             date=F(date_field),
-            title=Cast(title_field, TextField()),
+            # Not "title", which is a field on reports and would clash.
+            heading=Cast(title_field, TextField()),
             source=F("source_type"),
             verification=F("verification_status"),
         )
@@ -37,14 +39,18 @@ def timeline_for(user: User) -> QuerySet:
         ),
         _entries(medications, "medication_started", "start_date", "medication_name"),
         _entries(medications, "medication_ended", "end_date", "medication_name"),
+        _entries(MedicalReport.objects.filter(user=user), "report", "report_date", "title"),
         all=True,
     ).order_by("-date", "kind", "record_id")
 
 
-def attach_symptoms(entries: list[dict]) -> list[dict]:
-    """Adds symptom names to the incidents on one page of the timeline."""
+def present(entries: list[dict]) -> list[dict]:
+    """Prepares one page of the timeline, adding symptom names to incidents."""
     incident_ids = [entry["record_id"] for entry in entries if entry["kind"] == "incident"]
     names: dict = {}
     for symptom in IncidentSymptom.objects.filter(incident__in=incident_ids):
         names.setdefault(symptom.incident_id, []).append(symptom.symptom_name)
-    return [{**entry, "symptoms": names.get(entry["record_id"], [])} for entry in entries]
+    for entry in entries:
+        entry["title"] = entry.pop("heading")
+        entry["symptoms"] = names.get(entry["record_id"], [])
+    return entries

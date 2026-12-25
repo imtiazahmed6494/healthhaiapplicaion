@@ -34,4 +34,4 @@ Chat, memory settings and consent, knowledge document administration, and the sa
 
 ## Other extensions in the plan, not started
 
-A Bangla interface, medical report upload with text extraction, and a doctor portal.
+A Bangla interface, text extraction from uploaded reports, and a doctor portal.

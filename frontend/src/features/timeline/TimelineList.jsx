@@ -6,6 +6,7 @@ const KINDS = {
   condition: 'Diagnosed',
   medication_started: 'Medication started',
   medication_ended: 'Medication end date',
+  report: 'Report',
 }
 
 export default function TimelineList({ entries }) {

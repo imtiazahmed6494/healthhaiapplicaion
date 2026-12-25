@@ -13,6 +13,7 @@ function readForm(form, fields) {
   const data = new FormData(form)
   return Object.fromEntries(
     fields.map(({ name, type }) => {
+      if (type === 'file') return [name, form.elements[name].files[0]]
       const value = data.get(name).trim()
       // The API expects null, not an empty string, for a missing date.
       return [name, type === 'date' && !value ? null : value]
@@ -24,8 +25,9 @@ function readForm(form, fields) {
 export default function RecordForm({ recordType, record, onSave, onCancel }) {
   const formRef = useRef(null)
   const [symptoms, setSymptoms] = useState(() => withKeys(record?.symptoms))
-  const { error, status, submit } = useFormSubmit()
+  const { error, status, submit, rejectField } = useFormSubmit()
   const pending = status === 'pending'
+  const fields = recordType.fields.filter((field) => !(record && field.rules?.onlyWhenAdding))
 
   useEffect(() => {
     formRef.current.elements[0].focus()
@@ -33,7 +35,14 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
 
   function handleSubmit(event) {
     event.preventDefault()
-    const values = readForm(event.currentTarget, recordType.fields)
+    const values = readForm(event.currentTarget, fields)
+    const tooLarge = fields.find(
+      ({ name, rules }) => values[name]?.size > rules?.maxMegabytes * 1024 * 1024,
+    )
+    if (tooLarge) {
+      rejectField(tooLarge.name, `The file is larger than ${tooLarge.rules.maxMegabytes} MB.`)
+      return
+    }
     if (recordType.hasSymptoms) {
       values.symptoms = symptoms.map((symptom) => ({ ...symptom, key: undefined }))
     }
@@ -50,12 +59,12 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       {recordType.note && <p className="text-sm text-stone-600">{recordType.note}</p>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {recordType.fields.map(({ past, startsToday, ...field }) => (
+        {fields.map(({ rules, ...field }) => (
           <div key={field.name} className={field.as === 'textarea' ? 'sm:col-span-2' : ''}>
             <TextField
               {...field}
-              max={past ? today() : undefined}
-              defaultValue={record?.[field.name] ?? (startsToday && !record ? today() : undefined)}
+              max={rules?.past ? today() : undefined}
+              defaultValue={record?.[field.name] ?? (rules?.startsToday && !record ? today() : undefined)}
               error={error.fields[field.name]}
             />
           </div>
