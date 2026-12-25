@@ -1,4 +1,5 @@
 import { Send } from '../../components/common/icons.js'
+import { t } from '../../i18n/index.js'
 
 const MAX_LENGTH = 2000
 
@@ -25,9 +26,9 @@ export default function Composer({ text, onChange, onSend, busy, inputRef }) {
       <div className="flex items-end gap-2">
         <textarea
           ref={inputRef}
-          aria-label="Your message"
+          aria-label={t('Your message')}
           aria-describedby="chat-privacy"
-          placeholder="Ask a health question"
+          placeholder={t('Ask a health question')}
           rows={1}
           maxLength={MAX_LENGTH}
           value={text}
@@ -37,7 +38,7 @@ export default function Composer({ text, onChange, onSend, busy, inputRef }) {
         />
         <button
           type="submit"
-          aria-label="Send"
+          aria-label={t('Send')}
           disabled={busy || !text.trim()}
           className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl bg-primary text-white transition hover:bg-primary-dark disabled:cursor-default disabled:opacity-50"
         >
@@ -45,7 +46,7 @@ export default function Composer({ text, onChange, onSend, busy, inputRef }) {
         </button>
       </div>
       <p id="chat-privacy" className="px-3 pt-1 pb-0.5 text-xs text-muted">
-        Messages go to an outside AI service. Use made-up details only.
+        {t('Messages go to an outside AI service. Use made-up details only.')}
       </p>
     </form>
   )

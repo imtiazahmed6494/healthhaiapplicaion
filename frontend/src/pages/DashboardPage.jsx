@@ -10,6 +10,8 @@ import TimelineList from '../features/timeline/TimelineList.jsx'
 import { usePagedList } from '../hooks/usePagedList.js'
 import { getTimeline } from '../services/health-service.js'
 import { formatDate, today } from '../utils/dates.js'
+import { t } from '../i18n/index.js'
+import LinkedText from '../components/common/LinkedText.jsx'
 
 const RECENT = 3
 
@@ -26,32 +28,29 @@ export default function DashboardPage() {
           strokeWidth={1}
         />
         <p className="text-sm">{formatDate(today())}</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Dashboard</h1>
-        <p className="mt-2 break-words">Signed in as {user.email}</p>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{t('Dashboard')}</h1>
+        <p className="mt-2 break-words">{t('Signed in as {email}', { email: user.email })}</p>
       </div>
       <QuickLinks />
       <div className="mt-10 grid items-start gap-10 xl:grid-cols-[20rem_minmax(0,1fr)] xl:gap-8">
         <TodaysReminders />
         <section aria-labelledby="recent">
           <SectionTitle id="recent" icon={History}>
-            Recent health events
+            {t('Recent health events')}
           </SectionTitle>
           <div className="mt-4">
             {isEmpty ? (
               <EmptyState icon={ClipboardList}>
-                Nothing here yet. Start with your{' '}
-                <Link to="/health-records/conditions" className="text-link">
-                  conditions
-                </Link>
-                ,{' '}
-                <Link to="/health-records/allergies" className="text-link">
-                  allergies
-                </Link>{' '}
-                or{' '}
-                <Link to="/health-records/medications" className="text-link">
-                  medications
-                </Link>
-                .
+                <LinkedText
+                  text={t(
+                    'Nothing here yet. Start with your [conditions], [allergies] or [medications].',
+                  )}
+                  links={[
+                    { to: '/health-records/conditions' },
+                    { to: '/health-records/allergies' },
+                    { to: '/health-records/medications' },
+                  ]}
+                />
               </EmptyState>
             ) : (
               <TimelineList entries={timeline.items.slice(0, RECENT)} />
@@ -60,7 +59,7 @@ export default function DashboardPage() {
           <PagedListStatus list={{ ...timeline, hasMore: false }} />
           {timeline.count > RECENT && (
             <Link to="/health-timeline" className="text-link mt-4 inline-block">
-              See all {timeline.count} events
+              {t('See all {count} events', { count: timeline.count })}
             </Link>
           )}
         </section>

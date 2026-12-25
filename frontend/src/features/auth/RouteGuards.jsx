@@ -3,6 +3,7 @@ import { RotateCw } from '../../components/common/icons.js'
 import Brand from '../../components/layout/Brand.jsx'
 import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
+import { t } from '../../i18n/index.js'
 
 function SessionPending() {
   const { status, retry } = useAuth()
@@ -12,15 +13,15 @@ function SessionPending() {
         <div className="grid justify-items-center gap-4">
           <Brand />
           <p role="status" className="text-muted">
-            Loading…
+            {t('Loading…')}
           </p>
         </div>
       ) : (
         <div role="alert" className="card max-w-sm space-y-4">
-          <h1 className="text-xl font-semibold">We could not reach the server</h1>
-          <p className="text-muted">Check that the backend is running, then try again.</p>
+          <h1 className="text-xl font-semibold">{t('We could not reach the server')}</h1>
+          <p className="text-muted">{t('Check that the backend is running, then try again.')}</p>
           <Button icon={RotateCw} onClick={retry}>
-            Try again
+            {t('Try again')}
           </Button>
         </div>
       )}

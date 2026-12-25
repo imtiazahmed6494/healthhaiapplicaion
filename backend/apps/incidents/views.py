@@ -1,6 +1,7 @@
 from datetime import date
 
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from rest_framework import serializers
 from rest_framework.generics import GenericAPIView
 from rest_framework.request import Request
@@ -35,7 +36,7 @@ class TrendFilterSerializer(serializers.Serializer):
 
     def validate_until(self, value: date) -> date:
         if value.year < 1900:
-            raise serializers.ValidationError("This date is too early.")
+            raise serializers.ValidationError(_("This date is too early."))
         return value
 
 

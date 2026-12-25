@@ -26,10 +26,13 @@ import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
 import SettingsPage from './pages/SettingsPage.jsx'
 import TimelinePage from './pages/TimelinePage.jsx'
 import TrendsPage from './pages/TrendsPage.jsx'
+import { useLanguage } from './i18n/index.js'
 
 export default function App() {
+  const language = useLanguage()
   return (
-    <Routes>
+    // The key rebuilds the page in the new language, and loads server texts again.
+    <Routes key={language}>
       <Route element={<GuestRoute />}>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<LoginPage />} />

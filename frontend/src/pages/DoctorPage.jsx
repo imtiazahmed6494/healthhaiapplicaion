@@ -7,20 +7,22 @@ import ConsultationForm from '../features/consultations/ConsultationForm.jsx'
 import DirectoryStatus from '../features/doctors/DirectoryStatus.jsx'
 import { useLoad } from '../hooks/useLoad.js'
 import { getDoctor } from '../services/doctor-service.js'
+import { t } from '../i18n/index.js'
+import { directoryText } from '../i18n/directory.js'
 
 function DoctorDetails({ doctor }) {
   const rows = [
-    ['Specialty', doctor.specialty.name],
-    ['About this specialty', doctor.specialty.description],
-    ['Hospital or clinic', doctor.facility],
-    ['City', doctor.city],
-    ['Address', doctor.address],
-    ['Contact', doctor.contact_information],
+    [t('Specialty'), directoryText(doctor.specialty.name)],
+    [t('About this specialty'), directoryText(doctor.specialty.description)],
+    [t('Hospital or clinic'), directoryText(doctor.facility)],
+    [t('City'), directoryText(doctor.city)],
+    [t('Address'), doctor.address],
+    [t('Contact'), doctor.contact_information],
   ].filter(([, value]) => value)
   return (
     <div className="card max-w-3xl">
       <h1 className="mb-3 text-2xl font-semibold tracking-tight break-words sm:text-3xl">
-        {doctor.name}
+        {directoryText(doctor.name)}
       </h1>
       <DirectoryStatus status={doctor.verification_status} />
       <dl className="mt-6 divide-y divide-line border-t border-line">
@@ -43,21 +45,23 @@ export default function DoctorPage() {
     <>
       <Link to="/doctors" className="text-link mb-6 hidden min-h-11 items-center gap-2 lg:inline-flex">
         <ArrowLeft aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
-        All doctors
+        {t('All doctors')}
       </Link>
-      {!data && !error && <p role="status">Loading…</p>}
+      {!data && !error && <p role="status">{t('Loading…')}</p>}
       {data && (
         <>
           <DoctorDetails doctor={data} />
           <ConsultationForm doctor={data} />
         </>
       )}
-      {missing && <h1 className="text-2xl font-semibold">This doctor is not in the directory</h1>}
+      {missing && (
+        <h1 className="text-2xl font-semibold">{t('This doctor is not in the directory')}</h1>
+      )}
       {error && !missing && (
         <div className="space-y-3">
-          <ErrorMessage>This page could not be loaded.</ErrorMessage>
+          <ErrorMessage>{t('This page could not be loaded.')}</ErrorMessage>
           <Button variant="secondary" icon={RotateCw} onClick={retry}>
-            Try again
+            {t('Try again')}
           </Button>
         </div>
       )}

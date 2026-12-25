@@ -3,6 +3,8 @@ import Button from '../../components/common/Button.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { newKey } from '../../utils/keys.js'
 import { SYMPTOM_FIELDS } from './record-types.js'
+import { t } from '../../i18n/index.js'
+import { translateField } from './translate-field.js'
 
 const MAX_SYMPTOMS = 20
 const NEW_SYMPTOM = { symptom_name: '', onset_description: '', user_reported_severity: '' }
@@ -14,7 +16,7 @@ export default function SymptomFields({ symptoms, onChange, error }) {
 
   return (
     <fieldset className="space-y-4">
-      <legend className="font-medium">Symptoms</legend>
+      <legend className="font-medium">{t('Symptoms')}</legend>
       {error && (
         <p role="alert" className="text-sm text-red-800">
           {error}
@@ -24,13 +26,13 @@ export default function SymptomFields({ symptoms, onChange, error }) {
         <div
           key={symptom.key}
           role="group"
-          aria-label={`Symptom ${index + 1}`}
+          aria-label={t('Symptom {number}', { number: index + 1 })}
           className="grid items-end gap-4 rounded-xl border border-line bg-white/50 p-4 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto]"
         >
           {SYMPTOM_FIELDS.map(({ name, ...field }) => (
             <TextField
               key={name}
-              {...field}
+              {...translateField(field)}
               value={symptom[name]}
               onChange={(event) => update(symptom.key, { [name]: event.target.value })}
             />
@@ -38,10 +40,10 @@ export default function SymptomFields({ symptoms, onChange, error }) {
           <Button
             variant="secondary"
             icon={X}
-            aria-label={`Remove symptom ${index + 1}`}
+            aria-label={t('Remove symptom {number}', { number: index + 1 })}
             onClick={() => onChange(symptoms.filter((item) => item.key !== symptom.key))}
           >
-            Remove
+            {t('Remove')}
           </Button>
         </div>
       ))}
@@ -51,7 +53,7 @@ export default function SymptomFields({ symptoms, onChange, error }) {
           icon={Plus}
           onClick={() => onChange([...symptoms, { ...NEW_SYMPTOM, key: newKey() }])}
         >
-          Add a symptom
+          {t('Add a symptom')}
         </Button>
       )}
     </fieldset>

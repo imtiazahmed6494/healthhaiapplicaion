@@ -1,6 +1,7 @@
 import { Search } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import TextField from '../../components/common/TextField.jsx'
+import { t } from '../../i18n/index.js'
 
 /** `onSearch` gets the form's values. Extra fields go in `children`. */
 export default function SearchBar({ label, onSearch, children }) {
@@ -19,7 +20,7 @@ export default function SearchBar({ label, onSearch, children }) {
       </div>
       {children}
       <Button type="submit" icon={Search}>
-        Search
+        {t('Search')}
       </Button>
     </form>
   )

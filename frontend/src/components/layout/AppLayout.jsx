@@ -9,6 +9,8 @@ import Brand from './Brand.jsx'
 import MobileTabBar from './MobileTabBar.jsx'
 import MobileTopBar from './MobileTopBar.jsx'
 import { ADMIN_PAGE, PAGES, findScreen } from './screens.js'
+import { t } from '../../i18n/index.js'
+import LanguageSwitch from '../common/LanguageSwitch.jsx'
 
 const navClass = ({ isActive }) =>
   `flex min-h-11 items-center gap-3 rounded-xl px-3 transition-colors ${
@@ -48,11 +50,11 @@ export default function AppLayout() {
             <Brand />
           </Link>
           <div className="flex flex-1 flex-col gap-4">
-            <nav aria-label="Main" className="grid gap-1">
+            <nav aria-label={t('Main')} className="grid gap-1">
               {(user.is_staff ? [...PAGES, ADMIN_PAGE] : PAGES).map(([path, label, Icon]) => (
                 <NavLink key={path} to={path} className={navClass}>
                   <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
-                  {label}
+                  {t(label)}
                 </NavLink>
               ))}
             </nav>
@@ -68,8 +70,9 @@ export default function AppLayout() {
                   {user.email}
                 </span>
               </div>
+              <LanguageSwitch className="w-full" />
               <Button variant="secondary" icon={LogOut} onClick={handleLogout} className="w-full">
-                Log out
+                {t('Log out')}
               </Button>
             </div>
           </div>
@@ -79,8 +82,9 @@ export default function AppLayout() {
         {failed && (
           <div className="mt-4 lg:mt-6">
             <ErrorMessage>
-              You are still signed in because the server could not be reached. Try logging out
-              again.
+              {t(
+                'You are still signed in because the server could not be reached. Try logging out again.',
+              )}
             </ErrorMessage>
           </div>
         )}

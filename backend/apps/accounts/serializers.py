@@ -2,13 +2,14 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
 
 from .models import User
 from .password_reset import user_for_reset
 
-EMAIL_TAKEN = "An account with this email already exists."
+EMAIL_TAKEN = _("An account with this email already exists.")
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -60,7 +61,7 @@ class LoginSerializer(serializers.Serializer):
         )
         if user is None:
             # Same answer for an unknown email, a wrong password and a disabled account.
-            raise AuthenticationFailed("Email or password is incorrect.")
+            raise AuthenticationFailed(_("Email or password is incorrect."))
         attrs["user"] = user
         return attrs
 
@@ -74,7 +75,7 @@ class ConfirmPasswordSerializer(serializers.Serializer):
 
     def validate_current_password(self, value: str) -> str:
         if not self.context["request"].user.check_password(value):
-            raise serializers.ValidationError("This password is incorrect.")
+            raise serializers.ValidationError(_("This password is incorrect."))
         return value
 
 
@@ -99,7 +100,7 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
         user = user_for_reset(attrs["uid"], attrs["token"])
         if user is None:
             raise serializers.ValidationError(
-                {"detail": "This link is not valid or has expired. Ask for a new one."}
+                {"detail": _("This link is not valid or has expired. Ask for a new one.")}
             )
         try:
             validate_password(attrs["new_password"], user=user)

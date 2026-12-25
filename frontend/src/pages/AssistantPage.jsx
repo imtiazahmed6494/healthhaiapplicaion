@@ -7,11 +7,12 @@ import PageHeader from '../components/common/PageHeader.jsx'
 import ChatMessage from '../features/assistant/ChatMessage.jsx'
 import Composer from '../features/assistant/Composer.jsx'
 import { useChat } from '../features/assistant/useChat.js'
+import { msg, t } from '../i18n/index.js'
 
 const EXAMPLES = [
-  'What can help me sleep better?',
-  'Which kind of doctor treats skin problems?',
-  'Record a headache I had yesterday',
+  msg('What can help me sleep better?'),
+  msg('Which kind of doctor treats skin problems?'),
+  msg('Record a headache I had yesterday'),
 ]
 const LINK =
   'inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-medium text-primary hover:bg-white/80'
@@ -39,29 +40,29 @@ export default function AssistantPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Assistant" />
+      <PageHeader title={t('Assistant')} />
       <div className="-mx-3 mb-4 flex justify-between lg:justify-start">
         <Link to="/assistant" className={LINK}>
           <Plus aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
-          New chat
+          {t('New chat')}
         </Link>
         <Link to="/assistant/history" className={LINK}>
           <History aria-hidden="true" className="size-4.5" strokeWidth={1.75} />
-          Past chats
+          {t('Past chats')}
         </Link>
       </div>
 
       {chat.status === 'loading' && (
         <p role="status" className="py-6 text-muted">
-          Loading…
+          {t('Loading…')}
         </p>
       )}
-      {chat.status === 'missing' && <ErrorMessage>This chat does not exist.</ErrorMessage>}
+      {chat.status === 'missing' && <ErrorMessage>{t('This chat does not exist.')}</ErrorMessage>}
       {chat.status === 'error' && (
         <div className="space-y-3">
-          <ErrorMessage>This chat could not be loaded.</ErrorMessage>
+          <ErrorMessage>{t('This chat could not be loaded.')}</ErrorMessage>
           <Button variant="secondary" icon={RotateCw} onClick={chat.retry}>
-            Try again
+            {t('Try again')}
           </Button>
         </div>
       )}
@@ -76,7 +77,7 @@ export default function AssistantPage() {
               }}
             />
           )}
-          <ol role="log" aria-label="Messages" className="space-y-5">
+          <ol role="log" aria-label={t('Messages')} className="space-y-5">
             {chat.messages.map((message) => (
               <li
                 key={message.id}
@@ -89,7 +90,7 @@ export default function AssistantPage() {
           </ol>
           {chat.sending && (
             <p role="status" className="mt-5 animate-pulse text-muted motion-reduce:animate-none">
-              Writing an answer…
+              {t('Writing an answer…')}
             </p>
           )}
           {chat.error && (
@@ -116,16 +117,17 @@ function Welcome({ onPick }) {
       <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
         <MessageCircle aria-hidden="true" className="size-6" strokeWidth={1.75} />
       </span>
-      <h2 className="mt-4 text-xl font-semibold">Ask a general health question</h2>
+      <h2 className="mt-4 text-xl font-semibold">{t('Ask a general health question')}</h2>
       <p className="mt-2 leading-relaxed text-muted">
-        You can write in English or Bangla. The assistant cannot diagnose, prescribe or see your
-        health records. In an emergency, call 999.
+        {t(
+          'You can write in English or Bangla. The assistant cannot diagnose, prescribe or see your health records. In an emergency, call 999.',
+        )}
       </p>
       <ul className="mt-5 flex flex-col items-start gap-2">
         {EXAMPLES.map((example) => (
           <li key={example}>
-            <Button variant="secondary" onClick={() => onPick(example)} className="text-left">
-              {example}
+            <Button variant="secondary" onClick={() => onPick(t(example))} className="text-left">
+              {t(example)}
             </Button>
           </li>
         ))}

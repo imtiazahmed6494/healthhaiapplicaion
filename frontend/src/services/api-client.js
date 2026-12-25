@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getLanguage } from '../i18n/index.js'
 
 /**
  * The access token is held in memory only. A page reload loses it, and the
@@ -37,6 +38,14 @@ export function refreshSession() {
     })
   return pendingRefresh
 }
+
+/** The server writes its messages in this language. */
+function askForLanguage(config) {
+  config.headers['Accept-Language'] = getLanguage()
+  return config
+}
+publicClient.interceptors.request.use(askForLanguage)
+apiClient.interceptors.request.use(askForLanguage)
 
 apiClient.interceptors.request.use((config) => {
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`

@@ -1,4 +1,5 @@
 from django.core.files.uploadedfile import UploadedFile
+from django.utils.translation import gettext as _
 from rest_framework import serializers
 
 from apps.common.api import RECORD_FIELDS, HealthRecordSerializer
@@ -27,16 +28,19 @@ class ReportUploadSerializer(ReportSerializer):
     def validate_file(self, upload: UploadedFile) -> UploadedFile:
         if upload.size > MAX_FILE_BYTES:
             limit = MAX_FILE_BYTES // (1024 * 1024)
-            raise serializers.ValidationError(f"The file is larger than {limit} MB.")
+            raise serializers.ValidationError(
+                _("The file is larger than {limit} MB.").format(limit=limit)
+            )
         if detect_type(upload) is None:
-            raise serializers.ValidationError("Choose a PDF, PNG or JPEG file.")
+            raise serializers.ValidationError(_("Choose a PDF, PNG or JPEG file."))
         return upload
 
     def validate(self, attrs: dict) -> dict:
         user = self.context["request"].user
         if MedicalReport.objects.filter(user=user).count() >= MAX_REPORTS_PER_USER:
+            message = _("You can keep up to {limit} reports. Delete one first.")
             raise serializers.ValidationError(
-                {"detail": f"You can keep up to {MAX_REPORTS_PER_USER} reports. Delete one first."}
+                {"detail": message.format(limit=MAX_REPORTS_PER_USER)}
             )
         return attrs
 

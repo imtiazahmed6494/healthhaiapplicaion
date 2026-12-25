@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
+import { t } from '../../i18n/index.js'
 
 /**
  * Buttons that change one list entry. `subject` names the entry for screen readers.
@@ -24,7 +25,7 @@ export default function ActionButtons({ subject, actions }) {
               {asking.label}
             </Button>
             <Button variant="secondary" disabled={pending} onClick={() => setAsking(null)}>
-              Go back
+              {t('Go back')}
             </Button>
           </>
         ) : (

@@ -7,19 +7,21 @@ from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
 from django.utils.encoding import force_bytes
 from django.utils.http import urlencode, urlsafe_base64_decode, urlsafe_base64_encode
+from django.utils.translation import gettext_lazy as _
 
 from .models import User
 
 logger = logging.getLogger(__name__)
 
-MESSAGE = """Someone asked to reset the SwasthoBondhu AI password for this email address.
+SUBJECT = _("Reset your SwasthoBondhu AI password")
+MESSAGE = _("""Someone asked to reset the SwasthoBondhu AI password for this email address.
 
 To choose a new password, open this link within {minutes} minutes:
 
 {link}
 
 If this was not you, ignore this email. Your password has not changed.
-"""
+""")
 
 
 def send_reset_email(email: str) -> None:
@@ -36,7 +38,7 @@ def send_reset_email(email: str) -> None:
     minutes = settings.PASSWORD_RESET_TIMEOUT // 60
     try:
         send_mail(
-            "Reset your SwasthoBondhu AI password",
+            str(SUBJECT),
             MESSAGE.format(link=link, minutes=minutes),
             None,
             [user.email],

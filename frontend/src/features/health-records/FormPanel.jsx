@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { X } from '../../components/common/icons.js'
+import { t } from '../../i18n/index.js'
 
 const LARGE_SCREEN = '(min-width: 64rem)' // Tailwind's lg
 
@@ -44,7 +45,7 @@ export default function FormPanel({ title, inlineClass, onClose, children }) {
         <div className="flex h-14 items-center gap-1 px-4">
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t('Close')}
             onClick={onClose}
             className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-primary active:bg-primary/10"
           >

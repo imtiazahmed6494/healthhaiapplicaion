@@ -1,8 +1,10 @@
 import { BadgeCheck, Info } from '../../components/common/icons.js'
+import { msg, t } from '../../i18n/index.js'
+
 const LABELS = {
-  sample: 'Sample entry, not a real doctor',
-  unverified: 'Not verified',
-  verified: 'Checked by an administrator',
+  sample: msg('Sample entry, not a real doctor'),
+  unverified: msg('Not verified'),
+  verified: msg('Checked by an administrator'),
 }
 
 export default function DirectoryStatus({ status }) {
@@ -12,7 +14,7 @@ export default function DirectoryStatus({ status }) {
   return (
     <div className={`inline-flex gap-2 rounded-lg px-2.5 py-1 text-sm font-medium ${tone}`}>
       <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
-      <p>{LABELS[status]}</p>
+      <p>{t(LABELS[status])}</p>
     </div>
   )
 }

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { Check, ClipboardList } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
@@ -7,6 +6,9 @@ import TextField from '../../components/common/TextField.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { saveIncident } from '../../services/assistant-service.js'
 import { today } from '../../utils/dates.js'
+import { t } from '../../i18n/index.js'
+import LinkedText from '../../components/common/LinkedText.jsx'
+import { severityLabel } from '../health-records/record-types.js'
 
 /** An incident the assistant prepared. Nothing is saved until the user presses the button. */
 export default function IncidentProposal({ message }) {
@@ -19,20 +21,19 @@ export default function IncidentProposal({ message }) {
       <p role="status" className="glass flex items-center gap-2 rounded-2xl px-4 py-3">
         <Check aria-hidden="true" className="size-5 shrink-0 text-primary" strokeWidth={1.75} />
         <span>
-          Saved in your{' '}
-          <Link to="/health-records/incidents" className="text-link">
-            health records
-          </Link>
-          .
+          <LinkedText
+            text={t('Saved in your [health records].')}
+            links={[{ to: '/health-records/incidents' }]}
+          />
         </span>
       </p>
     )
   }
 
   const details = [
-    ['Symptoms', proposal.symptoms.join(', ')],
-    ['Duration', proposal.duration],
-    ['Severity', proposal.user_reported_severity],
+    [t('Symptoms'), proposal.symptoms.join(', ')],
+    [t('Duration'), proposal.duration],
+    [t('Severity'), severityLabel(proposal.user_reported_severity)],
   ].filter(([, value]) => value)
 
   function handleSubmit(event) {
@@ -49,9 +50,9 @@ export default function IncidentProposal({ message }) {
             className="size-5 shrink-0 text-primary"
             strokeWidth={1.75}
           />
-          Save this to your health records?
+          {t('Save this to your health records?')}
         </h2>
-        <p className="mt-1 text-sm text-muted">Not saved yet. Check it first.</p>
+        <p className="mt-1 text-sm text-muted">{t('Not saved yet. Check it first.')}</p>
       </div>
       <p className="break-words whitespace-pre-line">{proposal.description}</p>
       {details.length > 0 && (
@@ -65,7 +66,7 @@ export default function IncidentProposal({ message }) {
         </dl>
       )}
       <TextField
-        label="Date it happened"
+        label={t('Date it happened')}
         type="date"
         required
         max={today()}
@@ -75,7 +76,7 @@ export default function IncidentProposal({ message }) {
       />
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       <Button type="submit" icon={Check} disabled={status === 'pending'}>
-        Save to my records
+        {t('Save to my records')}
       </Button>
     </form>
   )

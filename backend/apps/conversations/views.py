@@ -2,6 +2,7 @@ import logging
 
 from django.db.models import QuerySet
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext as _
 from rest_framework import mixins, status, viewsets
 from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.request import Request
@@ -90,7 +91,7 @@ class ChatView(APIView):
         if not throttle.allow_request(self.request, self):
             self.throttled(self.request, throttle.wait())
         if conversation and conversation.messages.count() >= services.MAX_MESSAGES:
-            raise ValidationError({"detail": "This chat is full. Start a new one."})
+            raise ValidationError({"detail": _("This chat is full. Start a new one.")})
 
     def _ask(self, conversation: Conversation | None, text: str, language: str) -> Message:
         try:
@@ -99,14 +100,15 @@ class ChatView(APIView):
             logger.warning("AI request failed: %s: %s", type(error).__name__, error)
             if isinstance(error, LLMNotConfigured):
                 raise AssistantUnavailable(
-                    "not_configured", "The AI assistant is not set up on this server."
+                    "not_configured", _("The AI assistant is not set up on this server.")
                 ) from None
             if isinstance(error, LLMRateLimited):
                 raise AssistantUnavailable(
-                    "busy", "The AI service has reached its limit for now. Try again later."
+                    "busy", _("The AI service has reached its limit for now. Try again later.")
                 ) from None
             raise AssistantUnavailable(
-                "unavailable", "The AI service is too busy to answer right now. Try again in a few minutes."
+                "unavailable",
+                _("The AI service is too busy to answer right now. Try again in a few minutes."),
             ) from None
 
 
@@ -148,7 +150,7 @@ class SaveIncidentView(APIView):
     def post(self, request: Request, message_id: str) -> Response:
         message = _own_reply(request, message_id)
         if not message.metadata.get("incident_proposal"):
-            raise ValidationError({"detail": "This message has nothing to save."})
+            raise ValidationError({"detail": _("This message has nothing to save.")})
         body = SaveIncidentSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         try:
@@ -156,5 +158,5 @@ class SaveIncidentView(APIView):
                 message, body.validated_data["incident_date"]
             )
         except services.IncidentAlreadySaved:
-            raise ValidationError({"detail": "This is already in your records."}) from None
+            raise ValidationError({"detail": _("This is already in your records.")}) from None
         return Response({"incident_id": incident.pk}, status=status.HTTP_201_CREATED)

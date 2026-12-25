@@ -7,15 +7,9 @@ import TextField from '../components/common/TextField.jsx'
 import { describeError } from '../services/api-errors.js'
 import { getProfile, updateProfile } from '../services/health-service.js'
 import { today } from '../utils/dates.js'
+import { LANGUAGES, getLanguage, setLanguage, t } from '../i18n/index.js'
 
-const LANGUAGES = [
-  ['en', 'English'],
-  ['bn', 'বাংলা (Bangla)'],
-]
-const BLOOD_GROUPS = [
-  ['', 'Not specified'],
-  ...['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((group) => [group, group]),
-]
+const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((group) => [group, group])
 const NO_ERROR = { message: null, fields: {} }
 
 export default function ProfilePage() {
@@ -43,6 +37,7 @@ export default function ProfilePage() {
     try {
       await updateProfile({ ...values, date_of_birth: values.date_of_birth || null })
       setStatus('saved')
+      setLanguage(values.preferred_language)
     } catch (requestError) {
       setError(describeError(requestError))
       setStatus('idle')
@@ -56,22 +51,22 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-2xl">
-      <PageHeader title="Profile" />
+      <PageHeader title={t('Profile')} />
       {error.message && (
         <div className="mb-5 space-y-3">
           <ErrorMessage>{error.message}</ErrorMessage>
           {!profile && (
             <Button variant="secondary" icon={RotateCw} onClick={retry}>
-              Try again
+              {t('Try again')}
             </Button>
           )}
         </div>
       )}
-      {!profile && !error.message && <p role="status">Loading…</p>}
+      {!profile && !error.message && <p role="status">{t('Loading…')}</p>}
       {profile && (
         <form onSubmit={handleSubmit} onChange={() => setStatus('idle')} className="card space-y-5">
           <TextField
-            label="Name"
+            label={t('Name')}
             name="display_name"
             autoComplete="name"
             maxLength={100}
@@ -79,7 +74,7 @@ export default function ProfilePage() {
             error={error.fields.display_name}
           />
           <TextField
-            label="Date of birth"
+            label={t('Date of birth')}
             name="date_of_birth"
             type="date"
             max={today()}
@@ -87,28 +82,28 @@ export default function ProfilePage() {
             error={error.fields.date_of_birth}
           />
           <TextField
-            label="Blood group"
+            label={t('Blood group')}
             name="blood_group"
             as="select"
-            options={BLOOD_GROUPS}
+            options={[['', t('Not specified')], ...BLOOD_GROUPS]}
             defaultValue={profile.blood_group}
             error={error.fields.blood_group}
           />
           <TextField
-            label="Preferred language"
+            label={t('Preferred language')}
             name="preferred_language"
             as="select"
             options={LANGUAGES}
-            defaultValue={profile.preferred_language}
-            hint="Used by the AI assistant. The app itself is in English for now."
+            defaultValue={getLanguage()}
+            hint={t('For the app, its emails and the AI assistant.')}
             error={error.fields.preferred_language}
           />
           <div className="flex items-center gap-4">
             <Button type="submit" icon={Check} disabled={status === 'saving'}>
-              {status === 'saving' ? 'Saving…' : 'Save'}
+              {status === 'saving' ? t('Saving…') : t('Save')}
             </Button>
             <p role="status" className="text-primary">
-              {status === 'saved' && 'Saved'}
+              {status === 'saved' && t('Saved')}
             </p>
           </div>
         </form>

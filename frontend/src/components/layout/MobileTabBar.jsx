@@ -1,11 +1,12 @@
 import { Link } from 'react-router'
 import { TABS } from './screens.js'
+import { t } from '../../i18n/index.js'
 
 /** The bottom navigation on phones and tablets. */
 export default function MobileTabBar({ activeTab }) {
   return (
     <nav
-      aria-label="Tabs"
+      aria-label={t('Tabs')}
       className="glass-blur fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] select-none lg:hidden"
     >
       <ul className="mx-auto flex h-(--tab-bar-height) max-w-xl">
@@ -27,7 +28,7 @@ export default function MobileTabBar({ activeTab }) {
                 >
                   <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
                 </span>
-                {label}
+                {t(label)}
               </Link>
             </li>
           )

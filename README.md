@@ -20,6 +20,7 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | - | Password reset, account settings, reminders, trends | Done |
 | - | Admin dashboard | Done, without knowledge documents (Phase 5) |
 | - | Medical report upload | Done, without reading text from files |
+| - | Bangla and English interface | Done, Bangla first. The wording needs a fluent reader |
 | - | Phone app layout and home screen installation | Done, needs https to install fully |
 | 8 | End-to-end testing and demo guide | Not started |
 
@@ -28,7 +29,8 @@ decisions are in [documentation/phase-1.md](documentation/phase-1.md), with late
 decisions in [phase-2.md](documentation/phase-2.md), [phase-3.md](documentation/phase-3.md),
 [phase-7.md](documentation/phase-7.md),
 [report-upload.md](documentation/report-upload.md),
-[phone-app.md](documentation/phone-app.md)
+[phone-app.md](documentation/phone-app.md),
+[languages.md](documentation/languages.md)
 and [admin-dashboard.md](documentation/admin-dashboard.md). The non-AI features were built before the AI phases (3 to 6).
 
 ## Structure
@@ -44,6 +46,7 @@ frontend/src/
   components/    Shared layout and form components
   context/       Signed-in user state
   services/      All API calls
+  i18n/          Bangla texts and the language switch
 documentation/   Decisions and phase notes
 diagrams/        Architecture diagrams
 research/        Evaluation plans and results
@@ -194,7 +197,7 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/consultations/<id>/` | Own request |
 | POST | `/api/consultations/<id>/cancel/` | Own request, while open |
 | GET | `/api/consultations/consent/` | Signed in |
-| GET | `/api/doctors/` | Signed in. Filters: `search`, `specialty` (slug), `city` |
+| GET | `/api/doctors/` | Signed in. Filters: `search`, `search_en`, `specialty` (slug), `city` |
 | GET | `/api/doctors/<id>/` | Signed in |
 | GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |
 | POST | `/api/ai/chat/` | Signed in. `message`, optional `conversation_id` and `language`. 60 AI answers an hour |
@@ -209,5 +212,7 @@ cd frontend && npm test && npm run lint && npm run build
 | POST | `/api/admin/consultations/<id>/answer/` | Staff. `request_status`: `confirmed`, `declined` or `completed` |
 | GET, POST | `/api/admin/doctors/`, `/api/admin/specialties/` | Staff. Doctors have a `search` filter |
 | GET, PATCH, DELETE | `/api/admin/doctors/<id>/`, `/api/admin/specialties/<id>/` | Staff |
+
+Send `Accept-Language: bn` or `en` to choose the language of messages.
 
 Lists return 20 records a page as `count`, `next`, `previous` and `results`. Use `?page=2` for more.

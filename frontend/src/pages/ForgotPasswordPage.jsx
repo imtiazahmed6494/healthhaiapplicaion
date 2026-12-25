@@ -6,6 +6,7 @@ import PageHeader from '../components/common/PageHeader.jsx'
 import TextField from '../components/common/TextField.jsx'
 import { useFormSubmit } from '../hooks/useFormSubmit.js'
 import { requestPasswordReset } from '../services/auth-service.js'
+import { t } from '../i18n/index.js'
 
 export default function ForgotPasswordPage() {
   const { error, status, submit } = useFormSubmit()
@@ -18,18 +19,20 @@ export default function ForgotPasswordPage() {
 
   return (
     <>
-      <PageHeader title="Reset your password" />
+      <PageHeader title={t('Reset your password')} />
       {status === 'done' ? (
         <p role="status">
-          If {email.trim()} has an account, we sent it a link. The link works for one hour. Check
-          your spam folder if you do not see it.
+          {t(
+            'If {email} has an account, we sent it a link. The link works for one hour. Check your spam folder if you do not see it.',
+            { email: email.trim() },
+          )}
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
-          <p className="text-muted">We will email you a link to choose a new password.</p>
+          <p className="text-muted">{t('We will email you a link to choose a new password.')}</p>
           {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
           <TextField
-            label="Email"
+            label={t('Email')}
             name="email"
             type="email"
             autoComplete="email"
@@ -39,13 +42,13 @@ export default function ForgotPasswordPage() {
             error={error.fields.email}
           />
           <Button type="submit" disabled={status === 'pending'} className="w-full">
-            {status === 'pending' ? 'Sending…' : 'Send link'}
+            {status === 'pending' ? t('Sending…') : t('Send link')}
           </Button>
         </form>
       )}
       <p className="mt-6">
         <Link to="/login" className="text-link">
-          Back to log in
+          {t('Back to log in')}
         </Link>
       </p>
     </>
