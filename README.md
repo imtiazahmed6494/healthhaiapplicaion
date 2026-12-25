@@ -125,6 +125,21 @@ npm run dev
 
 Open <http://localhost:5173>.
 
+### Open it on a phone
+
+The phone must be on the same Wi-Fi. Find the computer's IPv4 address with `ipconfig` (Windows) or
+`ip addr` (Linux), for example 192.168.0.105. In Command Prompt, start the backend with that address
+allowed to sign in:
+
+```bat
+set FRONTEND_ORIGINS=http://localhost:5173,http://192.168.0.105:5173
+python manage.py runserver
+```
+
+Start the frontend with `npm run dev -- --host`, then open `http://192.168.0.105:5173` on the phone. If
+the page does not load, allow Node.js through the computer's firewall for private networks. Anyone
+on that Wi-Fi can reach the app meanwhile, and traffic is not encrypted, so use synthetic data only.
+
 ## Checks
 
 ```bash

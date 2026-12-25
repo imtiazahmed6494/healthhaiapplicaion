@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import App from '../App.jsx'
 import { AuthProvider } from '../context/AuthProvider.jsx'
 import { fakeApi } from '../test/fake-api.js'
@@ -67,6 +67,10 @@ test('adds, edits and deletes a record', async () => {
 })
 
 test('sends incident symptoms and keeps the form open when the server rejects them', async () => {
+  // Missing when the app is opened over plain http from another device.
+  vi.spyOn(crypto, 'randomUUID').mockImplementation(() => {
+    throw new TypeError('crypto.randomUUID is not a function')
+  })
   const { sent } = open('/health-records/incidents', {
     'GET /health/incidents/': () => pageOf([]),
     'POST /health/incidents/': () => [
