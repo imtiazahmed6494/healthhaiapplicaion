@@ -1,5 +1,5 @@
-import { Check, RotateCw } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Check, RotateCw } from '../components/common/icons.js'
 import Button from '../components/common/Button.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'
 import PageHeader from '../components/common/PageHeader.jsx'

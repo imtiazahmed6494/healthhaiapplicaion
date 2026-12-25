@@ -1,4 +1,4 @@
-import { Inbox } from 'lucide-react'
+import { Inbox } from './icons.js'
 
 /** A quiet card for a list with nothing in it. */
 export default function EmptyState({ icon: Icon = Inbox, children }) {

@@ -1,5 +1,5 @@
-import { CalendarClock } from 'lucide-react'
 import { Link } from 'react-router'
+import { CalendarClock } from '../components/common/icons.js'
 import EmptyState from '../components/common/EmptyState.jsx'
 import PageHeader from '../components/common/PageHeader.jsx'
 import PagedListStatus from '../components/common/PagedListStatus.jsx'

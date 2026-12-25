@@ -1,6 +1,6 @@
-import { ChartColumn, RotateCw } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link } from 'react-router'
+import { ChartColumn, RotateCw } from '../components/common/icons.js'
 import Button from '../components/common/Button.jsx'
 import EmptyState from '../components/common/EmptyState.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'

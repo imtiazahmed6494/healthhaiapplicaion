@@ -1,6 +1,6 @@
-import { CalendarClock, RotateCw, Send } from 'lucide-react'
 import { useId } from 'react'
 import { Link } from 'react-router'
+import { CalendarClock, RotateCw, Send } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import SectionTitle from '../../components/common/SectionTitle.jsx'

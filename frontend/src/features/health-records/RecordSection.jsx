@@ -1,5 +1,5 @@
-import { Plus } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
+import { Plus } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import EmptyState from '../../components/common/EmptyState.jsx'
 import PagedListStatus from '../../components/common/PagedListStatus.jsx'

@@ -1,6 +1,6 @@
-import { ArrowLeft, RotateCw } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
+import { ArrowLeft, RotateCw } from '../components/common/icons.js'
 import Button from '../components/common/Button.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'
 import ConsultationForm from '../features/consultations/ConsultationForm.jsx'

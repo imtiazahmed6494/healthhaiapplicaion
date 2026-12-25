@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Link, NavLink, Outlet } from 'react-router'
 import {
   Bell,
   ChartColumn,
@@ -10,9 +12,7 @@ import {
   Stethoscope,
   UserRound,
   X,
-} from 'lucide-react'
-import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router'
+} from '../common/icons.js'
 import { useAuth } from '../../context/auth-context.js'
 import Button from '../common/Button.jsx'
 import ErrorMessage from '../common/ErrorMessage.jsx'
@@ -55,7 +55,7 @@ export default function AppLayout() {
   return (
     <div className="mx-auto min-h-dvh max-w-7xl lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10 lg:px-6">
       <header className="sticky top-0 z-10 p-3 lg:h-dvh lg:px-0 lg:py-6">
-        <div className="glass flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-y-auto rounded-2xl p-3 lg:h-full lg:max-h-none lg:p-4">
+        <div className="glass glass-blur flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-y-auto rounded-2xl p-3 lg:h-full lg:max-h-none lg:p-4">
           <div className="flex items-center justify-between gap-2">
             <Link to="/dashboard" className="min-w-0 rounded-xl lg:mb-6">
               <Brand />

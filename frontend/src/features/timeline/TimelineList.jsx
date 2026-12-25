@@ -1,4 +1,4 @@
-import { Activity, FileText, HeartPulse, Pill } from 'lucide-react'
+import { Activity, FileText, HeartPulse, Pill } from '../../components/common/icons.js'
 import Provenance from '../../components/common/Provenance.jsx'
 import { formatDate } from '../../utils/dates.js'
 

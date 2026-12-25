@@ -1,6 +1,6 @@
-import { Bell, RotateCw } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link } from 'react-router'
+import { Bell, RotateCw } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import SectionTitle from '../../components/common/SectionTitle.jsx'

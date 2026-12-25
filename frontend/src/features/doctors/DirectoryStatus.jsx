@@ -1,4 +1,4 @@
-import { BadgeCheck, Info } from 'lucide-react'
+import { BadgeCheck, Info } from '../../components/common/icons.js'
 const LABELS = {
   sample: 'Sample entry, not a real doctor',
   unverified: 'Not verified',
