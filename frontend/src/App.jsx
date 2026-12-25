@@ -15,6 +15,7 @@ import DoctorsPage from './pages/DoctorsPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import HealthRecordsPage from './pages/HealthRecordsPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
+import MorePage from './pages/MorePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/consultations" element={<ConsultationsPage />} />
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/health-trends" element={<TrendsPage />} />
+          <Route path="/more" element={<MorePage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route element={<StaffRoute />}>
             <Route path="/admin-dashboard" element={<AdminLayout />}>

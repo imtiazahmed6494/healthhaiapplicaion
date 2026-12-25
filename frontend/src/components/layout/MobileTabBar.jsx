@@ -1,0 +1,38 @@
+import { Link } from 'react-router'
+import { TABS } from './screens.js'
+
+/** The bottom navigation on phones and tablets. */
+export default function MobileTabBar({ activeTab }) {
+  return (
+    <nav
+      aria-label="Tabs"
+      className="glass-blur fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] select-none lg:hidden"
+    >
+      <ul className="mx-auto flex h-(--tab-bar-height) max-w-xl">
+        {TABS.map(([path, label, Icon]) => {
+          const active = path === activeTab
+          return (
+            <li key={path} className="min-w-0 flex-1">
+              <Link
+                to={path}
+                aria-current={active ? 'page' : undefined}
+                className={`group flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium -outline-offset-2 ${
+                  active ? 'text-primary-dark' : 'text-muted'
+                }`}
+              >
+                <span
+                  className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${
+                    active ? 'bg-primary/15' : 'group-active:bg-primary/10'
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
+                </span>
+                {label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}

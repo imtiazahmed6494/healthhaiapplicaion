@@ -77,10 +77,15 @@ export default function RecordForm({ recordType, record, onSave, onCancel }) {
         <SymptomFields symptoms={symptoms} onChange={setSymptoms} error={error.fields.symptoms} />
       )}
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" icon={Check} disabled={pending}>
+        <Button type="submit" icon={Check} disabled={pending} className="max-lg:flex-1">
           {pending ? 'Saving…' : 'Save'}
         </Button>
-        <Button variant="secondary" onClick={onCancel} disabled={pending}>
+        <Button
+          variant="secondary"
+          onClick={onCancel}
+          disabled={pending}
+          className="max-lg:flex-1"
+        >
           Cancel
         </Button>
       </div>
