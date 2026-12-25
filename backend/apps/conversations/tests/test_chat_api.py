@@ -24,7 +24,7 @@ class ChatTestCase(APITestCase):
 
     def send(self, text: str, provider: FakeProvider | None = None, **body):
         provider = provider or FakeProvider(says("Synthetic answer."))
-        with patch.object(services, "get_provider", return_value=provider):
+        with patch.object(services, "get_providers", return_value=[provider]):
             return self.client.post(
                 reverse("ai-chat"), {"message": text, **body}, format="json"
             )

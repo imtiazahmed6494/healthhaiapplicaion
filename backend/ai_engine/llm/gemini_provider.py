@@ -7,6 +7,7 @@ from .base import (
     FinishReason,
     LLMMessage,
     LLMNotConfigured,
+    LLMOverloaded,
     LLMRateLimited,
     LLMResponse,
     LLMUnavailable,
@@ -23,20 +24,23 @@ class GeminiProvider(BaseLLMProvider):
 
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str, timeout_seconds: int) -> None:
+    def __init__(self, api_key: str, model: str) -> None:
         self.model = model
-        self._client = genai.Client(
-            api_key=api_key,
-            http_options=types.HttpOptions(
-                timeout=timeout_seconds * 1000,
-                retry_options=types.HttpRetryOptions(attempts=1),
-            ),
-        )
+        self._client = genai.Client(api_key=api_key)
 
     def generate(
-        self, system: str, messages: list[LLMMessage], tools: list[ToolSpec]
+        self,
+        system: str,
+        messages: list[LLMMessage],
+        tools: list[ToolSpec],
+        timeout_seconds: float,
     ) -> LLMResponse:
         config = types.GenerateContentConfig(
+            http_options=types.HttpOptions(
+                timeout=int(timeout_seconds * 1000),
+                # The orchestrator decides about retries, because it knows the time left.
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
             system_instruction=system,
             max_output_tokens=MAX_OUTPUT_TOKENS,
             thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
@@ -124,4 +128,6 @@ def _translate(error: errors.APIError) -> Exception:
         return LLMNotConfigured(summary)
     if error.code == 429:
         return LLMRateLimited(summary)
+    if error.code in (500, 503):
+        return LLMOverloaded(summary)
     return LLMUnavailable(summary)
