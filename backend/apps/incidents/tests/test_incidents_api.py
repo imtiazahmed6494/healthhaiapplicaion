@@ -4,6 +4,7 @@ from rest_framework.test import APITestCase
 from apps.accounts.models import User
 from apps.health_records.models import Medication, MedicalHistory
 from apps.incidents.models import HealthIncident, IncidentSymptom
+from apps.reports.models import MedicalReport
 
 SYMPTOMS = [
     {"symptom_name": "Headache", "onset_description": "Morning", "user_reported_severity": "mild"},
@@ -95,6 +96,15 @@ class TimelineTests(IncidentTestCase):
         )
         self.assertEqual(data["results"][1]["symptoms"], ["Headache"])
         self.assertEqual(data["results"][1]["verification"], "unverified")
+
+    def test_includes_dated_reports(self) -> None:
+        for user, title in ((self.user, "Blood test"), (self.other, "Private to B")):
+            MedicalReport.objects.create(
+                user=user, title=title, report_date="2026-05-01", file="x", file_size=1
+            )
+        data = self.client.get(reverse("timeline")).data
+        self.assertEqual(data["count"], 5)
+        self.assertEqual((data["results"][0]["kind"], data["results"][0]["title"]), ("report", "Blood test"))
 
     def test_is_paginated(self) -> None:
         HealthIncident.objects.bulk_create(

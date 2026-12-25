@@ -1,4 +1,5 @@
 import { formatDate } from '../../utils/dates.js'
+import { formatSize } from '../../utils/files.js'
 
 const SEVERITIES = [
   ['', 'Not specified'],
@@ -23,6 +24,7 @@ export const SYMPTOM_FIELDS = [
 /**
  * Describes each record type once, so the list, card and form components are shared.
  * `path` is the page address, `type` the API path.
+ * A field's `rules` steer the form; its other properties go to the control.
  * `summary` returns the lines shown on a card; empty ones are skipped.
  */
 export const RECORD_TYPES = [
@@ -39,7 +41,7 @@ export const RECORD_TYPES = [
     ],
     fields: [
       { name: 'condition_name', label: 'Condition', required: true, maxLength: 200 },
-      { name: 'diagnosed_date', label: 'Date diagnosed', type: 'date', past: true },
+      { name: 'diagnosed_date', label: 'Date diagnosed', type: 'date', rules: { past: true } },
       { name: 'description', label: 'Notes', as: 'textarea', rows: 3, maxLength: 2000 },
     ],
   },
@@ -112,9 +114,38 @@ export const RECORD_TYPES = [
         required: true,
         maxLength: 2000,
       },
-      { name: 'incident_date', label: 'Date', type: 'date', required: true, past: true },
+      { name: 'incident_date', label: 'Date', type: 'date', required: true, rules: { past: true } },
       { name: 'duration', label: 'How long it lasted', maxLength: 100 },
       severityField('user_reported_severity'),
+    ],
+  },
+  {
+    path: 'reports',
+    type: 'health/reports',
+    title: 'Reports',
+    singular: 'report',
+    empty: 'No reports uploaded.',
+    note: 'Only you can open your files here. For this student project, upload made-up reports only.',
+    name: (record) => record.title,
+    summary: (record) => [
+      record.report_date && formatDate(record.report_date),
+      `${record.file_name}, ${formatSize(record.file_size)}`,
+      record.notes,
+    ],
+    hasFile: true,
+    fields: [
+      { name: 'title', label: 'Title', required: true, maxLength: 200 },
+      { name: 'report_date', label: 'Date on the report', type: 'date', rules: { past: true } },
+      {
+        name: 'file',
+        label: 'File',
+        type: 'file',
+        required: true,
+        accept: '.pdf,.png,.jpg,.jpeg',
+        rules: { onlyWhenAdding: true, maxMegabytes: 10 },
+        hint: 'PDF, PNG or JPEG, up to 10 MB.',
+      },
+      { name: 'notes', label: 'Notes', as: 'textarea', rows: 3, maxLength: 2000 },
     ],
   },
 ]

@@ -10,8 +10,8 @@ export default function TimelinePage() {
     <>
       <h1 className="text-3xl font-semibold">Health timeline</h1>
       <p className="mt-2 mb-6 max-w-2xl text-stone-600">
-        Your incidents, diagnoses and medication dates, newest first. Records without a date are
-        listed under{' '}
+        Your incidents, diagnoses, medication dates and reports, newest first. Records without a
+        date are listed under{' '}
         <Link to="/health-records" className="font-medium text-teal-800 underline">
           Health records
         </Link>

@@ -11,7 +11,7 @@ from apps.common.api import OwnedViewSet
 
 from .models import HealthIncident
 from .serializers import HealthIncidentSerializer
-from .timeline import attach_symptoms, timeline_for
+from .timeline import present, timeline_for
 from .trends import trends_for
 
 
@@ -21,11 +21,11 @@ class HealthIncidentViewSet(OwnedViewSet):
 
 
 class TimelineView(GenericAPIView):
-    """The signed-in user's incidents, diagnoses and medication dates, newest first."""
+    """The signed-in user's incidents, diagnoses, medication dates and reports, newest first."""
 
     def get(self, request: Request) -> Response:
         page = self.paginate_queryset(timeline_for(request.user))
-        return self.get_paginated_response(attach_symptoms(page))
+        return self.get_paginated_response(present(page))
 
 
 class TrendFilterSerializer(serializers.Serializer):

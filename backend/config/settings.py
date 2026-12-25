@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.doctors",
     "apps.consultations",
     "apps.reminders",
+    "apps.reports",
 ]
 
 MIDDLEWARE = [
@@ -85,6 +86,10 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Uploaded medical reports. There is no MEDIA_URL on purpose: files are private and
+# only leave through an endpoint that checks who owns them.
+MEDIA_ROOT = env.str("PRIVATE_FILES_DIR", default=str(BASE_DIR / "private_files"))
+
 REST_FRAMEWORK = {
     # Every endpoint requires a signed-in user unless a view opts out.
     "DEFAULT_AUTHENTICATION_CLASSES": [
@@ -99,6 +104,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "credentials": "10/min",  # anything that checks a password, per client IP or user
         "password_reset": "5/hour",  # reset emails, per client IP
+        "uploads": "60/hour",  # report files, per user
         "session": "60/min",  # refresh and logout, per client IP
     },
 }

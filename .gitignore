@@ -9,6 +9,9 @@ __pycache__/
 .venv/
 venv/
 backend/staticfiles/
+
+# Uploaded medical reports. Never commit these.
+backend/private_files/
 .coverage
 
 # Node
