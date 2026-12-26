@@ -1,6 +1,6 @@
 # SwasthoBondhu AI
 
-A web-based personal health companion, built as an honours semester project. It will combine
+A web-based personal health companion, built as an honours semester project. It combines
 personal health records, an AI assistant with checked sources, and a rule-based safety engine.
 
 > **This is an educational prototype, not a medical device.** It does not diagnose, prescribe or
@@ -22,7 +22,11 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | - | Medical report upload | Done, without reading text from files |
 | - | Bangla and English interface | Done, Bangla first. The wording needs a fluent reader |
 | - | Phone app layout and home screen installation | Done, needs https to install fully |
-| 8 | End-to-end testing and demo guide | Not started |
+| 8 | End-to-end testing and demo guide | Done, except checks with a real AI key. See [testing.md](documentation/testing.md) |
+
+**To show the app to someone, follow the [demo guide](documentation/demo-guide.md).** Diagrams of the
+[architecture](diagrams/architecture.md), the [database](diagrams/data-model.md) and
+[sign-in](diagrams/authentication.md) are in `diagrams/`.
 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
@@ -32,6 +36,7 @@ decisions in [phase-2.md](documentation/phase-2.md), [phase-3.md](documentation/
 [report-upload.md](documentation/report-upload.md),
 [phone-app.md](documentation/phone-app.md),
 [languages.md](documentation/languages.md),
+[doctor-login.md](documentation/doctor-login.md),
 [hosting.md](documentation/hosting.md)
 and [admin-dashboard.md](documentation/admin-dashboard.md). The non-AI features were built before the AI phases (3 to 6).
 
@@ -50,7 +55,8 @@ frontend/src/
   services/      All API calls
   i18n/          Bangla texts and the language switch
 documentation/   Decisions and phase notes
-diagrams/        Architecture diagrams
+diagrams/        Architecture, database and sign-in diagrams
+e2e/             Browser tests of the whole app
 research/        Evaluation plans and results
 ```
 
@@ -70,7 +76,7 @@ docker compose up -d
 Or, with PostgreSQL already installed, run this in `psql` as an administrator:
 
 ```sql
-CREATE ROLE swasthobondhu LOGIN CREATEDB PASSWORD 'swasthobondhu_dev';
+CREATE ROLE swasthobondhu LOGIN CREATEDB CREATEROLE PASSWORD 'swasthobondhu_dev';
 CREATE DATABASE swasthobondhu OWNER swasthobondhu;
 \c template1
 CREATE EXTENSION vector;
@@ -82,7 +88,8 @@ This needs [pgvector](https://github.com/pgvector/pgvector#installation). In `te
 the temporary test database. On Supabase, `migrate` enables pgvector. If that is refused, turn on
 **vector** under Database > Extensions in the Supabase dashboard and run `migrate` again.
 
-`CREATEDB` lets Django create its temporary test database. Docker is the easier choice because the
+`CREATEDB` and `CREATEROLE` are only needed for the tests, which create a temporary database and a
+temporary role. Docker is the easier choice because the
 image already includes pgvector.
 
 ### 2. Backend
@@ -177,10 +184,8 @@ The frontend can run on GitHub Pages and the backend on Render, both free. Setup
 
 ## Checks
 
-```bash
-cd backend && python manage.py test --parallel
-cd frontend && npm test && npm run lint && npm run build
-```
+GitHub runs all tests for every pull request and every merge to `main`. How to run them yourself, and
+what they do and do not prove, is in [documentation/testing.md](documentation/testing.md).
 
 ## API
 

@@ -25,3 +25,6 @@ coverage/
 .DS_Store
 Thumbs.db
 *.log
+
+# Browser tests
+e2e/test-results/
