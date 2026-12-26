@@ -3,6 +3,7 @@ import ErrorMessage from '../../components/common/ErrorMessage.jsx'
 import TextField from '../../components/common/TextField.jsx'
 import { useFormSubmit } from '../../hooks/useFormSubmit.js'
 import { t } from '../../i18n/index.js'
+import SlowServerNote from './SlowServerNote.jsx'
 
 /** Email and password form shared by the sign-in and registration pages. */
 export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAccount = false }) {
@@ -54,6 +55,7 @@ export default function AuthForm({ onSubmit, submitLabel, pendingLabel, isNewAcc
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? pendingLabel : submitLabel}
       </Button>
+      {pending && <SlowServerNote />}
     </form>
   )
 }

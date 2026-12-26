@@ -1,3 +1,4 @@
+import { copyFileSync, readFileSync } from 'node:fs'
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -26,10 +27,31 @@ function contentSecurityPolicy() {
   }
 }
 
+/**
+ * GitHub Pages has no rewrites. It serves login.html for /login, and 404.html, with a 404 status,
+ * for every address without a file. So each main page in App.jsx gets a copy of index.html.
+ */
+function gitHubPagesFiles() {
+  let folder
+  return {
+    name: 'github-pages-files',
+    apply: () => Boolean(process.env.BASE_PATH),
+    configResolved: (config) => {
+      folder = config.build.outDir
+    },
+    closeBundle: () => {
+      const routes = readFileSync('src/App.jsx', 'utf8').matchAll(/path="\/([a-z-]+)/g)
+      for (const name of new Set(['404', ...[...routes].map(([, name]) => name)])) {
+        copyFileSync(`${folder}/index.html`, `${folder}/${name}.html`)
+      }
+    },
+  }
+}
+
 export default defineConfig({
   // GitHub Pages serves the site from a folder named after the repository.
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  plugins: [react(), tailwindcss(), contentSecurityPolicy(), gitHubPagesFiles()],
   server: {
     port: 5173,
     strictPort: true, // the backend only trusts this origin

@@ -34,8 +34,6 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
           # The backend's address. The API_URL repository variable replaces it.
           VITE_API_URL: ${{ vars.API_URL || 'https://swasthobondhu-api.onrender.com' }}
-      # Pages has no rewrites. It serves this file for addresses such as /dashboard.
-      - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: frontend/dist
