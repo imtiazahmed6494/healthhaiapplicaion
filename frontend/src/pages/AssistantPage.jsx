@@ -3,11 +3,14 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { History, MessageCircle, Plus, RotateCw } from '../components/common/icons.js'
 import Button from '../components/common/Button.jsx'
 import ErrorMessage from '../components/common/ErrorMessage.jsx'
+import LinkedText from '../components/common/LinkedText.jsx'
 import PageHeader from '../components/common/PageHeader.jsx'
 import ChatMessage from '../features/assistant/ChatMessage.jsx'
 import Composer from '../features/assistant/Composer.jsx'
 import { useChat } from '../features/assistant/useChat.js'
+import { useLoad } from '../hooks/useLoad.js'
 import { msg, t } from '../i18n/index.js'
+import { getAiMemory } from '../services/memory-service.js'
 
 const EXAMPLES = [
   msg('What can help me sleep better?'),
@@ -22,6 +25,8 @@ export default function AssistantPage() {
   const navigate = useNavigate()
   const showCreated = useCallback((id) => navigate(`/assistant/${id}`, { replace: true }), [navigate])
   const chat = useChat(conversationId, showCreated)
+  const { data: memory } = useLoad(getAiMemory)
+  const [useRecords, setUseRecords] = useState(true)
   const [text, setText] = useState('')
   const input = useRef(null)
   const lastMessage = useRef(null)
@@ -35,7 +40,7 @@ export default function AssistantPage() {
   async function handleSend(message) {
     setText('')
     // A message that failed goes back into the box, unless something new was typed.
-    if (!(await chat.send(message))) setText((current) => current || message)
+    if (!(await chat.send(message, useRecords))) setText((current) => current || message)
   }
 
   return (
@@ -71,6 +76,7 @@ export default function AssistantPage() {
         <>
           {chat.messages.length === 0 && (
             <Welcome
+              memory={memory}
               onPick={(example) => {
                 setText(example)
                 input.current.focus()
@@ -104,6 +110,7 @@ export default function AssistantPage() {
             onSend={handleSend}
             busy={chat.sending}
             inputRef={input}
+            records={memory?.enabled ? { use: useRecords, onChange: setUseRecords } : null}
           />
         </>
       )}
@@ -111,7 +118,7 @@ export default function AssistantPage() {
   )
 }
 
-function Welcome({ onPick }) {
+function Welcome({ memory, onPick }) {
   return (
     <div className="card">
       <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
@@ -120,9 +127,21 @@ function Welcome({ onPick }) {
       <h2 className="mt-4 text-xl font-semibold">{t('Ask a general health question')}</h2>
       <p className="mt-2 leading-relaxed text-muted">
         {t(
-          'You can write in English or Bangla. The assistant cannot diagnose, prescribe or see your health records. In an emergency, call 999.',
+          'You can write in English or Bangla. The assistant cannot diagnose or prescribe. In an emergency, call 999.',
         )}
       </p>
+      {memory && (
+        <p className="mt-2 leading-relaxed text-muted">
+          <LinkedText
+            text={
+              memory.enabled
+                ? t('It may read your health records when a question needs them. [Change this]')
+                : t('It cannot see your health records unless you [allow it].')
+            }
+            links={[{ to: '/settings' }]}
+          />
+        </p>
+      )}
       <ul className="mt-5 flex flex-col items-start gap-2">
         {EXAMPLES.map((example) => (
           <li key={example}>

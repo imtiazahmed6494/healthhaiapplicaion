@@ -7,12 +7,20 @@ const CHAT_TIMEOUT_MS = 70_000
 
 const getData = async (request) => (await request).data
 
-/** Resolves to { conversation_id, reply }. Leave conversationId out to start a new chat. */
-export const sendMessage = (message, conversationId) =>
+/**
+ * Resolves to { conversation_id, reply }. Leave conversationId out to start a new chat.
+ * `useRecords` false keeps health records out of this answer. True only works with the consent.
+ */
+export const sendMessage = (message, conversationId, useRecords) =>
   getData(
     apiClient.post(
       '/ai/chat/',
-      { message, conversation_id: conversationId ?? null, language: getLanguage() },
+      {
+        message,
+        conversation_id: conversationId ?? null,
+        language: getLanguage(),
+        use_personal_memory: useRecords,
+      },
       { timeout: CHAT_TIMEOUT_MS },
     ),
   )

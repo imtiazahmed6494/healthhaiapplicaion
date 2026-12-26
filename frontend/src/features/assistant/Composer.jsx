@@ -1,10 +1,13 @@
-import { Send } from '../../components/common/icons.js'
+import { ClipboardList, Send } from '../../components/common/icons.js'
 import { t } from '../../i18n/index.js'
 
 const MAX_LENGTH = 2000
 
-/** The message box. It stays in view above the tab bar while the chat scrolls. */
-export default function Composer({ text, onChange, onSend, busy, inputRef }) {
+/**
+ * The message box. It stays in view above the tab bar while the chat scrolls.
+ * `records` is null without the consent, otherwise { use, onChange } for the switch.
+ */
+export default function Composer({ text, onChange, onSend, busy, inputRef, records }) {
   function submit(event) {
     event.preventDefault()
     if (text.trim() && !busy) onSend(text.trim())
@@ -45,8 +48,21 @@ export default function Composer({ text, onChange, onSend, busy, inputRef }) {
           <Send aria-hidden="true" className="size-5" strokeWidth={1.75} />
         </button>
       </div>
+      {records && (
+        <button
+          type="button"
+          aria-pressed={records.use}
+          onClick={() => records.onChange(!records.use)}
+          className="ml-1 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2 text-sm font-medium text-muted hover:bg-primary/10 aria-pressed:text-primary"
+        >
+          <ClipboardList aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.75} />
+          {records.use ? t('My health records: on') : t('My health records: off')}
+        </button>
+      )}
       <p id="chat-privacy" className="px-3 pt-1 pb-0.5 text-xs text-muted">
-        {t('Messages go to an outside AI service. Use made-up details only.')}
+        {records?.use
+          ? t('Messages and records it needs go to an outside AI service. Use made-up details only.')
+          : t('Messages go to an outside AI service. Use made-up details only.')}
       </p>
     </form>
   )

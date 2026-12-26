@@ -11,6 +11,7 @@ from django.db import connection
 from django.db.models import ForeignKey, Model, Q, QuerySet
 
 from apps.accounts.models import User
+from apps.consents.models import UserConsent
 from apps.consultations.models import Consultation
 from apps.conversations.models import Conversation, Message
 from apps.doctors.models import Doctor, Specialty
@@ -68,6 +69,15 @@ TABLES = {
             lambda profile: profile.display_name or profile.user.email,
             ("user", "display_name", "date_of_birth", "blood_group", "preferred_language"),
             ("user__email", "display_name"),
+        ),
+        Table(
+            UserConsent,
+            lambda consent: f"{consent.user.email}, {consent.get_consent_type_display()}",
+            ("user", "consent_type", "enabled", "policy_version", "updated_at"),
+            ("user__email",),
+            # Only the user can consent. Deleting the row turns the permission off.
+            read_only=("user", "consent_type", "enabled", "policy_version"),
+            can_add=False,
         ),
         Table(
             Specialty,

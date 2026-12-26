@@ -23,7 +23,8 @@
 | `propose_health_incident` | Prepares a record. The user sees a card and must press **Save to my records** |
 
 No tool writes to the database, accepts a user id, or reads health records. Unknown tools and unknown
-arguments are refused. Tools that read health records arrive in Phase 4, together with consent.
+arguments are refused. Tools that read health records need the user's
+consent, see [phase-4.md](phase-4.md).
 
 ## Decisions
 

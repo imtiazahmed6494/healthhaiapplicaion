@@ -3,13 +3,14 @@ from datetime import date
 from django.db import transaction
 from django.utils import timezone
 
-from ai_engine import orchestrator
+from ai_engine import orchestrator, prompts
 from ai_engine.llm.base import LLMMessage, Role
 from ai_engine.llm.factory import get_providers
 from ai_engine.safety.engine import SafetyResult, Urgency
-from ai_engine.tools.catalogue import registry
+from ai_engine.tools.catalogue import registry_for
 from apps.accounts.models import User
 from apps.common.models import SourceType, VerificationStatus
+from apps.consents import ai_memory
 from apps.incidents.models import HealthIncident, IncidentSymptom
 
 from .models import Conversation, Message
@@ -36,16 +37,25 @@ def save_guidance(
 
 
 def ask_assistant(
-    user: User, conversation: Conversation | None, text: str, language: str
+    user: User,
+    conversation: Conversation | None,
+    text: str,
+    language: str,
+    use_personal_memory: bool,
 ) -> Message:
-    """Gets an answer from the AI and stores both messages. Stores nothing if the AI fails."""
+    """Gets an answer from the AI and stores both messages. Stores nothing if the AI fails.
+
+    `use_personal_memory` can only turn the user's stored consent off for this message.
+    """
+    personal_memory = use_personal_memory and ai_memory.is_allowed(user)
     result = orchestrator.answer(
         user=user,
         message=text,
-        history=_history(conversation) if conversation else [],
+        history=_history(conversation, personal_memory) if conversation else [],
         language=language,
         providers=get_providers(),
-        registry=registry,
+        registry=registry_for(personal_memory),
+        personal_memory=personal_memory,
     )
     return _save_exchange(
         user,
@@ -56,6 +66,8 @@ def ask_assistant(
             "urgency": Urgency.NONE_MATCHED,
             "tools_used": result.tools_used,
             "incident_proposal": result.incident_proposal,
+            "personal_context_used": result.read_personal_records,
+            "personal_context": result.personal_context,
             "withheld": result.withheld,
             "provider": result.provider,
             "model": result.model,
@@ -65,9 +77,15 @@ def ask_assistant(
     )
 
 
-def _history(conversation: Conversation) -> list[LLMMessage]:
+def _history(conversation: Conversation, personal_memory: bool) -> list[LLMMessage]:
+    """The latest messages. Answers that used health records need the permission too."""
+
+    def content(message: Message) -> str:
+        hidden = message.metadata.get("personal_context_used") and not personal_memory
+        return prompts.LEFT_OUT if hidden else message.content
+
     latest = conversation.messages.order_by("-created_at", "-id")[:HISTORY_MESSAGES]
-    return [LLMMessage(Role(message.role), message.content) for message in reversed(latest)]
+    return [LLMMessage(Role(message.role), content(message)) for message in reversed(latest)]
 
 
 @transaction.atomic

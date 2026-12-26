@@ -331,8 +331,38 @@ export default {
   Messages: 'বার্তা',
   'Writing an answer…': 'উত্তর লেখা হচ্ছে…',
   'Ask a general health question': 'সাধারণ স্বাস্থ্য বিষয়ে প্রশ্ন করুন',
-  'You can write in English or Bangla. The assistant cannot diagnose, prescribe or see your health records. In an emergency, call 999.':
-    'বাংলা বা ইংরেজিতে লিখতে পারেন। সহকারী রোগ নির্ণয় করতে, ওষুধ দিতে বা আপনার স্বাস্থ্য রেকর্ড দেখতে পারে না। জরুরি অবস্থায় ৯৯৯ নম্বরে ফোন করুন।',
+  'You can write in English or Bangla. The assistant cannot diagnose or prescribe. In an emergency, call 999.':
+    'বাংলা বা ইংরেজিতে লিখতে পারেন। সহকারী রোগ নির্ণয় করতে বা ওষুধ দিতে পারে না। জরুরি অবস্থায় ৯৯৯ নম্বরে ফোন করুন।',
+  'It may read your health records when a question needs them. [Change this]':
+    'প্রশ্নের জন্য দরকার হলে এটি আপনার স্বাস্থ্য রেকর্ড পড়তে পারে। [পরিবর্তন করুন]',
+  'It cannot see your health records unless you [allow it].':
+    'আপনি [অনুমতি না দিলে] এটি আপনার স্বাস্থ্য রেকর্ড দেখতে পারে না।',
+  'My health records: on': 'আমার স্বাস্থ্য রেকর্ড: চালু',
+  'My health records: off': 'আমার স্বাস্থ্য রেকর্ড: বন্ধ',
+  'Messages and records it needs go to an outside AI service. Use made-up details only.':
+    'বার্তা ও দরকারি রেকর্ড বাইরের একটি AI সেবায় যায়। শুধু বানানো তথ্য ব্যবহার করুন।',
+  'Your records it read ({count})': 'আপনার যেসব রেকর্ড পড়েছে ({count})',
+  'Your profile': 'আপনার প্রোফাইল',
+  Allergy: 'অ্যালার্জি',
+  'Your age and blood group, if filled in': 'আপনার বয়স ও রক্তের গ্রুপ, যদি দেওয়া থাকে',
+  'It looked in your health records and found nothing.':
+    'আপনার স্বাস্থ্য রেকর্ড দেখা হয়েছে, কিছু পাওয়া যায়নি।',
+  'Assistant and your health records': 'সহকারী ও আপনার স্বাস্থ্য রেকর্ড',
+  'This setting could not be loaded.': 'এই সেটিং লোড করা যায়নি।',
+  'On. The assistant may read your health records.':
+    'চালু। সহকারী আপনার স্বাস্থ্য রেকর্ড পড়তে পারে।',
+  'Off. The assistant cannot read your health records.':
+    'বন্ধ। সহকারী আপনার স্বাস্থ্য রেকর্ড পড়তে পারে না।',
+  'What it can read': 'যা পড়তে পারে',
+  'Open a list to check, correct or delete your records.':
+    'রেকর্ড দেখতে, ঠিক করতে বা মুছতে তালিকাটি খুলুন।',
+  'I agree, turn on': 'আমি রাজি, চালু করুন',
+  'Turn off': 'বন্ধ করুন',
+  Consents: 'সম্মতি',
+  'Consent to': 'কিসের সম্মতি',
+  'Turned on': 'চালু',
+  'Text version': 'লেখার সংস্করণ',
+  'AI may read health records': 'AI স্বাস্থ্য রেকর্ড পড়তে পারবে',
   'Your message': 'আপনার বার্তা',
   'Ask a health question': 'স্বাস্থ্য বিষয়ে প্রশ্ন লিখুন',
   Send: 'পাঠান',

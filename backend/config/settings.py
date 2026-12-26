@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.reminders",
     "apps.reports",
     "apps.administration",
+    "apps.consents",
     "apps.conversations",
 ]
 

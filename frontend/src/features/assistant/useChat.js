@@ -42,7 +42,7 @@ export function useChat(conversationId, onCreated) {
   )
 
   /** Resolves to whether the message was answered. */
-  async function send(text) {
+  async function send(text, useRecords) {
     const current = session.current
     const question = { id: newKey(), role: 'user', content: text }
     setChat((chat) => ({
@@ -52,7 +52,7 @@ export function useChat(conversationId, onCreated) {
       messages: [...chat.messages, question],
     }))
     try {
-      const { conversation_id: id, reply } = await sendMessage(text, openId.current)
+      const { conversation_id: id, reply } = await sendMessage(text, openId.current, useRecords)
       if (current !== session.current) return true
       setChat((chat) => ({ ...chat, sending: false, messages: [...chat.messages, reply] }))
       if (!openId.current) {

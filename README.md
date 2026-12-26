@@ -13,7 +13,7 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | 1 | Project foundation and authentication | Done |
 | 2 | Profile, health records, incidents, timeline | Done |
 | 3 | AI assistant, controlled tool calling, basic warning-sign check | Done, needs your own Gemini key |
-| 4 | Personal health memory | Not started |
+| 4 | Personal health memory, off until the user allows it | Done, without meaning-based search |
 | 5 | Medical RAG with pgvector | Not started |
 | 6 | Safety engine | Only the basic check from Phase 3 |
 | 7 | Doctor directory and consultation requests | Done, with sample data |
@@ -27,6 +27,7 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
 decisions in [phase-2.md](documentation/phase-2.md), [phase-3.md](documentation/phase-3.md),
+[phase-4.md](documentation/phase-4.md),
 [phase-7.md](documentation/phase-7.md),
 [report-upload.md](documentation/report-upload.md),
 [phone-app.md](documentation/phone-app.md),
@@ -202,7 +203,8 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/doctors/` | Signed in. Filters: `search`, `search_en`, `specialty` (slug), `city` |
 | GET | `/api/doctors/<id>/` | Signed in |
 | GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |
-| POST | `/api/ai/chat/` | Signed in. `message`, optional `conversation_id` and `language`. 60 AI answers an hour |
+| POST | `/api/ai/chat/` | Signed in. `message`, optional `conversation_id`, `language` and `use_personal_memory`. 60 AI answers an hour |
+| GET, PUT | `/api/consents/ai-memory/` | Own setting: whether the assistant may read health records |
 | GET | `/api/ai/conversations/` | Own chats |
 | GET, DELETE | `/api/ai/conversations/<id>/` | Own chat with its messages |
 | POST | `/api/ai/feedback/` | Own chat. `message_id` and `feedback` |

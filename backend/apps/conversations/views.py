@@ -74,7 +74,9 @@ class ChatView(APIView):
             reply = services.save_guidance(request.user, conversation, text, safety)
         else:
             self._check_limits(conversation)
-            reply = self._ask(conversation, text, language)
+            reply = self._ask(
+                conversation, text, language, body.validated_data["use_personal_memory"]
+            )
         return Response(
             {
                 "conversation_id": reply.conversation_id,
@@ -93,9 +95,13 @@ class ChatView(APIView):
         if conversation and conversation.messages.count() >= services.MAX_MESSAGES:
             raise ValidationError({"detail": _("This chat is full. Start a new one.")})
 
-    def _ask(self, conversation: Conversation | None, text: str, language: str) -> Message:
+    def _ask(
+        self, conversation: Conversation | None, text: str, language: str, use_memory: bool
+    ) -> Message:
         try:
-            return services.ask_assistant(self.request.user, conversation, text, language)
+            return services.ask_assistant(
+                self.request.user, conversation, text, language, use_memory
+            )
         except LLMError as error:
             logger.warning("AI request failed: %s: %s", type(error).__name__, error)
             if isinstance(error, LLMNotConfigured):

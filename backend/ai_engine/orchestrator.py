@@ -46,6 +46,8 @@ class Answer:
     model: str
     tools_used: list[str] = field(default_factory=list)
     incident_proposal: dict[str, Any] | None = None
+    read_personal_records: bool = False
+    personal_context: list[dict[str, Any]] = field(default_factory=list)
     withheld: bool = False
     input_tokens: int = 0
     output_tokens: int = 0
@@ -59,6 +61,7 @@ def answer(
     language: str,
     providers: list[BaseLLMProvider],
     registry: ToolRegistry,
+    personal_memory: bool = False,
 ) -> Answer:
     """Answers one message with the first provider that works. Raises LLMError if none does.
 
@@ -78,6 +81,7 @@ def answer(
                 history=history,
                 language=language,
                 registry=registry,
+                personal_memory=personal_memory,
             )
         except (LLMUnavailable, LLMRateLimited) as error:
             first_error = first_error or error
@@ -100,12 +104,15 @@ def _answer_with(
     history: list[LLMMessage],
     language: str,
     registry: ToolRegistry,
+    personal_memory: bool = False,
 ) -> Answer:
     """Runs the loop between one model and the tools."""
-    system = prompts.system_prompt(language, timezone.localdate())
+    system = prompts.system_prompt(language, timezone.localdate(), personal_memory)
     messages = [*history, LLMMessage(Role.USER, message)]
     tools_used: list[str] = []
     proposal = None
+    read_records = False
+    context: dict[tuple, dict[str, Any]] = {}  # by record, so none is listed twice
     calls_left = MAX_TOOL_CALLS
     input_tokens = output_tokens = 0
 
@@ -124,6 +131,8 @@ def _answer_with(
                 model=response.model,
                 tools_used=tools_used,
                 incident_proposal=None if withheld else proposal,
+                read_personal_records=read_records,
+                personal_context=list(context.values()),
                 withheld=withheld,
                 input_tokens=input_tokens,
                 output_tokens=output_tokens,
@@ -140,6 +149,8 @@ def _answer_with(
             if outcome.ok and call.name not in tools_used:
                 tools_used.append(call.name)
             proposal = outcome.incident_proposal or proposal
+            read_records = read_records or outcome.read_personal_records
+            context |= {(item["kind"], item["id"]): item for item in outcome.personal_context}
         messages += [
             LLMMessage(Role.ASSISTANT, response.text, provider_data=response.provider_data),
             LLMMessage(Role.TOOL, tool_results=results),
