@@ -24,6 +24,8 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | - | Phone app layout and home screen installation | Done, needs https to install fully |
 | 8 | End-to-end testing and demo guide | Done, except checks with a real AI key. See [testing.md](documentation/testing.md) |
 
+**To learn how to use the app, read the [user guide](documentation/user-guide.md) with pictures of each step.**
+
 **To show the app to someone, follow the [demo guide](documentation/demo-guide.md).** Diagrams of the
 [architecture](diagrams/architecture.md), the [database](diagrams/data-model.md) and
 [sign-in](diagrams/authentication.md) are in `diagrams/`.
