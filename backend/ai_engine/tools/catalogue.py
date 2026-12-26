@@ -4,11 +4,13 @@ from typing import Any
 from rest_framework import serializers
 
 from ai_engine.llm.base import ToolSpec
+from ai_engine.rag.retrieval import searchable_documents
 from apps.common.models import Severity
 from apps.common.validators import validate_not_future
 from apps.doctors.models import Specialty
 from apps.doctors.services import search_doctors
 
+from .knowledge import SEARCH_KNOWLEDGE
 from .personal import PERSONAL_TOOLS
 from .registry import NoArguments, Tool, ToolOutcome, ToolRegistry
 
@@ -152,5 +154,14 @@ GENERAL_TOOLS = [LIST_SPECIALTIES, SEARCH_DOCTORS, PROPOSE_INCIDENT]
 
 
 def registry_for(personal_memory: bool) -> ToolRegistry:
-    """Without permission, the model does not even learn that the personal tools exist."""
-    return ToolRegistry(GENERAL_TOOLS + PERSONAL_TOOLS if personal_memory else GENERAL_TOOLS)
+    """The tools for one message.
+
+    Without permission, the model does not even learn that the personal tools exist. Without an
+    approved document, there is nothing to search.
+    """
+    tools = [*GENERAL_TOOLS]
+    if personal_memory:
+        tools += PERSONAL_TOOLS
+    if searchable_documents().exists():
+        tools.append(SEARCH_KNOWLEDGE)
+    return ToolRegistry(tools)

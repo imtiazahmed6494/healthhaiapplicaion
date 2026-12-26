@@ -5,12 +5,13 @@ from django.db.models import Model
 
 from apps.accounts.models import User
 from apps.doctors.models import Doctor, Specialty
+from apps.knowledge.models import KnowledgeDocument
 
 ACTIONS = {ADDITION: "added", CHANGE: "changed", DELETION: "deleted"}
 RECENT = 8
 
-# Only directory entries are named in the dashboard. Accounts and requests are private.
-NAMED_MODELS = (Doctor, Specialty)
+# Only directory entries and medical documents are named in the dashboard. Accounts and requests are private.
+NAMED_MODELS = (Doctor, Specialty, KnowledgeDocument)
 
 
 def record(admin: User, action: int, target: Model, detail: str = "") -> None:

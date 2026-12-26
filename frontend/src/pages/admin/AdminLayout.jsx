@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router'
 import {
+  BookOpen,
   CalendarClock,
   Database,
   LayoutDashboard,
@@ -17,6 +18,7 @@ const TABS = [
   { to: '/admin-dashboard/requests', label: msg('Requests'), icon: CalendarClock },
   { to: '/admin-dashboard/doctors', label: msg('Doctors'), icon: Stethoscope },
   { to: '/admin-dashboard/specialties', label: msg('Specialties'), icon: Tags },
+  { to: '/admin-dashboard/documents', label: msg('Documents'), icon: BookOpen },
   { to: '/admin-dashboard/users', label: msg('Users'), icon: UsersRound },
 ]
 const DATABASE_TAB = {

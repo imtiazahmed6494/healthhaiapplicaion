@@ -13,6 +13,7 @@ from django.db import connection, transaction
 from rest_framework import serializers
 
 from ai_engine.llm.base import ToolCall, ToolSpec
+from ai_engine.rag.retrieval import Passage
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,9 @@ class ToolOutcome:
     read_personal_records: bool = False
     # The health records that went to the model, shown to the user under the answer.
     personal_context: list[dict[str, Any]] = field(default_factory=list)
+    # From approved medical documents. The orchestrator gives them source IDs.
+    passages: list[Passage] = field(default_factory=list)
+    problem: str = ""  # for the server's log only
 
 
 @dataclass(frozen=True)
@@ -63,11 +67,14 @@ class ToolRegistry:
             with transaction.atomic():
                 with connection.cursor() as cursor:
                     cursor.execute(f"SET LOCAL statement_timeout = {STATEMENT_TIMEOUT_MS}")
-                return tool.run(user, arguments.validated_data)
+                outcome = tool.run(user, arguments.validated_data)
         except Exception as error:
             # Only the type: a database error can quote the arguments.
             logger.error("AI tool %s failed: %s", call.name, type(error).__name__)
             return _failure("The tool failed. Answer without it.")
+        if outcome.problem:
+            logger.warning("AI tool %s: %s", call.name, outcome.problem)
+        return outcome
 
 
 def _failure(message: str) -> ToolOutcome:

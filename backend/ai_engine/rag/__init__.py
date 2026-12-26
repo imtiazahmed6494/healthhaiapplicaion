@@ -1,1 +1,1 @@
-"""Retrieval over approved medical knowledge documents (Phase 5)."""
+"""Search in approved medical documents, and checked citations. Never reads user data."""

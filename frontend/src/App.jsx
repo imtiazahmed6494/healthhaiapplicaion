@@ -4,6 +4,7 @@ import AuthLayout from './components/layout/AuthLayout.jsx'
 import { DoctorRoute, GuestRoute, ProtectedRoute, StaffRoute, SuperuserRoute } from './features/auth/RouteGuards.jsx'
 import AdminDatabasePage from './pages/admin/AdminDatabasePage.jsx'
 import AdminDoctorsPage from './pages/admin/AdminDoctorsPage.jsx'
+import AdminDocumentsPage from './pages/admin/AdminDocumentsPage.jsx'
 import AdminLayout from './pages/admin/AdminLayout.jsx'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx'
 import AdminRequestsPage from './pages/admin/AdminRequestsPage.jsx'
@@ -71,6 +72,7 @@ export default function App() {
               <Route path="requests" element={<AdminRequestsPage />} />
               <Route path="doctors" element={<AdminDoctorsPage />} />
               <Route path="specialties" element={<AdminSpecialtiesPage />} />
+              <Route path="documents" element={<AdminDocumentsPage />} />
               <Route path="users" element={<AdminUsersPage />} />
               <Route element={<SuperuserRoute />}>
                 <Route path="database" element={<AdminDatabasePage />} />

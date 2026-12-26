@@ -9,13 +9,13 @@ import { t } from '../../i18n/index.js'
  * `actions` is a list of { label, icon, variant, run, question }. An action with a
  * `question` asks it before running.
  */
-export default function ActionButtons({ subject, actions }) {
+export default function ActionButtons({ subject, actions, className = 'sm:max-w-xs' }) {
   const [asking, setAsking] = useState(null)
   const { error, status, submit } = useFormSubmit()
   const pending = status === 'pending'
 
   return (
-    <div className="shrink-0 space-y-3 sm:max-w-xs">
+    <div className={`shrink-0 space-y-3 ${className}`}>
       {error.message && <ErrorMessage>{error.message}</ErrorMessage>}
       {asking && <p>{asking.question}</p>}
       <div className="flex flex-wrap gap-3">

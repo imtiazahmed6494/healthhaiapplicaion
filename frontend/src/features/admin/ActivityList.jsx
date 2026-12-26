@@ -8,6 +8,7 @@ const TYPES = {
   user: msg('an account'),
   doctor: msg('the doctor'),
   specialty: msg('the specialty'),
+  knowledgedocument: msg('the medical document'),
 }
 
 const ACTIONS = {

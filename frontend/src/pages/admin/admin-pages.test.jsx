@@ -171,3 +171,74 @@ test('approves and rejects new accounts', async () => {
   expect(answers).toEqual([{ is_active: true }, { is_active: false }])
   expect(sent('/admin/users/', 'GET')[0].params).toEqual({ status: 'waiting', page: 1 })
 })
+
+const page = {
+  id: 'k1',
+  title: 'Synthetic page',
+  source_name: 'Synthetic source',
+  source_url: 'https://example.org/page',
+  category: 'Sleep',
+  language: 'en',
+  publication_date: '2026-01-02',
+  review_status: 'pending',
+  review_date: null,
+  processing_status: 'completed',
+  processing_error: '',
+  passages: 1,
+}
+
+test('shows the text of a medical document and asks before approving it', async () => {
+  let current = page
+  const sent = open('/admin-dashboard/documents', {
+    '/admin/documents/': () => pageOf([current]),
+    '/admin/documents/k1/passages/': () => [
+      200,
+      [{ id: 1, chunk_text: 'Synthetic passage.', metadata: { page: 3 } }],
+    ],
+    '/admin/documents/k1/review/': () => {
+      current = { ...page, review_status: 'approved', review_date: '2026-12-26' }
+      return [200, current]
+    },
+  })
+  await click('Read the text: Synthetic page')
+  expect(await screen.findByText('Synthetic passage.')).toBeVisible()
+  expect(screen.getByText('Passage 1 · page 3')).toBeVisible()
+  await click('Approve: Synthetic page')
+  expect(sent('/admin/documents/k1/review/', 'POST')).toHaveLength(0)
+  await click('Approve')
+  expect(await screen.findByText('“Synthetic page” approved.')).toBeVisible()
+  expect(sent('/admin/documents/k1/review/', 'POST')[0].body).toEqual({ status: 'approved' })
+  expect(screen.queryByRole('button', { name: /^Approve/ })).not.toBeInTheDocument()
+})
+
+test('explains why a medical document is not ready, and does not offer to approve it', async () => {
+  const failed = { ...page, processing_status: 'failed', processing_error: 'rate_limited' }
+  open('/admin-dashboard/documents', {
+    '/admin/documents/': () => pageOf([failed]),
+    '/admin/documents/k1/prepare/': () => [200, failed],
+  })
+  expect(await screen.findByText(/request limit was reached/)).toBeVisible()
+  expect(screen.queryByRole('button', { name: /^Approve/ })).not.toBeInTheDocument()
+  await click('Prepare: Synthetic page')
+  expect(await screen.findByText('“Synthetic page” could not be prepared.')).toBeVisible()
+})
+
+test('adds a medical document from pasted text', async () => {
+  const sent = open('/admin-dashboard/documents', {
+    'GET /admin/documents/': () => pageOf([]),
+    'POST /admin/documents/': () => [201, page],
+  })
+  await click('Add medical document')
+  await fill('Title', 'Synthetic page')
+  await fill('Source name', 'Synthetic source')
+  await fill('Web address', 'https://example.org/page')
+  await fill('Text of the document', 'Synthetic text.')
+  await click('Save')
+  await screen.findByRole('button', { name: 'Add medical document' })
+  expect(sent('/admin/documents/', 'POST')[0].body).toMatchObject({
+    title: 'Synthetic page',
+    language: 'en',
+    publication_date: null,
+    text: 'Synthetic text.',
+  })
+})

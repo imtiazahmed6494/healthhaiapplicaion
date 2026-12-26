@@ -18,17 +18,18 @@ export const getTimeline = (page = 1) =>
  */
 export const listRecords = (type, page = 1, filters = {}) =>
   getData(apiClient.get(`/${type}/`, { params: { ...filters, page } }))
-export function createRecord(type, record) {
+/** `timeout` in milliseconds replaces the usual one, for a server that needs longer. */
+export function createRecord(type, record, timeout) {
   const hasFile = Object.values(record).some((value) => value instanceof File)
-  if (!hasFile) return getData(apiClient.post(`/${type}/`, record))
+  if (!hasFile) return getData(apiClient.post(`/${type}/`, record, timeout && { timeout }))
   const form = new FormData()
   for (const [name, value] of Object.entries(record)) {
     if (value !== null) form.append(name, value)
   }
   return getData(apiClient.post(`/${type}/`, form, { timeout: FILE_TIMEOUT_MS }))
 }
-export const updateRecord = (type, id, changes) =>
-  getData(apiClient.patch(`/${type}/${id}/`, changes))
+export const updateRecord = (type, id, changes, timeout) =>
+  getData(apiClient.patch(`/${type}/${id}/`, changes, timeout && { timeout }))
 export const deleteRecord = (type, id) => getData(apiClient.delete(`/${type}/${id}/`))
 
 /** Reminders that apply on `day` (YYYY-MM-DD). */

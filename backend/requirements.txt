@@ -6,3 +6,7 @@ django-environ>=0.14,<0.15
 # The only provider SDK. Used in ai_engine/llm/gemini_provider.py.
 google-genai>=3.12,<4
 psycopg[binary]>=3.3.11,<3.4
+
+# Medical documents: reading text from PDF files, and vector search in PostgreSQL.
+pypdf>=7.4.2,<8
+pgvector>=0.5.1,<0.6

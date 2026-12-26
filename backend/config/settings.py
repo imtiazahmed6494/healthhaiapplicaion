@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "apps.administration",
     "apps.consents",
     "apps.conversations",
+    "apps.knowledge",
 ]
 
 MIDDLEWARE = [
@@ -111,7 +112,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "credentials": "10/min",  # anything that checks a password, per client IP or user
         "password_reset": "5/hour",  # reset emails, per client IP
-        "uploads": "60/hour",  # report files, per user
+        "uploads": "60/hour",  # reports and medical documents, per user
         "ai_chat": "60/hour",  # messages sent to the AI, per user
         "session": "60/min",  # refresh and logout, per client IP
     },
@@ -141,6 +142,19 @@ LLM_API_KEY = env.str("LLM_API_KEY", default="").strip()
 LLM_MODEL = env.str("LLM_MODEL", default="").strip()
 # Used when LLM_MODEL is busy or too slow. Leave empty for none.
 LLM_FALLBACK_MODEL = env.str("LLM_FALLBACK_MODEL", default="").strip()
+
+# Medical documents. The embedding model turns text into numbers for search by meaning.
+EMBEDDING_PROVIDER = env.str("EMBEDDING_PROVIDER", default="gemini")
+EMBEDDING_API_KEY = env.str("EMBEDDING_API_KEY", default="").strip() or LLM_API_KEY
+EMBEDDING_MODEL = env.str("EMBEDDING_MODEL", default="gemini-embedding-2").strip()
+# The size and overlap of new documents' passages, in words.
+RAG_CHUNK_WORDS = env.int("RAG_CHUNK_WORDS", default=400)
+RAG_CHUNK_OVERLAP_WORDS = env.int("RAG_CHUNK_OVERLAP_WORDS", default=60)
+RAG_TOP_K = env.int("RAG_TOP_K", default=5)  # passages for each search
+if not 0 <= RAG_CHUNK_OVERLAP_WORDS <= RAG_CHUNK_WORDS // 2:
+    raise environ.ImproperlyConfigured(
+        "RAG_CHUNK_OVERLAP_WORDS must be at most half of RAG_CHUNK_WORDS."
+    )
 
 # Cookies travel over HTTPS only, except in local development.
 REFRESH_COOKIE_SECURE = not DEBUG

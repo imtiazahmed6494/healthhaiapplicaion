@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 09:59+0000\n"
+"POT-Creation-Date: 2026-12-26 10:14+0000\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -117,7 +117,12 @@ msgid ""
 "outside AI service (Google Gemini) together with my messages. On Google's "
 "free plan, people at Google may read it. Answers that use my records stay in "
 "my chats until I delete them. I can turn this off at any time."
-msgstr "আমার প্রশ্নের জন্য দরকার হলে সহকারী আমার বয়স, রক্তের গ্রুপ, রোগ, অ্যালার্জি, ওষুধ ও স্বাস্থ্য ঘটনা পড়তে পারবে। যা পড়বে, তা আমার বার্তার সঙ্গে বাইরের একটি AI সেবায় (Google Gemini) পাঠানো হবে। Google-এর ফ্রি প্ল্যানে Google-এর কর্মীরা তা পড়তে পারেন। যেসব উত্তরে আমার রেকর্ড ব্যবহার হয়েছে, আমি মুছে না ফেলা পর্যন্ত সেগুলো আমার চ্যাটে থাকবে। আমি যেকোনো সময় এটি বন্ধ করতে পারব।"
+msgstr ""
+"আমার প্রশ্নের জন্য দরকার হলে সহকারী আমার বয়স, রক্তের গ্রুপ, রোগ, অ্যালার্জি, ওষুধ ও "
+"স্বাস্থ্য ঘটনা পড়তে পারবে। যা পড়বে, তা আমার বার্তার সঙ্গে বাইরের একটি AI সেবায় "
+"(Google Gemini) পাঠানো হবে। Google-এর ফ্রি প্ল্যানে Google-এর কর্মীরা তা পড়তে "
+"পারেন। যেসব উত্তরে আমার রেকর্ড ব্যবহার হয়েছে, আমি মুছে না ফেলা পর্যন্ত সেগুলো আমার "
+"চ্যাটে থাকবে। আমি যেকোনো সময় এটি বন্ধ করতে পারব।"
 
 msgid "The text has changed. Reload the page and read it again."
 msgstr "লেখাটি বদলে গেছে। পেজটি আবার লোড করে নতুন করে পড়ুন।"
@@ -167,9 +172,33 @@ msgstr "এটি আগে থেকেই আপনার রেকর্ড�
 msgid "This date is too early."
 msgstr "তারিখটি অনেক আগের।"
 
+msgid "This PDF cannot be read. It may be damaged."
+msgstr "এই PDF পড়া যাচ্ছে না। ফাইলটি নষ্ট হতে পারে।"
+
+msgid "This PDF is protected with a password."
+msgstr "এই PDF পাসওয়ার্ড দিয়ে সুরক্ষিত।"
+
+msgid "This document is too long. Split it into smaller ones."
+msgstr "এই নথিটি অনেক বড়। এটিকে ছোট ছোট নথিতে ভাগ করুন।"
+
+msgid "No text was found. If this is a scan, paste the text instead."
+msgstr "কোনো লেখা পাওয়া যায়নি। এটি স্ক্যান করা হলে লেখাটি পেস্ট করুন।"
+
+msgid "Choose a PDF file or a text file saved as UTF-8."
+msgstr "একটি PDF ফাইল অথবা UTF-8 হিসেবে সেভ করা টেক্সট ফাইল বেছে নিন।"
+
 #, python-brace-format
 msgid "The file is larger than {limit} MB."
 msgstr "ফাইলটি {limit} এমবির চেয়ে বড়।"
+
+msgid "Choose a file or paste the text, but not both."
+msgstr "একটি ফাইল বেছে নিন অথবা লেখাটি পেস্ট করুন, দুটো একসঙ্গে নয়।"
+
+msgid "A document with the same text already exists."
+msgstr "একই লেখার একটি নথি আগে থেকেই আছে।"
+
+msgid "Prepare this document before you approve it."
+msgstr "অনুমোদনের আগে এই নথিটি প্রস্তুত করুন।"
 
 msgid "Choose a PDF, PNG or JPEG file."
 msgstr "PDF, PNG বা JPEG ফাইল বেছে নিন।"

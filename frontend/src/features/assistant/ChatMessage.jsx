@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Phone, ThumbsDown, ThumbsUp, TriangleAlert } from '../../components/common/icons.js'
 import { sendFeedback } from '../../services/assistant-service.js'
 import IncidentProposal from './IncidentProposal.jsx'
+import MedicalSources from './MedicalSources.jsx'
 import PersonalContext from './PersonalContext.jsx'
 import { msg, t } from '../../i18n/index.js'
 
@@ -22,6 +23,7 @@ export default function ChatMessage({ message }) {
   }
   if (message.urgency === 'emergency') return <EmergencyMessage message={message} />
   const usedDirectory = message.tools_used.some((tool) => DIRECTORY_TOOLS.includes(tool))
+  const searchedSources = message.tools_used.includes('search_medical_knowledge')
   return (
     <div className="max-w-[92%] space-y-3">
       <div className="glass rounded-2xl rounded-bl-md px-4 py-3 break-words whitespace-pre-wrap">
@@ -29,13 +31,17 @@ export default function ChatMessage({ message }) {
         {message.content}
       </div>
       {message.incident_proposal && <IncidentProposal message={message} />}
+      {message.sources.length > 0 && <MedicalSources sources={message.sources} />}
       {message.personal_context.length > 0 && <PersonalContext records={message.personal_context} />}
       <div className="flex flex-wrap items-center gap-x-3 px-1">
         <p className="min-w-0 flex-1 basis-60 text-sm text-muted">
           {[
             t('Written by AI.'),
             usedDirectory && t('It looked in the doctor directory.'),
-            message.sources.length === 0 && t('No medical source was checked.'),
+            message.sources.length === 0 &&
+              (searchedSources
+                ? t('It searched the approved medical documents, but cited none.')
+                : t('No medical source was checked.')),
             !message.personal_context_used && t('Your health records were not used.'),
             message.personal_context_used &&
               message.personal_context.length === 0 &&

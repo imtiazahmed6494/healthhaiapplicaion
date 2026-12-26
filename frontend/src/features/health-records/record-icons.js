@@ -1,6 +1,7 @@
 import {
   Activity,
   Bell,
+  BookOpen,
   FileText,
   HeartPulse,
   Pill,
@@ -19,4 +20,5 @@ export const ICONS = {
   reminders: Bell,
   'admin/doctors': Stethoscope,
   'admin/specialties': Tags,
+  'admin/documents': BookOpen,
 }
