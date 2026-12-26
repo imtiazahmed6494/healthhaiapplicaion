@@ -1,5 +1,4 @@
 import { Check, X } from '../../components/common/icons.js'
-import { answerRequest } from '../../services/admin-service.js'
 import { formatDate, formatDateTime } from '../../utils/dates.js'
 import ActionButtons from './ActionButtons.jsx'
 import { REQUEST_STATUSES } from './request-statuses.js'
@@ -8,8 +7,11 @@ import { directoryText } from '../../i18n/directory.js'
 
 const LABELS = Object.fromEntries(REQUEST_STATUSES)
 
-/** `onChange(request, message)` runs a change and reloads the list. */
-export default function AdminRequestItem({ consultation, onChange }) {
+/**
+ * `answerRequest(id, status)` saves an answer. `onChange(request, message)` runs a change and
+ * reloads the list. `showDoctor` names the doctor, for people who see more than one doctor's requests.
+ */
+export default function RequestItem({ consultation, answerRequest, onChange, showDoctor }) {
   const { id, user_email: email, doctor_name: doctor, request_status: status } = consultation
   const answer = (value, message) => () => onChange(answerRequest(id, value), message)
   const decline = {
@@ -44,9 +46,11 @@ export default function AdminRequestItem({ consultation, onChange }) {
       <div className="min-w-0 space-y-1 break-words">
         <p className="text-sm font-medium text-primary">{t(LABELS[status])}</p>
         <h3 className="font-semibold">{email}</h3>
-        <p className="text-muted">
-          {[doctor, consultation.specialty_name, consultation.facility].map(directoryText).join(', ')}
-        </p>
+        {showDoctor && (
+          <p className="text-muted">
+            {[doctor, consultation.specialty_name, consultation.facility].map(directoryText).join(', ')}
+          </p>
+        )}
         {consultation.preferred_date && (
           <p className="text-muted">
             {t('Preferred date: {date}', { date: formatDate(consultation.preferred_date) })}

@@ -6,7 +6,6 @@ Database section does, in database.py, and only for superusers.
 from django.contrib.admin.models import ADDITION, CHANGE, DELETION
 from django.db import transaction
 from django.db.models import ProtectedError, QuerySet
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
@@ -20,6 +19,12 @@ from rest_framework.views import APIView
 from apps.accounts.models import User
 from apps.accounts.sessions import revoke_all_sessions
 from apps.consultations.models import Consultation
+from apps.consultations.serializers import (
+    AnswerSerializer,
+    ReceivedRequestSerializer,
+    RequestFilterSerializer,
+)
+from apps.consultations.services import answer_request
 from apps.doctors.models import Doctor, Specialty
 from apps.doctors.services import search_doctors
 
@@ -28,22 +33,10 @@ from .overview import overview
 from .serializers import (
     AccountFilterSerializer,
     AccountSerializer,
-    AnswerSerializer,
     DirectoryDoctorSerializer,
     DirectorySearchSerializer,
     DirectorySpecialtySerializer,
-    RequestFilterSerializer,
-    RequestSerializer,
 )
-
-Status = Consultation.Status
-
-# The statuses a request may have before each answer.
-ANSWERS_FROM = {
-    Status.CONFIRMED: [Status.REQUESTED],
-    Status.DECLINED: [Status.REQUESTED, Status.CONFIRMED],
-    Status.COMPLETED: [Status.CONFIRMED],
-}
 
 
 class OverviewView(APIView):
@@ -93,7 +86,7 @@ class RequestViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     """Lists consultation requests and answers them. A request itself cannot be edited."""
 
     permission_classes = [IsAdminUser]
-    serializer_class = RequestSerializer
+    serializer_class = ReceivedRequestSerializer
     queryset = Consultation.objects.select_related("user", "doctor__specialty")
 
     def filter_queryset(self, queryset: QuerySet[Consultation]) -> QuerySet[Consultation]:
@@ -110,17 +103,8 @@ class RequestViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         consultation = self.get_object()
         serializer = AnswerSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        answer = Status(serializer.validated_data["request_status"])
-        # A single conditional update, so it cannot overwrite a cancellation by the user.
-        answered = Consultation.objects.filter(
-            pk=consultation.pk, request_status__in=ANSWERS_FROM[answer]
-        ).update(request_status=answer, updated_at=timezone.now())
-        if not answered:
-            raise ValidationError(
-                {"detail": _("This request has changed. Reload the page to see its current status.")}
-            )
+        answer = answer_request(consultation, serializer.validated_data["request_status"])
         record(request.user, CHANGE, consultation, answer.label)
-        consultation.refresh_from_db()
         return Response(self.get_serializer(consultation).data)
 
 
@@ -150,7 +134,7 @@ class DirectoryViewSet(viewsets.ModelViewSet):
 
 class DoctorViewSet(DirectoryViewSet):
     serializer_class = DirectoryDoctorSerializer
-    queryset = Doctor.objects.select_related("specialty")
+    queryset = Doctor.objects.select_related("specialty", "account")
     in_use_message = _("This doctor has consultation requests, so the entry cannot be deleted.")
 
     def filter_queryset(self, queryset: QuerySet[Doctor]) -> QuerySet[Doctor]:
@@ -158,7 +142,7 @@ class DoctorViewSet(DirectoryViewSet):
             return queryset
         filters = DirectorySearchSerializer(data=self.request.query_params)
         filters.is_valid(raise_exception=True)
-        return search_doctors(**filters.validated_data)
+        return search_doctors(**filters.validated_data).select_related("specialty", "account")
 
 
 class SpecialtyViewSet(DirectoryViewSet):

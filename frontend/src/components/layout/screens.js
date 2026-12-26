@@ -28,7 +28,14 @@ export const PAGES = [
   ['/profile', msg('Profile'), UserRound],
   ['/settings', msg('Settings'), Settings],
 ]
-export const ADMIN_PAGE = ['/admin-dashboard', msg('Admin'), ShieldCheck]
+const ADMIN_PAGE = ['/admin-dashboard', msg('Admin'), ShieldCheck]
+const DOCTOR_PAGE = ['/doctor-dashboard', msg('Patient requests'), CalendarClock]
+
+/** The extra pages of doctors and administrators. */
+export const workPages = (user) => [
+  ...(user.doctor_name ? [DOCTOR_PAGE] : []),
+  ...(user.is_staff ? [ADMIN_PAGE] : []),
+]
 
 /** The bottom bar on phones and tablets. */
 export const TABS = [
@@ -67,6 +74,7 @@ const SCREENS = [
   { path: '/health-trends', title: msg('Health trends'), tab: '/more', nested: true },
   { path: '/profile', title: msg('Profile'), tab: '/more', nested: true },
   { path: '/settings', title: msg('Settings'), tab: '/more', nested: true },
+  { path: '/doctor-dashboard', title: msg('Doctor dashboard'), tab: '/more', nested: true },
   { path: '/admin-dashboard/*', title: msg('Admin dashboard'), tab: '/more', nested: true },
 ]
 

@@ -8,11 +8,13 @@ from apps.common.models import TimeStampedModel
 from apps.doctors.models import Doctor
 
 # Change the version whenever CONSENT_TEXT changes, so old requests stay traceable.
-CONSENT_VERSION = "2026-12-26"
+CONSENT_VERSION = "2026-12-26.2"
 CONSENT_TEXT = _(
-    "The administrators of this app may read this request, including my email address and "
-    "message, to arrange the consultation. My health records are not part of it."
+    "This doctor and the administrators of this app may read this request, including my email "
+    "address and message, to arrange the consultation. My health records are not part of it."
 )
+# Senders of older requests agreed to administrators only, so doctors do not see those.
+VERSIONS_FOR_DOCTORS = ["2026-12-26.2", "2026-12-26.2-bn"]
 
 
 def consent_version() -> str:

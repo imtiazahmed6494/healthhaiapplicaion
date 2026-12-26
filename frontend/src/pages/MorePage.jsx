@@ -2,7 +2,7 @@ import { Link, useOutletContext } from 'react-router'
 import Button from '../components/common/Button.jsx'
 import { ChevronRight, LogOut } from '../components/common/icons.js'
 import PageHeader from '../components/common/PageHeader.jsx'
-import { ADMIN_PAGE, MORE_PAGES } from '../components/layout/screens.js'
+import { MORE_PAGES, workPages } from '../components/layout/screens.js'
 import { useAuth } from '../context/auth-context.js'
 import InstallCard from '../features/install/InstallCard.jsx'
 import { t } from '../i18n/index.js'
@@ -11,7 +11,7 @@ import { t } from '../i18n/index.js'
 export default function MorePage() {
   const { user } = useAuth()
   const { onLogout } = useOutletContext()
-  const pages = user.is_staff ? [...MORE_PAGES, ADMIN_PAGE] : MORE_PAGES
+  const pages = [...MORE_PAGES, ...workPages(user)]
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <PageHeader title={t('More')} />

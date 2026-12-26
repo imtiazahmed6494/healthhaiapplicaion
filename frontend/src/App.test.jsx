@@ -96,3 +96,66 @@ test('offers a retry when the server is down at startup', async () => {
   await userEvent.click(retry)
   expect(await screen.findByText(`Signed in as ${user.email}`)).toBeVisible()
 })
+
+test('logs in as the chosen role and opens its home page', async () => {
+  const admin = { ...user, is_staff: true }
+  const calls = open('/dashboard', {
+    ...signedOut,
+    '/auth/login/': () => [200, { access: 'token', user: admin }],
+    '/admin/overview/': () => null,
+  })
+  expect(await screen.findByRole('radio', { name: 'User' })).toBeChecked()
+  await userEvent.click(screen.getByRole('radio', { name: 'Administrator' }))
+  expect(screen.queryByRole('link', { name: 'Create an account' })).not.toBeInTheDocument()
+  await fillLogin()
+  expect(await screen.findByRole('navigation', { name: 'Admin pages' })).toBeVisible()
+  expect(calls.find((call) => call.url === '/auth/login/').body.role).toBe('admin')
+})
+
+test('says when the account does not fit the chosen role', async () => {
+  const detail = 'This is not an administrator account. Choose User to log in.'
+  open('/login?role=admin', { ...signedOut, '/auth/login/': () => [400, { detail: [detail] }] })
+  await fillLogin()
+  expect(await screen.findByText(detail)).toBeVisible()
+})
+
+test.each([
+  ['/admin-dashboard/users', 'Administrator'],
+  ['/doctor-dashboard', 'Doctor'],
+  ['/reminders', 'User'],
+])('preselects the role for %s', async (path, name) => {
+  open(path, signedOut)
+  expect(await screen.findByRole('radio', { name })).toBeChecked()
+})
+
+test('a doctor logs in and answers a request', async () => {
+  const request = {
+    id: 'c1',
+    user_email: 'synthetic.a@example.com',
+    doctor_name: 'Sample',
+    specialty_name: 'Cardiology',
+    facility: 'Sample Hospital',
+    message: 'Synthetic message',
+    preferred_date: null,
+    request_status: 'requested',
+    created_at: '2026-12-26T09:00:00Z',
+  }
+  const calls = open('/login', {
+    ...signedOut,
+    '/auth/login/': () => [200, { access: 'token', user: { ...user, doctor_name: 'Sample' } }],
+    '/doctor/consultations/': () => [200, { count: 1, next: null, results: [request] }],
+    '/doctor/consultations/c1/answer/': () => [200, request],
+  })
+  await userEvent.click(await screen.findByRole('radio', { name: 'Doctor' }))
+  await fillLogin()
+  await userEvent.click(await screen.findByRole('button', { name: /^Confirm: synthetic/ }))
+  expect(await screen.findByText('Request from synthetic.a@example.com confirmed.')).toBeVisible()
+  expect(calls.find((call) => call.url === '/auth/login/').body.role).toBe('doctor')
+  expect(calls.find((call) => call.url.endsWith('/answer/')).body.request_status).toBe('confirmed')
+})
+
+test('keeps ordinary accounts out of the doctor dashboard', async () => {
+  open('/doctor-dashboard', { '/auth/refresh/': () => [200, session] })
+  expect(await screen.findByText(`Signed in as ${user.email}`)).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Patient requests' })).not.toBeInTheDocument()
+})

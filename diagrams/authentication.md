@@ -5,7 +5,7 @@ sequenceDiagram
     participant B as React app
     participant A as Django API
     participant D as PostgreSQL
-    B->>A: POST /api/auth/login/ (email, password)
+    B->>A: POST /api/auth/login/ (email, password, role)
     A->>D: Check password hash
     A-->>B: Access token (body), refresh token (HttpOnly cookie)
     B->>A: Request with access token

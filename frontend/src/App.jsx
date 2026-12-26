@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import AppLayout from './components/layout/AppLayout.jsx'
 import AuthLayout from './components/layout/AuthLayout.jsx'
-import { GuestRoute, ProtectedRoute, StaffRoute, SuperuserRoute } from './features/auth/RouteGuards.jsx'
+import { DoctorRoute, GuestRoute, ProtectedRoute, StaffRoute, SuperuserRoute } from './features/auth/RouteGuards.jsx'
 import AdminDatabasePage from './pages/admin/AdminDatabasePage.jsx'
 import AdminDoctorsPage from './pages/admin/AdminDoctorsPage.jsx'
 import AdminLayout from './pages/admin/AdminLayout.jsx'
@@ -14,6 +14,7 @@ import AssistantPage from './pages/AssistantPage.jsx'
 import ChatHistoryPage from './pages/ChatHistoryPage.jsx'
 import ConsultationsPage from './pages/ConsultationsPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
+import DoctorDashboardPage from './pages/DoctorDashboardPage.jsx'
 import DoctorPage from './pages/DoctorPage.jsx'
 import DoctorsPage from './pages/DoctorsPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
@@ -61,6 +62,9 @@ export default function App() {
           <Route path="/health-trends" element={<TrendsPage />} />
           <Route path="/more" element={<MorePage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route element={<DoctorRoute />}>
+            <Route path="/doctor-dashboard" element={<DoctorDashboardPage />} />
+          </Route>
           <Route element={<StaffRoute />}>
             <Route path="/admin-dashboard" element={<AdminLayout />}>
               <Route index element={<AdminOverviewPage />} />

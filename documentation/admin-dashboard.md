@@ -23,6 +23,7 @@ lists what an administrator does.
 | Staff accounts cannot be changed here | Prevents lockouts and stops staff from giving themselves or others more rights. |
 | Answers follow a fixed order, and a cancelled request cannot be answered | An answer never overwrites the user's cancellation. |
 | Changes are kept in Django's admin log, without naming the account or request | Administrators can be held accountable without spreading personal details. |
+| The login page asks for a role | See [doctor login](doctor-login.md). |
 | The address is not `/admin` | Django admin uses that path. |
 
 ## Database section

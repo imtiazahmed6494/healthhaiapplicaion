@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 from apps.common.models import TimeStampedModel
@@ -17,7 +18,10 @@ class Specialty(models.Model):
 
 
 class Doctor(TimeStampedModel):
-    """A directory entry. Doctors do not have accounts and cannot see user records."""
+    """A directory entry. An administrator can connect it to the doctor's own account.
+
+    A connected doctor sees the consultation requests sent to them, never health records.
+    """
 
     class Status(models.TextChoices):
         SAMPLE = "sample", "Sample, not a real doctor"
@@ -32,6 +36,13 @@ class Doctor(TimeStampedModel):
     contact_information = models.CharField(max_length=300, blank=True)
     verification_status = models.CharField(
         max_length=20, choices=Status.choices, default=Status.UNVERIFIED
+    )
+    account = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="doctor",
     )
 
     class Meta:

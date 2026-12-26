@@ -41,7 +41,7 @@ class RegisterTests(AuthTestCase):
         response = self.register()
         self.assertEqual(response.status_code, 201)
         self.assertEqual(set(response.data), {"access", "user"})
-        self.assertEqual(set(response.data["user"]), {"id", "email", "date_joined", "is_staff", "is_superuser"})
+        self.assertEqual(set(response.data["user"]), {"id", "email", "date_joined", "is_staff", "is_superuser", "doctor_name"})
         self.assertEqual(self.me(response.data["access"]).data["email"], EMAIL)
         user = User.objects.get()
         self.assertNotEqual(user.password, PASSWORD)
@@ -158,6 +158,26 @@ class SessionTests(AuthTestCase):
         self.login()
         for _ in range(2):
             self.assertEqual(self.client.post(reverse("auth-logout")).status_code, 204)
+
+    def test_admin_login_needs_an_administrator_account(self) -> None:
+        user = User.objects.get()
+
+        def login_as_admin(password: str = PASSWORD):
+            body = {"email": EMAIL, "password": password, "role": "admin"}
+            return self.client.post(reverse("auth-login"), body, format="json")
+
+        self.client.cookies.clear()
+        response = login_as_admin()
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("not an administrator", response.data["detail"][0])
+        self.assertNotIn(settings.REFRESH_COOKIE_NAME, response.cookies)
+        # A wrong password never reveals what kind of account it is.
+        self.assertEqual(login_as_admin("wrong").status_code, 401)
+
+        user.is_staff = True
+        user.save()
+        self.assertEqual(login_as_admin().status_code, 200)
+        self.assertEqual(self.login().status_code, 200)
 
     def test_other_websites_cannot_use_the_cookie(self) -> None:
         self.login()

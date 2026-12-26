@@ -1,10 +1,11 @@
 from uuid import uuid4
 
 from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
+from rest_framework.validators import UniqueValidator
 
 from apps.accounts.models import User
-from apps.consultations.models import Consultation
 from apps.doctors.models import Doctor, Specialty
 
 
@@ -18,38 +19,18 @@ class AccountSerializer(serializers.ModelSerializer):
         extra_kwargs = {"is_active": {"required": True}}
 
 
-class RequestSerializer(serializers.ModelSerializer):
-    """A consultation request as its sender agreed to show it to administrators."""
+class AccountEmailField(serializers.SlugRelatedField):
+    """An account, read and written as its email address. Empty means no account."""
 
-    user_email = serializers.EmailField(source="user.email", read_only=True)
-    doctor_name = serializers.CharField(source="doctor.name", read_only=True)
-    specialty_name = serializers.CharField(source="doctor.specialty.name", read_only=True)
-    facility = serializers.CharField(source="doctor.facility", read_only=True)
+    default_error_messages = {
+        "does_not_exist": _("No active account uses this email. The doctor must register first.")
+    }
 
-    class Meta:
-        model = Consultation
-        fields = [
-            "id",
-            "user_email",
-            "doctor_name",
-            "specialty_name",
-            "facility",
-            "message",
-            "preferred_date",
-            "request_status",
-            "created_at",
-        ]
-        read_only_fields = fields
+    def __init__(self, **kwargs) -> None:
+        super().__init__(slug_field="email", **kwargs)
 
-
-class AnswerSerializer(serializers.Serializer):
-    request_status = serializers.ChoiceField(
-        choices=[
-            Consultation.Status.CONFIRMED,
-            Consultation.Status.DECLINED,
-            Consultation.Status.COMPLETED,
-        ]
-    )
+    def to_internal_value(self, data: str) -> User:
+        return super().to_internal_value(str(data).strip().lower())
 
 
 class DirectoryDoctorSerializer(serializers.ModelSerializer):
@@ -59,6 +40,18 @@ class DirectoryDoctorSerializer(serializers.ModelSerializer):
         slug_field="slug", queryset=Specialty.objects.all()
     )
     specialty_name = serializers.CharField(source="specialty.name", read_only=True)
+    account_email = AccountEmailField(
+        source="account",
+        queryset=User.objects.filter(is_active=True),
+        required=False,
+        allow_null=True,
+        validators=[
+            UniqueValidator(
+                Doctor.objects.all(),
+                message=_("This account is already connected to another doctor."),
+            )
+        ],
+    )
 
     class Meta:
         model = Doctor
@@ -72,6 +65,7 @@ class DirectoryDoctorSerializer(serializers.ModelSerializer):
             "address",
             "contact_information",
             "verification_status",
+            "account_email",
         ]
 
 
@@ -101,9 +95,3 @@ class AccountFilterSerializer(SearchSerializer):
 
 class DirectorySearchSerializer(SearchSerializer):
     search_en = serializers.CharField(required=False, allow_blank=True, max_length=200)
-
-
-class RequestFilterSerializer(serializers.Serializer):
-    status = serializers.ChoiceField(
-        choices=Consultation.Status.choices, required=False, allow_blank=True
-    )
