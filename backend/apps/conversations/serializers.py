@@ -12,6 +12,8 @@ class ChatRequestSerializer(serializers.Serializer):
     conversation_id = serializers.UUIDField(required=False, allow_null=True)
     message = serializers.CharField(max_length=MAX_MESSAGE_LENGTH)
     language = serializers.ChoiceField(Language.choices, required=False)
+    # True cannot override a consent that is off.
+    use_personal_memory = serializers.BooleanField(default=True)
 
 
 class MessageSerializer(serializers.ModelSerializer):
@@ -21,8 +23,9 @@ class MessageSerializer(serializers.ModelSerializer):
     tools_used = serializers.SerializerMethodField()
     incident_proposal = serializers.SerializerMethodField()
     incident_saved = serializers.SerializerMethodField()
-    # Filled from Phase 4 (personal records) and Phase 5 (medical sources).
     personal_context_used = serializers.SerializerMethodField()
+    personal_context = serializers.SerializerMethodField()
+    # Filled from Phase 5 (medical sources).
     sources = serializers.SerializerMethodField()
 
     class Meta:
@@ -38,6 +41,7 @@ class MessageSerializer(serializers.ModelSerializer):
             "incident_proposal",
             "incident_saved",
             "personal_context_used",
+            "personal_context",
             "sources",
         ]
 
@@ -54,7 +58,10 @@ class MessageSerializer(serializers.ModelSerializer):
         return "incident_saved_at" in message.metadata
 
     def get_personal_context_used(self, message: Message) -> bool:
-        return False
+        return message.metadata.get("personal_context_used", False)
+
+    def get_personal_context(self, message: Message) -> list[dict]:
+        return message.metadata.get("personal_context", [])
 
     def get_sources(self, message: Message) -> list:
         return []

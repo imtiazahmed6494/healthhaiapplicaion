@@ -6,7 +6,7 @@ writes to the database: saving needs a button press by the user.
 import json
 import logging
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from django.db import connection, transaction
@@ -24,6 +24,9 @@ class ToolOutcome:
     output: dict[str, Any]  # sent back to the model
     ok: bool = True
     incident_proposal: dict[str, Any] | None = None  # shown to the user for confirmation
+    read_personal_records: bool = False
+    # The health records that went to the model, shown to the user under the answer.
+    personal_context: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -31,6 +34,10 @@ class Tool:
     spec: ToolSpec
     arguments: type[serializers.Serializer]
     run: Callable[[Any, dict[str, Any]], ToolOutcome]  # (user, checked arguments)
+
+
+class NoArguments(serializers.Serializer):
+    pass
 
 
 class ToolRegistry:

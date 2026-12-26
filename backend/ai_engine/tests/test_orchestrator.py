@@ -12,11 +12,13 @@ from ai_engine.llm.base import (
     LLMUnavailable,
     ToolCall,
 )
-from ai_engine.tools.catalogue import registry
+from ai_engine.tools.catalogue import registry_for
 from apps.accounts.models import User
 from apps.incidents.models import HealthIncident
 
 from .fakes import FakeProvider, calls, says
+
+registry = registry_for(personal_memory=True)
 
 
 class ToolTests(TestCase):

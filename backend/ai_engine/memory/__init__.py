@@ -1,1 +1,1 @@
-"""Consent-checked retrieval of the signed-in user's own records (Phase 4)."""
+"""Consent-checked retrieval of the signed-in user's own records."""

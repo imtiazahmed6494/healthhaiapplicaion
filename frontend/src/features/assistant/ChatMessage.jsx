@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Phone, ThumbsDown, ThumbsUp, TriangleAlert } from '../../components/common/icons.js'
 import { sendFeedback } from '../../services/assistant-service.js'
 import IncidentProposal from './IncidentProposal.jsx'
+import PersonalContext from './PersonalContext.jsx'
 import { msg, t } from '../../i18n/index.js'
 
 const DIRECTORY_TOOLS = ['search_doctors', 'list_doctor_specialties']
@@ -28,6 +29,7 @@ export default function ChatMessage({ message }) {
         {message.content}
       </div>
       {message.incident_proposal && <IncidentProposal message={message} />}
+      {message.personal_context.length > 0 && <PersonalContext records={message.personal_context} />}
       <div className="flex flex-wrap items-center gap-x-3 px-1">
         <p className="min-w-0 flex-1 basis-60 text-sm text-muted">
           {[
@@ -35,6 +37,9 @@ export default function ChatMessage({ message }) {
             usedDirectory && t('It looked in the doctor directory.'),
             message.sources.length === 0 && t('No medical source was checked.'),
             !message.personal_context_used && t('Your health records were not used.'),
+            message.personal_context_used &&
+              message.personal_context.length === 0 &&
+              t('It looked in your health records and found nothing.'),
           ]
             .filter(Boolean)
             .join(' ')}

@@ -17,6 +17,7 @@ const answer = {
   incident_proposal: null,
   incident_saved: false,
   personal_context_used: false,
+  personal_context: [],
   sources: [],
 }
 
@@ -45,8 +46,8 @@ test('continues the same chat and says what the answer is based on', async () =>
   await send('Second')
   const sent = calls.filter(({ url }) => url === '/ai/chat/').map(({ body }) => body)
   expect(sent).toEqual([
-    { message: 'First', conversation_id: null, language: 'en' },
-    { message: 'Second', conversation_id: 'c1', language: 'en' },
+    { message: 'First', conversation_id: null, language: 'en', use_personal_memory: true },
+    { message: 'Second', conversation_id: 'c1', language: 'en', use_personal_memory: true },
   ])
   // The new address must not load the chat again.
   expect(calls.some(({ url }) => url.startsWith('/ai/conversations'))).toBe(false)
@@ -121,4 +122,58 @@ test('deletes a past chat after a second press', async () => {
   await click('Delete Old chat')
   await click('Delete chat')
   expect(await screen.findByText(/You have no chats yet/)).toBeVisible()
+})
+
+const memory = (enabled) => ({
+  enabled,
+  text: 'Synthetic consent text.',
+  policy_version: 'v1',
+  records: { conditions: 0, allergies: 2, medications: 0, incidents: 1 },
+})
+
+test('shows which records were read and lets the user keep them out', async () => {
+  const record = {
+    kind: 'allergy',
+    id: 'a1',
+    title: 'Synthetic pollen',
+    date: null,
+    source_type: 'user',
+    verification_status: 'unverified',
+  }
+  const calls = open('/assistant', {
+    '/consents/ai-memory/': () => [200, memory(true)],
+    '/ai/chat/': replyWith({ personal_context_used: true, personal_context: [record] }),
+  })
+  const toggle = await screen.findByRole('button', { name: 'My health records: on' })
+  await send('Which allergies do I have?')
+  await userEvent.click(await screen.findByText('Your records it read (1)'))
+  expect(screen.getByText('Synthetic pollen')).toBeVisible()
+  expect(screen.getByText(/not verified by a clinician/)).toBeVisible()
+  expect(screen.queryByText(/Your health records were not used/)).not.toBeInTheDocument()
+
+  await userEvent.click(toggle)
+  await send('Second')
+  const sent = calls.filter(({ url }) => url === '/ai/chat/')
+  expect(sent.map(({ body }) => body.use_personal_memory)).toEqual([true, false])
+})
+
+test('without consent, offers the setting instead of the switch', async () => {
+  open('/assistant', { '/consents/ai-memory/': () => [200, memory(false)] })
+  expect(await screen.findByRole('link', { name: 'allow it' })).toHaveAttribute('href', '/settings')
+  expect(screen.queryByRole('button', { name: /My health records/ })).not.toBeInTheDocument()
+})
+
+test('turns the permission on with the text that was shown, and off again', async () => {
+  const calls = open('/settings', {
+    'GET /consents/ai-memory/': () => [200, memory(false)],
+    'PUT /consents/ai-memory/': (_, { enabled }) => [200, memory(enabled)],
+  })
+  expect(await screen.findByText('Synthetic consent text.')).toBeVisible()
+  await click('I agree, turn on')
+  expect(await screen.findByText(/^On\./)).toBeVisible()
+  await click('Turn off')
+  expect(await screen.findByText(/^Off\./)).toBeVisible()
+  const sent = calls.filter(({ method }) => method === 'PUT').map(({ body }) => body)
+  expect(sent[0]).toEqual({ enabled: true, policy_version: 'v1' })
+  expect(sent[1].enabled).toBe(false)
 })

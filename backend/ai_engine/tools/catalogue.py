@@ -1,4 +1,4 @@
-"""The tools of Phase 3. Tools that read health records arrive with consent in Phase 4."""
+"""All tools, and which of them one message may use."""
 from typing import Any
 
 from rest_framework import serializers
@@ -9,13 +9,10 @@ from apps.common.validators import validate_not_future
 from apps.doctors.models import Specialty
 from apps.doctors.services import search_doctors
 
-from .registry import Tool, ToolOutcome, ToolRegistry
+from .personal import PERSONAL_TOOLS
+from .registry import NoArguments, Tool, ToolOutcome, ToolRegistry
 
 MAX_DOCTORS = 5
-
-
-class NoArguments(serializers.Serializer):
-    pass
 
 
 def _list_specialties(user: Any, arguments: dict[str, Any]) -> ToolOutcome:
@@ -151,4 +148,9 @@ PROPOSE_INCIDENT = Tool(
     _propose_incident,
 )
 
-registry = ToolRegistry([LIST_SPECIALTIES, SEARCH_DOCTORS, PROPOSE_INCIDENT])
+GENERAL_TOOLS = [LIST_SPECIALTIES, SEARCH_DOCTORS, PROPOSE_INCIDENT]
+
+
+def registry_for(personal_memory: bool) -> ToolRegistry:
+    """Without permission, the model does not even learn that the personal tools exist."""
+    return ToolRegistry(GENERAL_TOOLS + PERSONAL_TOOLS if personal_memory else GENERAL_TOOLS)
