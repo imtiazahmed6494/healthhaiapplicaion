@@ -19,4 +19,4 @@
 - Records without a date do not appear on the timeline.
 - There is no code path that sets `clinician_verified` yet.
 - If two devices edit the same record, the last save wins.
-- The language preference is stored, but the interface is in English only.
+- The interface was in English only. Changed later: see [languages.md](languages.md).

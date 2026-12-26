@@ -28,10 +28,6 @@ trends. Built before Phases 3 to 6 because none of it depends on AI.
 - Reset emails are sent while the visitor waits, so response time could hint that an account exists.
   Registration already reveals whether an email is taken.
 
-## Left for the AI phases
-
-Chat, memory settings and consent, knowledge document administration, and the safety engine.
-
 ## Other extensions in the plan, not started
 
 Text extraction from uploaded reports and sharing records with a doctor.

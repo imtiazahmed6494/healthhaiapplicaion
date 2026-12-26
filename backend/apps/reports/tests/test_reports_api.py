@@ -2,6 +2,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+from django.conf import settings
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
@@ -23,7 +24,11 @@ class ReportTests(APITestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
-        files = override_settings(MEDIA_ROOT=folder.name)
+        # Always a temporary folder, even if backend/.env names a Supabase bucket.
+        local = {"BACKEND": "django.core.files.storage.FileSystemStorage"}
+        files = override_settings(
+            MEDIA_ROOT=folder.name, STORAGES={**settings.STORAGES, "default": local}
+        )
         files.enable()
         self.addCleanup(files.disable)
         self.user = User.objects.create_user("synthetic.a@example.com")

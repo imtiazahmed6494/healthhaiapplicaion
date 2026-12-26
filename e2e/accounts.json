@@ -1,0 +1,45 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "fields": {
+      "email": "admin@example.com",
+      "password": "pbkdf2_sha256$1000000$Y0RzSqiPXBgKw4EosCL1qK$m6UBc61B1eENfMsJ36vnyERgaJfbl3PlNe9eyVS+WwY=",
+      "date_joined": "2026-01-01T00:00:00Z",
+      "is_staff": true,
+      "is_superuser": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": "00000000-0000-4000-8000-000000000002",
+    "fields": {
+      "email": "doctor@example.com",
+      "password": "pbkdf2_sha256$1000000$Y0RzSqiPXBgKw4EosCL1qK$m6UBc61B1eENfMsJ36vnyERgaJfbl3PlNe9eyVS+WwY=",
+      "date_joined": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 1,
+    "fields": {
+      "name": "General Medicine",
+      "slug": "general-medicine",
+      "description": "General health concerns and first consultations."
+    }
+  },
+  {
+    "model": "doctors.doctor",
+    "pk": "00000000-0000-4000-8000-000000000003",
+    "fields": {
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "name": "Sample Physician 1",
+      "specialty": 1,
+      "facility": "Sample Hospital Dhaka",
+      "city": "Dhaka",
+      "verification_status": "sample",
+      "account": "00000000-0000-4000-8000-000000000002"
+    }
+  }
+]

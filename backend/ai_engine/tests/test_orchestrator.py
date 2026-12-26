@@ -18,8 +18,6 @@ from apps.incidents.models import HealthIncident
 
 from .fakes import FakeProvider, calls, says
 
-registry = registry_for(personal_memory=True)
-
 
 class ToolTests(TestCase):
     @classmethod
@@ -27,12 +25,15 @@ class ToolTests(TestCase):
         cls.user = User.objects.create_user("synthetic.a@example.com")
         call_command("load_sample_doctors", stdout=open("/dev/null", "w"))
 
+    def setUp(self) -> None:
+        self.registry = registry_for(personal_memory=True)
+
     def run_tool(self, name: str, **arguments):
-        return registry.execute(ToolCall(name, arguments), self.user)
+        return self.registry.execute(ToolCall(name, arguments), self.user)
 
     def test_schemas_match_the_checked_arguments(self) -> None:
-        for spec in registry.specs:
-            tool = registry._tools[spec.name]
+        for spec in self.registry.specs:
+            tool = self.registry._tools[spec.name]
             fields = tool.arguments().fields
             self.assertEqual(set(spec.parameters["properties"]), set(fields), spec.name)
             required = {name for name, field in fields.items() if field.required}
@@ -86,7 +87,7 @@ class OrchestratorTests(TestCase):
             history=[],
             language="en",
             providers=list(providers),
-            registry=registry,
+            registry=registry_for(personal_memory=True),
         )
 
     def test_returns_tool_results_to_the_model(self) -> None:
