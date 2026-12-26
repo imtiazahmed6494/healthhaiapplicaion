@@ -1,12 +1,14 @@
 import { Navigate, Route, Routes } from 'react-router'
 import AppLayout from './components/layout/AppLayout.jsx'
 import AuthLayout from './components/layout/AuthLayout.jsx'
-import { GuestRoute, ProtectedRoute, StaffRoute } from './features/auth/RouteGuards.jsx'
+import { GuestRoute, ProtectedRoute, StaffRoute, SuperuserRoute } from './features/auth/RouteGuards.jsx'
+import AdminDatabasePage from './pages/admin/AdminDatabasePage.jsx'
 import AdminDoctorsPage from './pages/admin/AdminDoctorsPage.jsx'
 import AdminLayout from './pages/admin/AdminLayout.jsx'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx'
 import AdminRequestsPage from './pages/admin/AdminRequestsPage.jsx'
 import AdminSpecialtiesPage from './pages/admin/AdminSpecialtiesPage.jsx'
+import AdminTablePage from './pages/admin/AdminTablePage.jsx'
 import AdminUsersPage from './pages/admin/AdminUsersPage.jsx'
 import AssistantPage from './pages/AssistantPage.jsx'
 import ChatHistoryPage from './pages/ChatHistoryPage.jsx'
@@ -66,6 +68,10 @@ export default function App() {
               <Route path="doctors" element={<AdminDoctorsPage />} />
               <Route path="specialties" element={<AdminSpecialtiesPage />} />
               <Route path="users" element={<AdminUsersPage />} />
+              <Route element={<SuperuserRoute />}>
+                <Route path="database" element={<AdminDatabasePage />} />
+                <Route path="database/:table" element={<AdminTablePage />} />
+              </Route>
             </Route>
           </Route>
         </Route>

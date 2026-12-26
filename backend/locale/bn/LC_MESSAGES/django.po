@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:13+0000\n"
+"POT-Creation-Date: 2026-12-26 09:19+0000\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -46,6 +46,26 @@ msgstr "লিংকটি সঠিক নয় বা এর মেয়া�
 msgid "Please sign in."
 msgstr "লগ ইন করুন।"
 
+msgid "A new account needs a password."
+msgstr "নতুন অ্যাকাউন্টের জন্য পাসওয়ার্ড দিন।"
+
+msgid ""
+"You cannot remove your own access here. Change your own password in Settings."
+msgstr ""
+"এখানে নিজের অ্যাডমিন অধিকার সরানো যায় না। নিজের পাসওয়ার্ড সেটিংস থেকে বদলান।"
+
+msgid "Rows of this table cannot be added here."
+msgstr "এই টেবিলে এখান থেকে নতুন সারি যোগ করা যায় না।"
+
+msgid "An entry with the same values already exists."
+msgstr "একই তথ্যের একটি সারি আগে থেকেই আছে।"
+
+msgid "You cannot delete your own account here."
+msgstr "এখান থেকে নিজের অ্যাকাউন্ট মুছে ফেলা যায় না।"
+
+msgid "Other entries use this one, so it cannot be deleted."
+msgstr "অন্য তথ্য এটি ব্যবহার করছে, তাই এটি মুছে ফেলা যাবে না।"
+
 msgid "Administrator accounts cannot be changed here."
 msgstr "অ্যাডমিন অ্যাকাউন্ট এখানে পরিবর্তন করা যায় না।"
 
@@ -67,10 +87,10 @@ msgstr "শেষের তারিখ শুরুর তারিখের �
 msgid ""
 "The administrators of this app may read this request, including my email "
 "address and message, to arrange the consultation. My health records are not "
-"shared."
+"part of it."
 msgstr ""
 "পরামর্শের ব্যবস্থা করতে এই অ্যাপের অ্যাডমিনরা আমার ইমেইল ঠিকানা ও বার্তাসহ এই "
-"অনুরোধটি পড়তে পারবেন। আমার স্বাস্থ্য রেকর্ড কাউকে দেখানো হবে না।"
+"অনুরোধটি পড়তে পারবেন। আমার স্বাস্থ্য রেকর্ড এই অনুরোধের অংশ নয়।"
 
 msgid "You need to agree before sending a request."
 msgstr "অনুরোধ পাঠানোর আগে সম্মতি দিতে হবে।"

@@ -18,7 +18,8 @@ export default function ChatHistoryPage() {
   return (
     <>
       <PageHeader title={t('Past chats')}>
-        {t('Chats are kept until you delete them or your account.')}
+        {t('Chats are kept until you delete them or your account.')}{' '}
+        {t('The administrators of this app can see and change the health records and chats you save.')}
       </PageHeader>
       {list.status === 'ready' && list.count === 0 && (
         <EmptyState icon={MessageCircle}>

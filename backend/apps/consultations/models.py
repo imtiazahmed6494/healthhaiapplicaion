@@ -8,10 +8,10 @@ from apps.common.models import TimeStampedModel
 from apps.doctors.models import Doctor
 
 # Change the version whenever CONSENT_TEXT changes, so old requests stay traceable.
-CONSENT_VERSION = "2026-12-25"
+CONSENT_VERSION = "2026-12-26"
 CONSENT_TEXT = _(
     "The administrators of this app may read this request, including my email address and "
-    "message, to arrange the consultation. My health records are not shared."
+    "message, to arrange the consultation. My health records are not part of it."
 )
 
 
@@ -22,7 +22,7 @@ def consent_version() -> str:
 
 
 class Consultation(TimeStampedModel):
-    """A request to see a doctor. It never gives anyone access to health records."""
+    """A request to see a doctor. It never contains health records."""
 
     class Status(models.TextChoices):
         REQUESTED = "requested", "Requested"

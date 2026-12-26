@@ -206,6 +206,9 @@ cd frontend && npm test && npm run lint && npm run build
 | POST | `/api/ai/feedback/` | Own chat. `message_id` and `feedback` |
 | POST | `/api/ai/messages/<id>/save-incident/` | Own chat. The user's confirmation, with `incident_date` |
 | GET | `/api/admin/overview/` | Staff. Totals and recent admin changes |
+| GET | `/api/admin/database/` | Superuser. Every table with its size and fields |
+| GET, POST | `/api/admin/database/<table>/` | Superuser. Filter: `search` |
+| GET, PATCH, DELETE | `/api/admin/database/<table>/<id>/` | Superuser |
 | GET | `/api/admin/users/` | Staff. Filters: `search`, `status` (`active` or `inactive`) |
 | PATCH | `/api/admin/users/<id>/` | Staff. `is_active` of an ordinary account |
 | GET | `/api/admin/consultations/` | Staff. Filter: `status` |

@@ -44,6 +44,12 @@ export function StaffRoute() {
   return user.is_staff ? <Outlet /> : <Navigate to="/dashboard" replace />
 }
 
+/** For pages inside StaffRoute that show the whole database. */
+export function SuperuserRoute() {
+  const { user } = useAuth()
+  return user.is_superuser ? <Outlet /> : <Navigate to="/admin-dashboard" replace />
+}
+
 /** Sends signed-in users to the page they first asked for. */
 export function GuestRoute() {
   const { status } = useAuth()

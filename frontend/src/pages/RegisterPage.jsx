@@ -17,6 +17,9 @@ export default function RegisterPage() {
         pendingLabel={t('Creating account…')}
         isNewAccount
       />
+      <p className="mt-6 text-sm text-muted">
+        {t('The administrators of this app can see and change the health records and chats you save.')}
+      </p>
       <p className="mt-6 text-muted">
         <LinkedText text={t('Already registered? [Log in]')} links={[{ to: '/login', state }]} />
       </p>

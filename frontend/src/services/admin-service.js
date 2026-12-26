@@ -5,6 +5,13 @@ const getData = async (request) => (await request).data
 /** For staff accounts only. The server refuses everyone else. */
 export const getOverview = () => getData(apiClient.get('/admin/overview/'))
 
+/** Superusers only: every table with its size and fields. */
+export const listTables = () => getData(apiClient.get('/admin/database/'))
+/** One row, with what deleting it would also delete. */
+export const getRow = (table, id) => getData(apiClient.get(`/admin/database/${table}/${id}/`))
+/** The path of a table for the functions in health-service.js. */
+export const rowsPath = (table) => `admin/database/${table}`
+
 /** `status` is a request status, or empty for all. */
 export const listRequests = (status, page = 1) =>
   getData(apiClient.get('/admin/consultations/', { params: { status, page } }))
