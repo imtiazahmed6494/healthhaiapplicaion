@@ -553,4 +553,70 @@ export default {
   'Verified by clinician': 'চিকিৎসক যাচাই করেছেন',
   English: 'ইংরেজি',
   Bangla: 'বাংলা',
+  // Medical documents and sources
+  Documents: 'নথি',
+  'Title contains': 'শিরোনামে যা আছে',
+  'All documents': 'সব নথি',
+  'Medical documents': 'চিকিৎসা বিষয়ক নথি',
+  'Medical document': 'চিকিৎসা বিষয়ক নথি',
+  'medical document': 'চিকিৎসা বিষয়ক নথি',
+  'the medical document': 'চিকিৎসা বিষয়ক নথি',
+  'Document passages': 'নথির অংশ',
+  'No medical documents found. Until one is approved, the assistant answers without sources.':
+    'কোনো চিকিৎসা বিষয়ক নথি পাওয়া যায়নি। কোনো নথি অনুমোদন না হওয়া পর্যন্ত সহকারী উৎস ছাড়া উত্তর দেয়।',
+  'Add only text that you may reuse, from a source you trust. The assistant cannot use it until it is approved. Its text is sent to Google, so never add anything private.':
+    'শুধু বিশ্বস্ত উৎসের এমন লেখা যোগ করুন, যা আপনার ব্যবহারের অনুমতি আছে। অনুমোদনের আগে সহকারী এটি ব্যবহার করতে পারে না। লেখাটি Google-এ পাঠানো হয়, তাই ব্যক্তিগত কিছু যোগ করবেন না।',
+  'Source name': 'উৎসের নাম',
+  'As the source wants to be credited. For example: MedlinePlus, National Library of Medicine.':
+    'উৎসটি যেভাবে নিজের নাম উল্লেখ করতে বলে। যেমন: MedlinePlus, National Library of Medicine।',
+  'Web address': 'ওয়েব ঠিকানা',
+  'Starts with https://': 'https:// দিয়ে শুরু হয়',
+  Topic: 'বিষয়',
+  'Date published': 'প্রকাশের তারিখ',
+  'Or last updated, if the source shows it.':
+    'অথবা সর্বশেষ হালনাগাদের তারিখ, যদি উৎসে দেওয়া থাকে।',
+  'Text of the document': 'নথির লেখা',
+  'Paste the text here, or choose a file below. A line that starts with # is a heading.':
+    'লেখাটি এখানে পেস্ট করুন, অথবা নিচে একটি ফাইল বেছে নিন। # দিয়ে শুরু হওয়া লাইন একটি শিরোনাম।',
+  'PDF or text file, up to 10 MB. Scanned pages cannot be read.':
+    'PDF বা টেক্সট ফাইল, সর্বোচ্চ ১০ MB। স্ক্যান করা পাতা পড়া যায় না।',
+  Review: 'পর্যালোচনা',
+  'Waiting for review': 'পর্যালোচনার অপেক্ষায়',
+  'Date approved': 'অনুমোদনের তারিখ',
+  'Preparation for search': 'খোঁজার জন্য প্রস্তুতি',
+  'Preparation problem': 'প্রস্তুতির সমস্যা',
+  'Embedding model': 'এমবেডিং মডেল',
+  'Checksum of the text': 'লেখার চেকসাম',
+  'Not prepared yet': 'এখনো প্রস্তুত নয়',
+  Prepared: 'প্রস্তুত',
+  'Preparation failed': 'প্রস্তুত করা যায়নি',
+  Prepare: 'প্রস্তুত করুন',
+  '“{title}” is prepared.': '“{title}” প্রস্তুত হয়েছে।',
+  '“{title}” could not be prepared.': '“{title}” প্রস্তুত করা যায়নি।',
+  'Not prepared for search yet.': 'এখনো খোঁজার জন্য প্রস্তুত নয়।',
+  'Google refused the request. Check the API key and EMBEDDING_MODEL in backend/.env, then prepare it again.':
+    'Google অনুরোধটি গ্রহণ করেনি। backend/.env ফাইলে API কী ও EMBEDDING_MODEL দেখে নিন, তারপর আবার প্রস্তুত করুন।',
+  'Google’s request limit was reached. Wait a minute, then prepare it again.':
+    'Google-এর অনুরোধের সীমা পার হয়েছে। এক মিনিট অপেক্ষা করে আবার প্রস্তুত করুন।',
+  'Google did not answer. Prepare it again in a few minutes.':
+    'Google সাড়া দেয়নি। কয়েক মিনিট পরে আবার প্রস্তুত করুন।',
+  'Approve this document? The assistant can then use it for every user. A person with medical knowledge should have checked the text first.':
+    'এই নথিটি অনুমোদন করবেন? এরপর সহকারী সব ব্যবহারকারীর জন্য এটি ব্যবহার করতে পারবে। তার আগে চিকিৎসা বিষয়ে জ্ঞান আছে এমন কারও লেখাটি যাচাই করা উচিত।',
+  '“{title}” approved.': '“{title}” অনুমোদন করা হয়েছে।',
+  'Reject this document? The assistant no longer uses it.':
+    'এই নথিটি প্রত্যাখ্যান করবেন? সহকারী এটি আর ব্যবহার করবে না।',
+  '“{title}” rejected.': '“{title}” প্রত্যাখ্যান করা হয়েছে।',
+  'Read the text': 'লেখাটি পড়ুন',
+  'Hide the text': 'লেখাটি লুকান',
+  'The text could not be loaded.': 'লেখাটি লোড করা যায়নি।',
+  'The assistant finds these passages one by one. They overlap a little on purpose.':
+    'সহকারী এই অংশগুলো আলাদা আলাদাভাবে খুঁজে পায়। ইচ্ছা করেই পাশাপাশি অংশে কিছু লেখা মিলে যায়।',
+  'Passage {number}': 'অংশ {number}',
+  'page {page}': 'পৃষ্ঠা {page}',
+  'Medical sources': 'চিকিৎসা বিষয়ক উৎস',
+  'Read the passage': 'অংশটি পড়ুন',
+  'AI chose these passages. Check that they really support the answer.':
+    'অংশগুলো AI বেছে নিয়েছে। এগুলো সত্যিই উত্তরটিকে সমর্থন করে কি না দেখে নিন।',
+  'It searched the approved medical documents, but cited none.':
+    'এটি অনুমোদিত চিকিৎসা বিষয়ক নথিতে খুঁজেছে, কিন্তু কোনোটি উল্লেখ করেনি।',
 }

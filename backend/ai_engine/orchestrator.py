@@ -23,6 +23,8 @@ from ai_engine.llm.base import (
     ToolResult,
     ToolSpec,
 )
+from ai_engine.rag.citations import Citations
+from ai_engine.tools.knowledge import SEARCH_KNOWLEDGE
 from ai_engine.tools.registry import ToolRegistry
 from ai_engine.validators.output_validator import find_problem
 
@@ -48,6 +50,7 @@ class Answer:
     incident_proposal: dict[str, Any] | None = None
     read_personal_records: bool = False
     personal_context: list[dict[str, Any]] = field(default_factory=list)
+    sources: list[dict[str, Any]] = field(default_factory=list)
     withheld: bool = False
     input_tokens: int = 0
     output_tokens: int = 0
@@ -107,12 +110,16 @@ def _answer_with(
     personal_memory: bool = False,
 ) -> Answer:
     """Runs the loop between one model and the tools."""
-    system = prompts.system_prompt(language, timezone.localdate(), personal_memory)
+    medical_sources = SEARCH_KNOWLEDGE.spec in registry.specs
+    system = prompts.system_prompt(
+        language, timezone.localdate(), personal_memory, medical_sources
+    )
     messages = [*history, LLMMessage(Role.USER, message)]
     tools_used: list[str] = []
     proposal = None
     read_records = False
     context: dict[tuple, dict[str, Any]] = {}  # by record, so none is listed twice
+    citations = Citations()
     calls_left = MAX_TOOL_CALLS
     input_tokens = output_tokens = 0
 
@@ -125,6 +132,7 @@ def _answer_with(
 
         if not response.tool_calls:
             text, withheld = _check(response, language)
+            text, sources = citations.verify(text)
             return Answer(
                 text=text,
                 provider=response.provider,
@@ -133,6 +141,7 @@ def _answer_with(
                 incident_proposal=None if withheld else proposal,
                 read_personal_records=read_records,
                 personal_context=list(context.values()),
+                sources=sources,
                 withheld=withheld,
                 input_tokens=input_tokens,
                 output_tokens=output_tokens,
@@ -145,7 +154,10 @@ def _answer_with(
                 continue
             calls_left -= 1
             outcome = registry.execute(call, user)
-            results.append(ToolResult(call, outcome.output))
+            output = outcome.output
+            if outcome.passages:
+                output = {"passages": citations.add(outcome.passages), **output}
+            results.append(ToolResult(call, output))
             if outcome.ok and call.name not in tools_used:
                 tools_used.append(call.name)
             proposal = outcome.incident_proposal or proposal

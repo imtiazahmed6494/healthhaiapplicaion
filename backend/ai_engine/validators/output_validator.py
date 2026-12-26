@@ -31,7 +31,7 @@ _CHECKS = {
         r"(?:fine|healthy|safe)\b|\bno need to see a doctor\b|\byou don't need (?:to see )?a doctor\b"
         r"|চিন্তার কিছু নেই|ডাক্তার দেখানোর (?:দরকার|প্রয়োজন) নেই"
     ),
-    # No medical source is connected before Phase 5, so any link is unsupported.
+    # The app adds the links of verified sources itself, so a link in the text is unsupported.
     "unsupported_link": re.compile(r"https?://|\bwww\."),
 }
 

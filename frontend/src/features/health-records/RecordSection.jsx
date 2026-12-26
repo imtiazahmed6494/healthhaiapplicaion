@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Plus } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
 import EmptyState from '../../components/common/EmptyState.jsx'
@@ -23,9 +23,12 @@ const NEW = 'new'
 /**
  * Lists one record type and lets the user add, edit and delete entries.
  * `filters` narrows the list and must keep the same identity between renders.
+ * `Item` replaces the card of an entry. It also gets `onChange(request, describe)`, which
+ * waits for a change, announces `describe(result)` and reloads the list.
  */
-export default function RecordSection({ recordType, filters }) {
-  const { type, title, singular } = recordType
+export default function RecordSection({ recordType, filters, Item = RecordCard }) {
+  const { type, title, singular, timeout } = recordType
+  const [announcement, setAnnouncement] = useState('')
   const list = usePagedList(
     useCallback((page) => listRecords(type, page, filters), [type, filters]),
   )
@@ -47,6 +50,14 @@ export default function RecordSection({ recordType, filters }) {
     await list.reload()
   }
 
+  async function change(request, describe) {
+    setAnnouncement('')
+    const result = await request
+    setAnnouncement(describe(result))
+    headingRef.current.focus() // the button that had focus may be gone
+    await list.reload()
+  }
+
   return (
     <section aria-labelledby="record-section">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -63,6 +74,9 @@ export default function RecordSection({ recordType, filters }) {
           </Button>
         )}
       </div>
+      <p role="status" className={announcement && 'mb-4 text-muted'}>
+        {announcement}
+      </p>
       {editing === NEW && (
         <FormPanel 
           title={t('Add {item}', { item: t(singular) })}
@@ -71,7 +85,7 @@ export default function RecordSection({ recordType, filters }) {
         >
           <RecordForm
             recordType={recordType}
-            onSave={(values) => finish(createRecord(type, values))}
+            onSave={(values) => finish(createRecord(type, values, timeout))}
             onCancel={closeForm}
           />
         </FormPanel>
@@ -91,16 +105,17 @@ export default function RecordSection({ recordType, filters }) {
                 <RecordForm
                   recordType={recordType}
                   record={record}
-                  onSave={(values) => finish(updateRecord(type, record.id, values))}
+                  onSave={(values) => finish(updateRecord(type, record.id, values, timeout))}
                   onCancel={closeForm}
                 />
               </FormPanel>
             ) : (
-              <RecordCard
+              <Item
                 recordType={recordType}
                 record={record}
                 onEdit={() => openForm(record.id)}
                 onDelete={() => finish(deleteRecord(type, record.id))}
+                onChange={change}
               />
             )}
           </li>

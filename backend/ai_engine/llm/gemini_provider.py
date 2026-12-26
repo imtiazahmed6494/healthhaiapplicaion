@@ -1,4 +1,4 @@
-"""The only module that uses Google's SDK."""
+"""The Gemini adapter. Google's SDK is used only here and in rag/gemini_embedder.py."""
 from google import genai
 from google.genai import errors, types
 
@@ -57,7 +57,7 @@ class GeminiProvider(BaseLLMProvider):
                 config=config,
             )
         except errors.APIError as error:
-            raise _translate(error) from None
+            raise translate_error(error) from None
         except Exception as error:
             # The SDK lets timeouts and connection errors of its HTTP library through unchanged.
             raise LLMUnavailable(type(error).__name__) from None
@@ -120,7 +120,7 @@ def _content(message: LLMMessage) -> types.Content:
     return types.Content(role=role, parts=[types.Part(text=message.text)])
 
 
-def _translate(error: errors.APIError) -> Exception:
+def translate_error(error: errors.APIError) -> Exception:
     """Maps an API error to ours, keeping only its code: the details can repeat the request."""
     summary = f"{error.code} {error.status}"
     # Gemini answers 400 for an invalid key and 404 for an unknown model.

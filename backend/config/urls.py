@@ -17,4 +17,5 @@ urlpatterns = [
     path("api/consents/", include("apps.consents.urls")),
     path("api/ai/", include("apps.conversations.urls")),
     path("api/admin/", include("apps.administration.urls")),
+    path("api/admin/", include("apps.knowledge.urls")),
 ]

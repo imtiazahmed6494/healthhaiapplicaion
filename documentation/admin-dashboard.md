@@ -59,4 +59,4 @@ labels go in `frontend/src/features/admin/database/labels.js`.
 - Giving someone staff access is only possible in Django admin (`http://localhost:8000/admin/`), by a superuser.
 - Users are not emailed when a request is answered or an account is approved, rejected or deactivated.
 - Administrators are not emailed about a new account. The Overview page counts those waiting.
-- Managing knowledge documents belongs to Phase 5.
+- Medical documents are described in [phase-5.md](phase-5.md).

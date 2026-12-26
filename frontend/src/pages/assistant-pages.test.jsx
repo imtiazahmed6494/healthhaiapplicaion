@@ -177,3 +177,31 @@ test('turns the permission on with the text that was shown, and off again', asyn
   expect(sent[0]).toEqual({ enabled: true, policy_version: 'v1' })
   expect(sent[1].enabled).toBe(false)
 })
+
+test('lists the cited medical sources with their link and passage', async () => {
+  const source = {
+    number: 1,
+    title: 'Synthetic page',
+    source_name: 'Synthetic source',
+    url: 'https://example.org/page',
+    page: 3,
+    section: '',
+    publication_date: null,
+    excerpt: 'Synthetic passage.',
+  }
+  open('/assistant', {
+    '/ai/chat/': replyWith({ sources: [source], tools_used: ['search_medical_knowledge'] }),
+  })
+  await send('First')
+  const sources = within(await screen.findByRole('region', { name: 'Medical sources' }))
+  expect(sources.getByRole('link', { name: 'Synthetic page' })).toHaveAttribute('href', source.url)
+  expect(sources.getByText('Synthetic source · page 3')).toBeVisible()
+  expect(sources.getByText('Synthetic passage.')).toBeInTheDocument()
+  expect(screen.queryByText(/No medical source was checked|cited none/)).not.toBeInTheDocument()
+})
+
+test('says when a search in the medical documents led to no citation', async () => {
+  open('/assistant', { '/ai/chat/': replyWith({ tools_used: ['search_medical_knowledge'] }) })
+  await send('First')
+  expect(await screen.findByText(/searched the approved medical documents/)).toBeVisible()
+})

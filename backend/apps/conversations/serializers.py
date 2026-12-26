@@ -25,7 +25,6 @@ class MessageSerializer(serializers.ModelSerializer):
     incident_saved = serializers.SerializerMethodField()
     personal_context_used = serializers.SerializerMethodField()
     personal_context = serializers.SerializerMethodField()
-    # Filled from Phase 5 (medical sources).
     sources = serializers.SerializerMethodField()
 
     class Meta:
@@ -63,8 +62,8 @@ class MessageSerializer(serializers.ModelSerializer):
     def get_personal_context(self, message: Message) -> list[dict]:
         return message.metadata.get("personal_context", [])
 
-    def get_sources(self, message: Message) -> list:
-        return []
+    def get_sources(self, message: Message) -> list[dict]:
+        return message.metadata.get("sources", [])
 
 
 class ConversationSerializer(serializers.ModelSerializer):

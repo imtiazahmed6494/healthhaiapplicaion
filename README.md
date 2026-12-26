@@ -14,11 +14,11 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 | 2 | Profile, health records, incidents, timeline | Done |
 | 3 | AI assistant, controlled tool calling, basic warning-sign check | Done, needs your own Gemini key |
 | 4 | Personal health memory, off until the user allows it | Done, without meaning-based search |
-| 5 | Medical RAG with pgvector | Not started |
+| 5 | Answers from approved medical documents, with checked sources (RAG with pgvector) | Done, you add and approve the documents |
 | 6 | Safety engine | Only the basic check from Phase 3 |
 | 7 | Doctor directory and consultation requests | Done, with sample data |
 | - | Password reset, account settings, reminders, trends | Done |
-| - | Admin dashboard | Done, without knowledge documents (Phase 5) |
+| - | Admin dashboard | Done |
 | - | Medical report upload | Done, without reading text from files |
 | - | Bangla and English interface | Done, Bangla first. The wording needs a fluent reader |
 | - | Phone app layout and home screen installation | Done, needs https to install fully |
@@ -27,7 +27,7 @@ personal health records, an AI assistant with checked sources, and a rule-based 
 The full specification is in [PROJECT_PLAN.md](PROJECT_PLAN.md). The assessment, risks and
 decisions are in [documentation/phase-1.md](documentation/phase-1.md), with later
 decisions in [phase-2.md](documentation/phase-2.md), [phase-3.md](documentation/phase-3.md),
-[phase-4.md](documentation/phase-4.md),
+[phase-4.md](documentation/phase-4.md), [phase-5.md](documentation/phase-5.md),
 [phase-7.md](documentation/phase-7.md),
 [report-upload.md](documentation/report-upload.md),
 [phone-app.md](documentation/phone-app.md),
@@ -71,10 +71,18 @@ Or, with PostgreSQL already installed, run this in `psql` as an administrator:
 ```sql
 CREATE ROLE swasthobondhu LOGIN CREATEDB PASSWORD 'swasthobondhu_dev';
 CREATE DATABASE swasthobondhu OWNER swasthobondhu;
+\c template1
+CREATE EXTENSION vector;
+\c swasthobondhu
+CREATE EXTENSION vector;
 ```
 
+This needs [pgvector](https://github.com/pgvector/pgvector#installation). In `template1`, it also reaches
+the temporary test database. On Supabase, `migrate` enables pgvector. If that is refused, turn on
+**vector** under Database > Extensions in the Supabase dashboard and run `migrate` again.
+
 `CREATEDB` lets Django create its temporary test database. Docker is the easier choice because the
-image already includes pgvector, which Phase 5 needs.
+image already includes pgvector.
 
 ### 2. Backend
 
@@ -219,6 +227,7 @@ cd frontend && npm test && npm run lint && npm run build
 | POST | `/api/admin/consultations/<id>/answer/` | Staff. `request_status`: `confirmed`, `declined` or `completed` |
 | GET, POST | `/api/admin/doctors/`, `/api/admin/specialties/` | Staff. Doctors have a `search` filter and an `account_email` |
 | GET, PATCH, DELETE | `/api/admin/doctors/<id>/`, `/api/admin/specialties/<id>/` | Staff |
+| GET, POST | `/api/admin/documents/` | Staff. Medical documents. Filters: `search`, `status`. Details: [phase-5.md](documentation/phase-5.md) |
 
 Send `Accept-Language: bn` or `en` to choose the language of messages.
 

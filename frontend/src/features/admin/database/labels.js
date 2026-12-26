@@ -17,6 +17,8 @@ export const MODEL_LABELS = {
   reminder: msg('Reminders'),
   conversation: msg('Chats'),
   message: msg('Chat messages'),
+  knowledgedocument: msg('Medical documents'),
+  knowledgechunk: msg('Document passages'),
 }
 
 const COLUMN_LABELS = {
@@ -83,6 +85,20 @@ const COLUMN_LABELS = {
   content: msg('Text'),
   metadata: msg('Technical details (JSON)'),
   feedback: msg('Feedback'),
+  source_name: msg('Source name'),
+  source_url: msg('Web address'),
+  category: msg('Topic'),
+  language: msg('Language'),
+  publication_date: msg('Date published'),
+  review_status: msg('Review'),
+  review_date: msg('Date approved'),
+  processing_status: msg('Preparation for search'),
+  processing_error: msg('Preparation problem'),
+  embedding_model: msg('Embedding model'),
+  checksum: msg('Checksum of the text'),
+  document: msg('Medical document'),
+  chunk_index: msg('Order'),
+  chunk_text: msg('Text'),
 }
 
 /** Choices that the server sends in English and that no other screen translates. */
@@ -112,6 +128,12 @@ export const CHOICE_LABELS = [
   msg('Assistant'),
   msg('Helpful'),
   msg('Not helpful'),
+  msg('Waiting for review'),
+  msg('Approved'),
+  msg('Rejected'),
+  msg('Not prepared yet'),
+  msg('Prepared'),
+  msg('Preparation failed'),
   msg('English'),
   msg('Bangla'),
 ]

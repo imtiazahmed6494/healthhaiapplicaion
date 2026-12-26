@@ -17,6 +17,7 @@ from apps.conversations.models import Conversation, Message
 from apps.doctors.models import Doctor, Specialty
 from apps.health_records.models import Allergy, MedicalHistory, Medication
 from apps.incidents.models import HealthIncident, IncidentSymptom
+from apps.knowledge.models import KnowledgeChunk, KnowledgeDocument
 from apps.profiles.models import UserProfile
 from apps.reminders.models import Reminder
 from apps.reports.models import MedicalReport
@@ -154,6 +155,37 @@ TABLES = {
             lambda message: message.content[:SHORT],
             ("conversation", "role", "content", "feedback", "created_at"),
             ("content", "conversation__title", "conversation__user__email"),
+        ),
+        # Read-only: a change has to go through the review and the preparation for search.
+        Table(
+            KnowledgeDocument,
+            lambda document: document.title,
+            ("title", "source_name", "language", "review_status", "processing_status"),
+            ("title", "source_name", "category"),
+            read_only=(
+                "title",
+                "source_name",
+                "source_url",
+                "category",
+                "language",
+                "publication_date",
+                "review_status",
+                "review_date",
+                "processing_status",
+                "processing_error",
+                "embedding_model",
+                "checksum",
+            ),
+            can_add=False,
+        ),
+        Table(
+            KnowledgeChunk,
+            lambda chunk: f"{chunk.document.title}, {chunk.chunk_index + 1}",
+            ("document", "chunk_index", "chunk_text"),
+            ("document__title", "chunk_text"),
+            hidden=("embedding",),
+            read_only=("document", "chunk_index", "chunk_text", "metadata"),
+            can_add=False,
         ),
     )
 }

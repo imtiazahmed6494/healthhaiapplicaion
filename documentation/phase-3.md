@@ -52,6 +52,6 @@ under 18. This is a student demonstration: **use invented details only**. The me
   proven safe.
 - The Bangla patterns and texts need a check by fluent speakers and a clinician.
 - The output check recognises common wordings, not every unsafe answer.
-- Answers have no medical sources until Phase 5, and the interface says so on every answer.
+- Answers have medical sources only when an approved document fits. See [phase-5.md](phase-5.md).
 - The adapter is tested with the real SDK and a stand-in for Google's server. Real answers need a key and
   have not been tested.

@@ -6,6 +6,7 @@ from django.utils import timezone
 from ai_engine import orchestrator, prompts
 from ai_engine.llm.base import LLMMessage, Role
 from ai_engine.llm.factory import get_providers
+from ai_engine.rag.citations import strip_numbers
 from ai_engine.safety.engine import SafetyResult, Urgency
 from ai_engine.tools.catalogue import registry_for
 from apps.accounts.models import User
@@ -68,6 +69,7 @@ def ask_assistant(
             "incident_proposal": result.incident_proposal,
             "personal_context_used": result.read_personal_records,
             "personal_context": result.personal_context,
+            "sources": result.sources,
             "withheld": result.withheld,
             "provider": result.provider,
             "model": result.model,
@@ -78,11 +80,16 @@ def ask_assistant(
 
 
 def _history(conversation: Conversation, personal_memory: bool) -> list[LLMMessage]:
-    """The latest messages. Answers that used health records need the permission too."""
+    """The latest messages. Answers that used health records need the permission too.
+
+    Citation numbers are left out, because their sources are not sent again.
+    """
 
     def content(message: Message) -> str:
         hidden = message.metadata.get("personal_context_used") and not personal_memory
-        return prompts.LEFT_OUT if hidden else message.content
+        if hidden:
+            return prompts.LEFT_OUT
+        return strip_numbers(message.content) if message.metadata.get("sources") else message.content
 
     latest = conversation.messages.order_by("-created_at", "-id")[:HISTORY_MESSAGES]
     return [LLMMessage(Role(message.role), content(message)) for message in reversed(latest)]
