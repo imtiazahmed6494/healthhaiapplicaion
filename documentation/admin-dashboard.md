@@ -9,12 +9,13 @@ lists what an administrator does.
 | Requests | Confirm, decline or complete consultation requests |
 | Doctors, Specialties | Add, edit, delete and search directory entries |
 | Users | Search accounts, deactivate and reactivate them |
+| Database | View, add, edit, search and delete the rows of every table. Superusers only |
 
 ## Decisions
 
 | Decision | Reason |
 | --- | --- |
-| No page or endpoint reads or counts health records, profiles, reports or reminders | The plan gives administrators no access to personal health data. |
+| Only the Database section reads health records and chats | See below. |
 | Request messages are shown | The sender agreed to exactly that before sending. |
 | The server checks `is_staff` on every request | Hiding a menu link protects nothing. |
 | Accounts can be deactivated but not deleted | It can be undone. Only the owner can delete an account and its records. |
@@ -23,6 +24,29 @@ lists what an administrator does.
 | Answers follow a fixed order, and a cancelled request cannot be answered | An answer never overwrites the user's cancellation. |
 | Changes are kept in Django's admin log, without naming the account or request | Administrators can be held accountable without spreading personal details. |
 | The address is not `/admin` | Django admin uses that path. |
+
+## Database section
+
+It replaces the Supabase table editor for everyday changes.
+
+**This departs from the project plan**, which gives administrators no unrestricted access to personal
+health records. The project owner decided on 2026-12-26 to include health records and chats. The
+register page, the health records page and the chat history now tell users so.
+
+| Decision | Reason |
+| --- | --- |
+| Only superusers can open it | It can change anything, including who is an administrator. |
+| Changes go through Django, not raw SQL | The app's own checks, file clean-up and password hashing still apply. |
+| Tables themselves cannot be created or changed | Only Django migrations may do that. Otherwise the code and the database disagree. |
+| Sign-in tokens, sessions, migrations and the admin log are not listed | Editing them would break sign-in or updates, or hide what administrators did. |
+| Passwords are never shown, only replaced | The database holds only hashes. |
+| Deleting first lists what else disappears | Deleting an account also deletes its records and chats. |
+| Superusers cannot remove their own access | Prevents lockouts. |
+| Report files cannot be opened or replaced here, only their details edited | Files stay with their owner. |
+| Every change is logged, without the content | Viewing is not logged. |
+
+A new model appears here after it is added to `TABLES` in `backend/apps/administration/tables.py`. Its
+labels go in `frontend/src/features/admin/database/labels.js`.
 
 ## Limits
 

@@ -1,5 +1,6 @@
 import { formatDateTime } from '../../utils/dates.js'
 import { msg, t } from '../../i18n/index.js'
+import { MODEL_LABELS } from './database/labels.js'
 import { directoryText } from '../../i18n/directory.js'
 
 const TYPES = {
@@ -16,7 +17,7 @@ const ACTIONS = {
 }
 
 function describe({ action, type, name, detail }) {
-  const target = [t(TYPES[type] ?? msg('an entry')), directoryText(name)].filter(Boolean).join(' ')
+  const target = [t(TYPES[type] ?? MODEL_LABELS[type] ?? msg('an entry')), directoryText(name)].filter(Boolean).join(' ')
   // The server stores details in English. Most are request or account statuses.
   return `${t(ACTIONS[action], { target })}${detail ? `: ${t(detail)}` : ''}`
 }

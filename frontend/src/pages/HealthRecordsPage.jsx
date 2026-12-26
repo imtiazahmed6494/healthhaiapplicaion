@@ -17,7 +17,9 @@ export default function HealthRecordsPage() {
   }))
   return (
     <>
-      <PageHeader title={t('Health records')} />
+      <PageHeader title={t('Health records')}>
+        {t('The administrators of this app can see and change the health records and chats you save.')}
+      </PageHeader>
       <TabNav label={t('Record types')} tabs={tabs} />
       <RecordSection key={recordType.type} recordType={recordType} />
     </>

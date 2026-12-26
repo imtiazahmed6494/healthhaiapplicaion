@@ -8,7 +8,7 @@
 | Someone else's record returns 404, not 403 | The answer does not reveal that the record exists. |
 | `source_type` and `verification_status` are read-only in the API | Users cannot mark their own entries as clinician-verified. |
 | Editing a record resets it to user-reported and unverified | A clinician's check does not cover later changes. |
-| Health records are not registered in Django admin | Administrators do not need to browse private health data. |
+| Health records are not registered in Django admin | Administrators do not need to browse private health data. Changed later: see the [Database section](admin-dashboard.md#database-section). |
 | Symptoms are saved together with their incident | An incident cannot be half-saved. |
 | Dates may be one day ahead of UTC | Otherwise "today" would be rejected in Bangladesh between midnight and 6 AM. |
 | The timeline is computed from the records, not stored | It cannot become out of date. |

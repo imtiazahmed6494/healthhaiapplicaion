@@ -1,7 +1,7 @@
 """The admin dashboard's API. Every view here is for staff accounts only.
 
-Nothing here reads profiles, health records, reports or reminders. Keep it that way:
-the project's privacy rules give administrators no access to health data.
+Nothing in this module reads profiles, health records, reports, reminders or chats. Only the
+Database section does, in database.py, and only for superusers.
 """
 from django.contrib.admin.models import ADDITION, CHANGE, DELETION
 from django.db import transaction
