@@ -5,37 +5,46 @@ import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
 import { t } from '../../i18n/index.js'
 import { SERVER_CAN_SLEEP } from '../../services/server.js'
+import SlowServerNote from './SlowServerNote.jsx'
 import { homeAfterLogin, readRole } from './login-roles.js'
+
+/** Shown while a page's code or the session is loading. */
+export function PageLoading({ children }) {
+  return (
+    <main className="grid min-h-dvh place-items-center p-6 text-center">
+      <div className="grid justify-items-center gap-4">
+        <Brand />
+        <p role="status" className="text-muted">
+          {t('Loading…')}
+        </p>
+        {children}
+      </div>
+    </main>
+  )
+}
 
 function SessionPending() {
   const { status, retry } = useAuth()
+  if (status === 'loading') {
+    return (
+      <PageLoading>
+        <SlowServerNote />
+      </PageLoading>
+    )
+  }
   return (
     <main className="grid min-h-dvh place-items-center p-6 text-center">
-      {status === 'loading' ? (
-        <div className="grid justify-items-center gap-4">
-          <Brand />
-          <p role="status" className="text-muted">
-            {t('Loading…')}
-          </p>
-          {SERVER_CAN_SLEEP && (
-            <p className="max-w-xs text-sm text-muted">
-              {t('If nobody has used the site for a while, this can take about a minute.')}
-            </p>
-          )}
-        </div>
-      ) : (
-        <div role="alert" className="card max-w-sm space-y-4">
-          <h1 className="text-xl font-semibold">{t('We could not reach the server')}</h1>
-          <p className="text-muted">
-            {SERVER_CAN_SLEEP
-              ? t('We could not reach the server. Try again in a moment.')
-              : t('Check that the backend is running, then try again.')}
-          </p>
-          <Button icon={RotateCw} onClick={retry}>
-            {t('Try again')}
-          </Button>
-        </div>
-      )}
+      <div role="alert" className="card max-w-sm space-y-4">
+        <h1 className="text-xl font-semibold">{t('We could not reach the server')}</h1>
+        <p className="text-muted">
+          {SERVER_CAN_SLEEP
+            ? t('We could not reach the server. Try again in a moment.')
+            : t('Check that the backend is running, then try again.')}
+        </p>
+        <Button icon={RotateCw} onClick={retry}>
+          {t('Try again')}
+        </Button>
+      </div>
     </main>
   )
 }

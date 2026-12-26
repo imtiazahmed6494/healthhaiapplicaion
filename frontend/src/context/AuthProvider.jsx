@@ -3,14 +3,19 @@ import {
   clearSession,
   refreshSession,
   setSessionExpiredHandler,
+  wakeServer,
 } from '../services/api-client.js'
 import * as authService from '../services/auth-service.js'
+import { refreshTokenBody } from '../services/refresh-token.js'
 import { SERVER_CAN_SLEEP } from '../services/server.js'
 import { AuthContext } from './auth-context.js'
 
 const SIGNED_OUT = { status: 'signed-out', user: null }
 const WAKE_LIMIT_MS = 120_000
 const WAKE_RETRY_MS = 3_000
+
+/** On the public site the token is in this tab, so without one there is nothing to ask the server. */
+const mayHaveSession = () => !SERVER_CAN_SLEEP || refreshTokenBody() !== undefined
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -30,7 +35,9 @@ async function restoreSession() {
 
 /** status: 'loading' | 'signed-in' | 'signed-out' | 'unreachable' */
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState({ status: 'loading', user: null })
+  const [session, setSession] = useState(() =>
+    mayHaveSession() ? { status: 'loading', user: null } : SIGNED_OUT,
+  )
 
   const restore = useCallback(
     () =>
@@ -47,7 +54,8 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     setSessionExpiredHandler(() => setSession(SIGNED_OUT))
-    restore()
+    if (mayHaveSession()) restore()
+    else wakeServer()
   }, [restore])
 
   const value = useMemo(

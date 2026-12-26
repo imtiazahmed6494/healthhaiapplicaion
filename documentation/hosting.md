@@ -72,6 +72,9 @@ too. Files uploaded before that stay on the computer, and the public site says t
 | Online, the refresh token is in the response and kept in `sessionStorage`, not in a cookie | The two parts are on different sites, and Safari, so every iPhone, blocks such cookies. |
 | It lasts one day and one browser tab | A script that got into the page could read it, unlike the cookie. A content security policy also allows only the app's own scripts. Local development still uses the cookie. |
 | Only the origins in `FRONTEND_ORIGINS` may read the API's answers | Other websites cannot use a visitor's session. All GitHub Pages sites of one account share one origin, so do not publish untrusted code there. |
+| Without a token in the tab, the login page opens at once and only wakes the backend | Nobody waits for a sleeping server just to see the form. |
+| Pages that need an account are one separate file (`frontend/src/signed-in-pages.js`), fetched in the background | The login page loads less. New pages must be added there and in `App.jsx`. |
+| The build copies `index.html` for every main page | GitHub Pages then answers `/login` with status 200. Deeper addresses, such as `/doctors/5`, still work but get a 404 status. |
 | Request limits use Cloudflare's `CF-Connecting-IP` header | Visitors can fake `X-Forwarded-For`. |
 | Django admin is off online | It has no limit on login attempts. Use it locally, with the same database. |
 | `prepare_hosting` closes Supabase's Data API for every table at each deployment, and stops the deployment if it cannot | That API would bypass the app's own access checks. |

@@ -53,6 +53,11 @@ export function refreshSession() {
   return pendingRefresh
 }
 
+/** Starts a sleeping public server early, so it is awake when someone logs in. */
+export function wakeServer() {
+  publicClient.get('/status/').catch(() => {}) // logging in reports a server problem
+}
+
 /** The server writes its messages in this language. */
 function askForLanguage(config) {
   config.headers['Accept-Language'] = getLanguage()
