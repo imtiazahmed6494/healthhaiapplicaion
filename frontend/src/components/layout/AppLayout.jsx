@@ -8,7 +8,7 @@ import SafetyNotice from '../common/SafetyNotice.jsx'
 import Brand from './Brand.jsx'
 import MobileTabBar from './MobileTabBar.jsx'
 import MobileTopBar from './MobileTopBar.jsx'
-import { ADMIN_PAGE, PAGES, findScreen } from './screens.js'
+import { PAGES, findScreen, workPages } from './screens.js'
 import { t } from '../../i18n/index.js'
 import LanguageSwitch from '../common/LanguageSwitch.jsx'
 
@@ -51,7 +51,7 @@ export default function AppLayout() {
           </Link>
           <div className="flex flex-1 flex-col gap-4">
             <nav aria-label={t('Main')} className="grid gap-1">
-              {(user.is_staff ? [...PAGES, ADMIN_PAGE] : PAGES).map(([path, label, Icon]) => (
+              {[...PAGES, ...workPages(user)].map(([path, label, Icon]) => (
                 <NavLink key={path} to={path} className={navClass}>
                   <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
                   {t(label)}

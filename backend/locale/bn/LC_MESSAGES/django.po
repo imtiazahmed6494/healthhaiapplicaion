@@ -37,6 +37,22 @@ msgstr "এই ইমেইলে আগে থেকেই একটি অ্�
 msgid "Email or password is incorrect."
 msgstr "ইমেইল বা পাসওয়ার্ড সঠিক নয়।"
 
+msgid "This is not an administrator account. Choose User to log in."
+msgstr "এটি অ্যাডমিন অ্যাকাউন্ট নয়। লগ ইন করতে “ব্যবহারকারী” বেছে নিন।"
+
+msgid ""
+"This account is not connected to a doctor yet. Ask an administrator to "
+"connect it, or choose User to log in."
+msgstr ""
+"এই অ্যাকাউন্ট এখনও কোনো ডাক্তারের সঙ্গে যুক্ত নয়। অ্যাডমিনকে যুক্ত করতে বলুন, অথবা "
+"“ব্যবহারকারী” বেছে নিয়ে লগ ইন করুন।"
+
+msgid "No active account uses this email. The doctor must register first."
+msgstr "এই ইমেইলে কোনো সক্রিয় অ্যাকাউন্ট নেই। ডাক্তারকে আগে অ্যাকাউন্ট খুলতে হবে।"
+
+msgid "This account is already connected to another doctor."
+msgstr "এই অ্যাকাউন্ট আগে থেকেই অন্য একজন ডাক্তারের সঙ্গে যুক্ত।"
+
 msgid "This password is incorrect."
 msgstr "পাসওয়ার্ডটি সঠিক নয়।"
 
@@ -85,12 +101,12 @@ msgid "The end date is before the start date."
 msgstr "শেষের তারিখ শুরুর তারিখের আগে।"
 
 msgid ""
-"The administrators of this app may read this request, including my email "
-"address and message, to arrange the consultation. My health records are not "
-"part of it."
+"This doctor and the administrators of this app may read this request, "
+"including my email address and message, to arrange the consultation. My "
+"health records are not part of it."
 msgstr ""
-"পরামর্শের ব্যবস্থা করতে এই অ্যাপের অ্যাডমিনরা আমার ইমেইল ঠিকানা ও বার্তাসহ এই "
-"অনুরোধটি পড়তে পারবেন। আমার স্বাস্থ্য রেকর্ড এই অনুরোধের অংশ নয়।"
+"পরামর্শের ব্যবস্থা করতে এই ডাক্তার ও এই অ্যাপের অ্যাডমিনরা আমার ইমেইল ঠিকানা ও "
+"বার্তাসহ এই অনুরোধ পড়তে পারবেন। আমার স্বাস্থ্য রেকর্ড এর অংশ নয়।"
 
 msgid "You need to agree before sending a request."
 msgstr "অনুরোধ পাঠানোর আগে সম্মতি দিতে হবে।"

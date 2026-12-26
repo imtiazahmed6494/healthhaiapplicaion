@@ -80,6 +80,7 @@ TABLES = {
             lambda doctor: doctor.name,
             ("name", "specialty", "facility", "city", "verification_status"),
             ("name", "facility", "city", "specialty__name"),
+            hidden=("account",),  # connected by email in the Doctors section
         ),
         Table(
             Consultation,

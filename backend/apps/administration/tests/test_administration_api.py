@@ -160,6 +160,25 @@ class AdministrationTests(APITestCase):
         flags = list(LogEntry.objects.values_list("action_flag", "object_repr"))
         self.assertEqual(flags, [(3, "Test Beta"), (2, "Test Beta"), (1, "Test Beta")])
 
+    def test_connect_a_doctor_to_an_account(self) -> None:
+        entry = {"specialty": self.doctor.specialty, "facility": "Sample", "city": "Dhaka"}
+        other = Doctor.objects.create(name="Other", **entry)
+        self.client.force_authenticate(self.admin)
+
+        def connect(doctor: Doctor, email: str | None):
+            url = reverse("admin-doctors-detail", args=[doctor.pk])
+            return self.client.patch(url, {"account_email": email}, format="json")
+
+        response = connect(self.doctor, self.user.email.upper())
+        self.assertEqual(response.data["account_email"], self.user.email)
+        self.assertEqual(connect(self.doctor, self.user.email).status_code, 200)
+        self.assertIn("already connected", connect(other, self.user.email).data["account_email"][0])
+        self.assertIn("register first", connect(other, "no@example.com").data["account_email"][0])
+        self.assertIsNone(connect(self.doctor, "").data["account_email"])
+        # The public directory does not reveal it.
+        url = reverse("doctor-detail", args=[self.doctor.pk])
+        self.assertNotIn("account_email", self.client.get(url).data)
+
     def test_entries_in_use_cannot_be_deleted(self) -> None:
         self.request_with()
         for name, pk in (("doctors", self.doctor.pk), ("specialties", self.specialty.pk)):

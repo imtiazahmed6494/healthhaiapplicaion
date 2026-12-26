@@ -33,6 +33,7 @@ export const doctorType = (specialties) => ({
     [doctor.specialty_name, doctor.facility, doctor.city].map(directoryText).join(', '),
     doctor.address,
     doctor.contact_information,
+    doctor.account_email && t('Doctor login: {email}', { email: doctor.account_email }),
     t(STATUSES.find(([value]) => value === doctor.verification_status)[1]),
   ],
   fields: [
@@ -52,5 +53,11 @@ export const doctorType = (specialties) => ({
     { name: 'address', label: msg('Address'), maxLength: 300 },
     { name: 'contact_information', label: msg('Contact'), maxLength: 300 },
     { name: 'verification_status', label: msg('Status'), as: 'select', options: STATUSES },
+    {
+      name: 'account_email',
+      label: msg('Email of the doctor’s account'),
+      type: 'email',
+      hint: msg('Optional. The doctor registers first. This account can then read and answer this doctor’s requests, so check that it is really theirs.'),
+    },
   ],
 })

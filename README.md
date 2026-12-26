@@ -173,7 +173,7 @@ cd frontend && npm test && npm run lint && npm run build
 | --- | --- | --- |
 | GET | `/api/status/` | Public |
 | POST | `/api/auth/register/` | Public, 10 requests a minute per IP, shared with login |
-| POST | `/api/auth/login/` | Public, same limit |
+| POST | `/api/auth/login/` | Public, same limit. Optional `role`: `user`, `doctor` or `admin` |
 | POST | `/api/auth/refresh/` | Refresh cookie |
 | POST | `/api/auth/logout/` | Refresh cookie |
 | GET | `/api/auth/me/` | Access token |
@@ -197,6 +197,8 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/consultations/<id>/` | Own request |
 | POST | `/api/consultations/<id>/cancel/` | Own request, while open |
 | GET | `/api/consultations/consent/` | Signed in |
+| GET | `/api/doctor/consultations/` | Connected doctor. Requests sent to them. Filter: `status` |
+| POST | `/api/doctor/consultations/<id>/answer/` | Connected doctor. Same answers as for staff |
 | GET | `/api/doctors/` | Signed in. Filters: `search`, `search_en`, `specialty` (slug), `city` |
 | GET | `/api/doctors/<id>/` | Signed in |
 | GET | `/api/doctors/cities/`, `/api/specialties/` | Signed in, not paginated |
@@ -213,7 +215,7 @@ cd frontend && npm test && npm run lint && npm run build
 | PATCH | `/api/admin/users/<id>/` | Staff. `is_active` of an ordinary account |
 | GET | `/api/admin/consultations/` | Staff. Filter: `status` |
 | POST | `/api/admin/consultations/<id>/answer/` | Staff. `request_status`: `confirmed`, `declined` or `completed` |
-| GET, POST | `/api/admin/doctors/`, `/api/admin/specialties/` | Staff. Doctors have a `search` filter |
+| GET, POST | `/api/admin/doctors/`, `/api/admin/specialties/` | Staff. Doctors have a `search` filter and an `account_email` |
 | GET, PATCH, DELETE | `/api/admin/doctors/<id>/`, `/api/admin/specialties/<id>/` | Staff |
 
 Send `Accept-Language: bn` or `en` to choose the language of messages.

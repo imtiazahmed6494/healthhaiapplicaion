@@ -114,6 +114,7 @@ test('adds a doctor and searches the directory', async () => {
   await screen.findByText('No doctors found.')
   expect(sent('/admin/doctors/', 'POST')[0].body).toEqual({
     name: 'Test Alpha',
+    account_email: '',
     specialty: 'cardiology',
     facility: 'North Hospital',
     city: 'Dhaka',

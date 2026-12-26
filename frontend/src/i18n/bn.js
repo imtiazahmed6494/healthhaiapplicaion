@@ -92,6 +92,15 @@ export default {
 
   // Signing in
   'Log in': 'লগ ইন করুন',
+  'Log in as': 'কী হিসেবে লগ ইন করবেন',
+  'For your own health records.': 'নিজের স্বাস্থ্য রেকর্ডের জন্য।',
+  'For doctors who answer consultation requests.':
+    'যে ডাক্তাররা পরামর্শের অনুরোধের উত্তর দেন, তাঁদের জন্য।',
+  'For the people who run this app.': 'যাঁরা এই অ্যাপ পরিচালনা করেন, তাঁদের জন্য।',
+  'New doctor? [Create an account], then ask an administrator to connect it to your name in the doctor directory.':
+    'নতুন ডাক্তার? [অ্যাকাউন্ট খুলুন], তারপর অ্যাডমিনকে বলুন ডাক্তারের তালিকায় আপনার নামের সঙ্গে সেটি যুক্ত করতে।',
+  'Administrator accounts cannot be created here. Ask the person who runs this app.':
+    'এখানে অ্যাডমিন অ্যাকাউন্ট খোলা যায় না। অ্যাপটি যিনি চালান তাঁকে বলুন।',
   'Logging in…': 'লগ ইন হচ্ছে…',
   'Log out': 'লগ আউট',
   'You are still signed in because the server could not be reached. Try logging out again.':
@@ -352,7 +361,17 @@ export default {
     'এই চ্যাট মুছে ফেলবেন? মুছে ফেললে আর ফিরিয়ে আনা যাবে না।',
   'Delete chat': 'চ্যাট মুছুন',
 
+  // Doctor dashboard
+  'Patient requests': 'রোগীর অনুরোধ',
+  'Doctor dashboard': 'ডাক্তারের ড্যাশবোর্ড',
+  'Consultation requests sent to {name}. Health records are not shown here.':
+    '{name}-এর কাছে পাঠানো পরামর্শের অনুরোধ। এখানে স্বাস্থ্য রেকর্ড দেখানো হয় না।',
+
   // Admin dashboard
+  'Email of the doctor’s account': 'ডাক্তারের অ্যাকাউন্টের ইমেইল',
+  'Optional. The doctor registers first. This account can then read and answer this doctor’s requests, so check that it is really theirs.':
+    'ঐচ্ছিক। ডাক্তার আগে অ্যাকাউন্ট খুলবেন। এরপর এই অ্যাকাউন্ট থেকে এই ডাক্তারের অনুরোধ পড়া ও উত্তর দেওয়া যাবে, তাই অ্যাকাউন্টটি সত্যিই তাঁর কি না যাচাই করুন।',
+  'Doctor login: {email}': 'ডাক্তারের লগ ইন: {email}',
   'Users’ health records and chats appear only in the Database section. Open them only when needed.':
     'ব্যবহারকারীদের স্বাস্থ্য রেকর্ড ও চ্যাট শুধু ডেটাবেজ অংশে দেখা যায়। প্রয়োজন হলেই খুলুন।',
   'Admin pages': 'অ্যাডমিন পেজ',

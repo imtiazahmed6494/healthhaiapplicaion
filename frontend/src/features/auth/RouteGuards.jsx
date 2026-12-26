@@ -4,6 +4,7 @@ import Brand from '../../components/layout/Brand.jsx'
 import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
 import { t } from '../../i18n/index.js'
+import { homeAfterLogin, readRole } from './login-roles.js'
 
 function SessionPending() {
   const { status, retry } = useAuth()
@@ -44,19 +45,25 @@ export function StaffRoute() {
   return user.is_staff ? <Outlet /> : <Navigate to="/dashboard" replace />
 }
 
+/** For pages inside ProtectedRoute that only doctors use. */
+export function DoctorRoute() {
+  const { user } = useAuth()
+  return user.doctor_name ? <Outlet /> : <Navigate to="/dashboard" replace />
+}
+
 /** For pages inside StaffRoute that show the whole database. */
 export function SuperuserRoute() {
   const { user } = useAuth()
   return user.is_superuser ? <Outlet /> : <Navigate to="/admin-dashboard" replace />
 }
 
-/** Sends signed-in users to the page they first asked for. */
+/** Sends signed-in users to the page they first asked for, or to the home of the role they chose. */
 export function GuestRoute() {
   const { status } = useAuth()
   const location = useLocation()
   if (status === 'signed-out') return <Outlet />
   if (status === 'signed-in') {
-    return <Navigate to={location.state?.from ?? '/dashboard'} replace />
+    return <Navigate to={homeAfterLogin(readRole(location), location.state?.from)} replace />
   }
   return <SessionPending />
 }

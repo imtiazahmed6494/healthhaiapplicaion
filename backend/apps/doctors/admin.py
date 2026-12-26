@@ -15,4 +15,5 @@ class DoctorAdmin(admin.ModelAdmin):
     list_display = ["name", "specialty", "facility", "city", "verification_status"]
     list_filter = ["verification_status", "specialty", "city"]
     list_select_related = ["specialty"]
+    raw_id_fields = ["account"]
     search_fields = ["name", "facility", "city"]

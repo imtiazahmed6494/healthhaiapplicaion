@@ -1,7 +1,7 @@
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, models, transaction
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
@@ -13,9 +13,12 @@ EMAIL_TAKEN = _("An account with this email already exists.")
 
 
 class UserSerializer(serializers.ModelSerializer):
+    # Only for accounts that an administrator connected to a doctor in the directory.
+    doctor_name = serializers.CharField(source="doctor.name", default=None, read_only=True)
+
     class Meta:
         model = User
-        fields = ["id", "email", "date_joined", "is_staff", "is_superuser"]
+        fields = ["id", "email", "date_joined", "is_staff", "is_superuser", "doctor_name"]
         read_only_fields = fields
 
 
@@ -48,10 +51,19 @@ class RegisterSerializer(serializers.Serializer):
 
 
 class LoginSerializer(serializers.Serializer):
+    class Role(models.TextChoices):
+        """The kind of account chosen on the login page."""
+
+        USER = "user"
+        DOCTOR = "doctor"
+        ADMIN = "admin"
+
     email = serializers.EmailField(max_length=254)
     password = serializers.CharField(
         write_only=True, max_length=128, trim_whitespace=False
     )
+    # Only refuses a wrong choice. The rights of an account never depend on it.
+    role = serializers.ChoiceField(choices=Role.choices, default=Role.USER)
 
     def validate(self, attrs: dict) -> dict:
         user = authenticate(
@@ -62,6 +74,20 @@ class LoginSerializer(serializers.Serializer):
         if user is None:
             # Same answer for an unknown email, a wrong password and a disabled account.
             raise AuthenticationFailed(_("Email or password is incorrect."))
+        if attrs["role"] == self.Role.ADMIN and not user.is_staff:
+            # Shown only after a correct password, so it tells strangers nothing.
+            raise serializers.ValidationError(
+                {"detail": _("This is not an administrator account. Choose User to log in.")}
+            )
+        if attrs["role"] == self.Role.DOCTOR and not hasattr(user, "doctor"):
+            raise serializers.ValidationError(
+                {
+                    "detail": _(
+                        "This account is not connected to a doctor yet. Ask an administrator to "
+                        "connect it, or choose User to log in."
+                    )
+                }
+            )
         attrs["user"] = user
         return attrs
 
