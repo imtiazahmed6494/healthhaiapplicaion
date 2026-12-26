@@ -7,7 +7,7 @@ from .models import User
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     ordering = ["email"]
-    list_display = ["email", "is_active", "is_staff", "date_joined"]
+    list_display = ["email", "is_active", "awaiting_approval", "is_staff", "date_joined"]
     search_fields = ["email"]
     readonly_fields = ["last_login", "date_joined"]
     fieldsets = [

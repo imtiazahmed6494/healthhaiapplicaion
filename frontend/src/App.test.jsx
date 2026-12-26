@@ -88,6 +88,17 @@ test('checks that passwords match before registering, then shows server errors',
   expect(await screen.findByText('An account with this email already exists.')).toBeVisible()
 })
 
+test('tells a new user to wait for approval instead of signing in', async () => {
+  open('/register', { ...signedOut, '/auth/register/': () => [201, { email: user.email }] })
+  await userEvent.type(await screen.findByLabelText('Email'), user.email)
+  await userEvent.type(screen.getByLabelText('Password'), 'a-password')
+  await userEvent.type(screen.getByLabelText('Confirm password'), 'a-password')
+  await userEvent.click(screen.getByRole('button', { name: 'Create account' }))
+  expect(await screen.findByRole('heading', { name: 'Waiting for approval' })).toBeVisible()
+  await userEvent.click(screen.getByRole('link', { name: 'Back to log in' }))
+  expect(await screen.findByRole('heading', { name: 'Log in' })).toBeVisible()
+})
+
 test('offers a retry when the server is down at startup', async () => {
   let up = false
   open('/dashboard', { '/auth/refresh/': () => (up ? [200, session] : null) })

@@ -18,8 +18,9 @@ export const listRequests = (status, page = 1) =>
 export const answerRequest = (id, status) =>
   getData(apiClient.post(`/admin/consultations/${id}/answer/`, { request_status: status }))
 
-/** `filters` may hold search and status ("active" or "inactive"). */
+/** `filters` may hold search and status ("waiting", "active" or "inactive"). */
 export const listUsers = (filters, page = 1) =>
   getData(apiClient.get('/admin/users/', { params: { ...filters, page } }))
+/** Also answers a new account that waits for approval. */
 export const setUserActive = (id, isActive) =>
   getData(apiClient.patch(`/admin/users/${id}/`, { is_active: isActive }))

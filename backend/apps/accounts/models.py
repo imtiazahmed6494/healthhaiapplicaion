@@ -20,6 +20,10 @@ class UserManager(BaseUserManager):
         extra.setdefault("is_superuser", False)
         return self._create(email, password, **extra)
 
+    def register(self, email: str, password: str) -> "User":
+        """An account that cannot be used until an administrator approves it."""
+        return self.create_user(email, password, is_active=False, awaiting_approval=True)
+
     def create_superuser(self, email: str, password: str | None = None, **extra) -> "User":
         extra["is_staff"] = True
         extra["is_superuser"] = True
@@ -37,6 +41,9 @@ class User(AbstractUser):
     first_name = None
     last_name = None
     email = models.EmailField(unique=True)
+    # True from registration until an administrator decides. Such an account is also inactive,
+    # and that is what blocks it everywhere. This only tells it apart from a deactivated one.
+    awaiting_approval = models.BooleanField(default=False)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
@@ -46,6 +53,9 @@ class User(AbstractUser):
     def save(self, *args, **kwargs) -> None:
         # Stored in lower case so that uniqueness ignores letter case.
         self.email = self.email.strip().lower()
+        if self.is_active:
+            # Activating an account anywhere, such as in the Database section, approves it.
+            self.awaiting_approval = False
         super().save(*args, **kwargs)
 
     def get_full_name(self) -> str:

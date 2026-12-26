@@ -108,7 +108,7 @@ Then create the tables and start the API:
 ```bash
 python manage.py migrate
 python manage.py load_sample_doctors   # invented doctors for demos
-python manage.py createsuperuser       # optional, an administrator account
+python manage.py createsuperuser       # an administrator account, needed to approve new users
 python manage.py runserver
 ```
 
@@ -172,7 +172,7 @@ cd frontend && npm test && npm run lint && npm run build
 | Method | Path | Access |
 | --- | --- | --- |
 | GET | `/api/status/` | Public |
-| POST | `/api/auth/register/` | Public, 10 requests a minute per IP, shared with login |
+| POST | `/api/auth/register/` | Public, 10 requests a minute per IP, shared with login. The account waits for approval |
 | POST | `/api/auth/login/` | Public, same limit. Optional `role`: `user`, `doctor` or `admin` |
 | POST | `/api/auth/refresh/` | Refresh cookie |
 | POST | `/api/auth/logout/` | Refresh cookie |
@@ -211,8 +211,8 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/admin/database/` | Superuser. Every table with its size and fields |
 | GET, POST | `/api/admin/database/<table>/` | Superuser. Filter: `search` |
 | GET, PATCH, DELETE | `/api/admin/database/<table>/<id>/` | Superuser |
-| GET | `/api/admin/users/` | Staff. Filters: `search`, `status` (`active` or `inactive`) |
-| PATCH | `/api/admin/users/<id>/` | Staff. `is_active` of an ordinary account |
+| GET | `/api/admin/users/` | Staff. Filters: `search`, `status` (`waiting`, `active` or `inactive`) |
+| PATCH | `/api/admin/users/<id>/` | Staff. `is_active` of an ordinary account. Also approves or rejects a new one |
 | GET | `/api/admin/consultations/` | Staff. Filter: `status` |
 | POST | `/api/admin/consultations/<id>/answer/` | Staff. `request_status`: `confirmed`, `declined` or `completed` |
 | GET, POST | `/api/admin/doctors/`, `/api/admin/specialties/` | Staff. Doctors have a `search` filter and an `account_email` |

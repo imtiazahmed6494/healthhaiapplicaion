@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { UsersRound } from '../../components/common/icons.js'
 import EmptyState from '../../components/common/EmptyState.jsx'
 import PagedListStatus from '../../components/common/PagedListStatus.jsx'
@@ -12,6 +13,7 @@ import { msg, t } from '../../i18n/index.js'
 
 const STATES = [
   ['', msg('All accounts')],
+  ['waiting', msg('Waiting for approval')],
   ['active', msg('Active')],
   ['inactive', msg('Deactivated')],
 ]
@@ -44,7 +46,10 @@ function Users({ filters }) {
 }
 
 export default function AdminUsersPage() {
-  const [filters, setFilters] = useState({})
+  // The overview links here with ?status=waiting.
+  const [params] = useSearchParams()
+  const status = params.get('status') ?? ''
+  const [filters, setFilters] = useState(status ? { status } : {})
   return (
     <>
       <SearchBar label={t('Email')} onSearch={setFilters}>
@@ -52,6 +57,7 @@ export default function AdminUsersPage() {
           label={t('Accounts')}
           name="status"
           as="select"
+          defaultValue={status}
           options={STATES.map(([value, label]) => [value, t(label)])}
         />
       </SearchBar>

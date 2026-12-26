@@ -60,12 +60,16 @@ class AdministrationTests(APITestCase):
     def test_overview(self) -> None:
         self.request_with()
         self.set_active(self.user, False)
+        User.objects.register("waiting@example.com", "x")
         data = self.client.get(reverse("admin-overview")).data
-        self.assertEqual(data["users"], {"total": 2, "inactive": 1, "new_this_week": 2})
+        self.assertEqual(
+            data["users"],
+            {"total": 3, "inactive": 1, "awaiting_approval": 1, "new_this_week": 3},
+        )
         self.assertEqual(data["doctors"], {"sample": 0, "unverified": 1, "verified": 0})
         self.assertEqual(data["consultations"]["requested"], 1)
         self.assertEqual(data["consultations"]["declined"], 0)
-        self.assertEqual([month["count"] for month in data["sign_ups"]], [0, 0, 0, 0, 0, 2])
+        self.assertEqual([month["count"] for month in data["sign_ups"]], [0, 0, 0, 0, 0, 3])
         self.assertEqual(data["activity"][0]["detail"], "Deactivated")
         # The activity list says that an account changed, never whose.
         self.assertNotIn(self.user.email, str(data))
@@ -75,7 +79,8 @@ class AdministrationTests(APITestCase):
         results = self.client.get(url, {"search": "SYNTHETIC", "status": "active"}).data["results"]
         self.assertEqual([user["email"] for user in results], [self.user.email])
         self.assertEqual(
-            set(results[0]), {"id", "email", "date_joined", "is_active", "is_staff"}
+            set(results[0]),
+            {"id", "email", "date_joined", "is_active", "awaiting_approval", "is_staff"},
         )
         self.assertEqual(self.client.get(url, {"status": "inactive"}).data["count"], 0)
         self.assertEqual(self.client.get(url, {"status": "unknown"}).status_code, 400)
@@ -91,7 +96,7 @@ class AdministrationTests(APITestCase):
         header = {"HTTP_AUTHORIZATION": f"Bearer {access}"}
         self.assertEqual(self.client.get(reverse("auth-me"), **header).status_code, 401)
         self.assertEqual(self.client.post(reverse("auth-refresh")).status_code, 401)
-        self.assertEqual(self.client.post(reverse("auth-login"), login).status_code, 401)
+        self.assertEqual(self.client.post(reverse("auth-login"), login).status_code, 400)
 
         self.client.force_authenticate(self.admin)
         self.assertEqual(self.set_active(self.user, True).status_code, 200)
@@ -99,6 +104,35 @@ class AdministrationTests(APITestCase):
         # The old session stays ended. Only a new sign-in works.
         self.assertEqual(self.client.post(reverse("auth-refresh")).status_code, 401)
         self.assertEqual(self.client.post(reverse("auth-login"), login).status_code, 200)
+
+    def test_new_accounts_can_log_in_only_after_approval(self) -> None:
+        login = {"email": "new@example.com", "password": "correct-Horse-battery-9"}
+        guest = self.client_class()
+
+        def log_in() -> int:
+            return guest.post(reverse("auth-login"), login, format="json").status_code
+
+        guest.post(reverse("auth-register"), login, format="json")
+        user = User.objects.get(email=login["email"])
+        self.assertEqual(log_in(), 400)
+
+        url = reverse("admin-users-list")
+        self.assertEqual(self.client.get(url).data["results"][0]["email"], user.email)
+        for status, emails in (("waiting", [user.email]), ("inactive", [])):
+            results = self.client.get(url, {"status": status}).data["results"]
+            self.assertEqual([account["email"] for account in results], emails)
+
+        self.assertFalse(self.set_active(user, True).data["awaiting_approval"])
+        self.assertEqual(log_in(), 200)
+        self.assertEqual(LogEntry.objects.latest("pk").change_message, "Approved")
+
+    def test_a_rejected_account_can_still_be_activated(self) -> None:
+        user = User.objects.register("new@example.com", "x")
+        for value, detail in ((False, "Rejected"), (True, "Activated")):
+            self.assertEqual(self.set_active(user, value).status_code, 200)
+            user.refresh_from_db()
+            self.assertEqual((user.is_active, user.awaiting_approval), (value, False))
+            self.assertEqual(LogEntry.objects.latest("pk").change_message, detail)
 
     def test_only_the_active_state_of_ordinary_accounts_can_change(self) -> None:
         self.assertEqual(self.set_active(self.admin, False).status_code, 400)
@@ -173,7 +207,7 @@ class AdministrationTests(APITestCase):
         self.assertEqual(response.data["account_email"], self.user.email)
         self.assertEqual(connect(self.doctor, self.user.email).status_code, 200)
         self.assertIn("already connected", connect(other, self.user.email).data["account_email"][0])
-        self.assertIn("register first", connect(other, "no@example.com").data["account_email"][0])
+        self.assertIn("approved first", connect(other, "no@example.com").data["account_email"][0])
         self.assertIsNone(connect(self.doctor, "").data["account_email"])
         # The public directory does not reveal it.
         url = reverse("doctor-detail", args=[self.doctor.pk])

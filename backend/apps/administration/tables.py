@@ -57,10 +57,10 @@ TABLES = {
         Table(
             User,
             lambda user: user.email,
-            ("email", "is_active", "is_staff", "is_superuser", "date_joined"),
+            ("email", "is_active", "awaiting_approval", "is_staff", "is_superuser", "date_joined"),
             ("email",),
             hidden=("password", "last_login"),
-            read_only=("date_joined",),
+            read_only=("awaiting_approval", "date_joined"),
             ordering=("-date_joined",),
         ),
         Table(

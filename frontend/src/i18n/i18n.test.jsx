@@ -16,7 +16,7 @@ const SOURCES = import.meta.glob(['../**/*.{js,jsx}', '!../**/*.test.*'], {
   import: 'default',
   eager: true,
 })
-const SERVER_TEXTS = ['Activated']
+const SERVER_TEXTS = ['Activated', 'Approved', 'Rejected']
 const marks = (text, pattern) => (text.match(pattern) ?? []).sort()
 
 test('every text in the code has a Bangla translation, and none is left over', () => {

@@ -40,12 +40,15 @@ class PublicAuthView(APIView):
 
 
 class RegisterView(PublicAuthView):
+    """Creates an account that waits for an administrator. It does not sign in."""
+
     throttle_scope = "credentials"
 
     def post(self, request: Request) -> Response:
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return start_session(serializer.save(), status.HTTP_201_CREATED)
+        user = serializer.save()
+        return Response({"email": user.email}, status=status.HTTP_201_CREATED)
 
 
 class LoginView(PublicAuthView):

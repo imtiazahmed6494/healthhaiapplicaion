@@ -165,6 +165,17 @@ class DatabaseTests(APITestCase):
         self.client.force_authenticate(None)
         self.assertEqual(self.client.post(reverse("auth-refresh")).status_code, 401)
 
+    def test_activating_a_new_account_here_also_approves_it(self) -> None:
+        user = User.objects.register("new@example.com", PASSWORD)
+        url = f"{self.rows(User)}{user.pk}/"
+        # The approval itself is read-only. It follows from the active state.
+        self.client.patch(url, {"awaiting_approval": False}, format="json")
+        user.refresh_from_db()
+        self.assertEqual((user.is_active, user.awaiting_approval), (False, True))
+        self.client.patch(url, {"is_active": True}, format="json")
+        user.refresh_from_db()
+        self.assertEqual((user.is_active, user.awaiting_approval), (True, False))
+
     def test_superusers_cannot_lock_themselves_out(self) -> None:
         row = self.row(self.admin)
         for change in ({"is_superuser": False}, {"is_active": False}, {"password": "Another-7x"}):
