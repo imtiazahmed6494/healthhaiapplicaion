@@ -1,6 +1,7 @@
 import { expect, test, vi } from 'vitest'
 import { fakeApi } from '../test/fake-api.js'
-import { apiClient, setAccessToken, setSessionExpiredHandler } from './api-client.js'
+import { apiClient, refreshSession, setAccessToken, setSessionExpiredHandler } from './api-client.js'
+import { login, logout } from './auth-service.js'
 
 test('renews an expired token once for concurrent requests, then retries them', async () => {
   const calls = fakeApi({
@@ -36,4 +37,29 @@ test('does not retry forever', async () => {
   })
   await expect(apiClient.get('/auth/me/')).rejects.toThrow()
   expect(calls).toHaveLength(3)
+})
+
+test('keeps the refresh token of the public site for this tab, until logging out', async () => {
+  const calls = fakeApi({
+    '/auth/login/': () => [200, { access: 'a', refresh: 'r1', user: {} }],
+    '/auth/refresh/': () => [200, { access: 'b', user: {} }],
+    '/auth/logout/': () => [204],
+  })
+  await login({})
+  expect(sessionStorage.getItem('refresh-token')).toBe('r1')
+  await refreshSession()
+  await logout()
+  expect(calls.slice(1).map((call) => call.body)).toEqual([{ refresh: 'r1' }, { refresh: 'r1' }])
+  expect(sessionStorage).toHaveLength(0)
+})
+
+test('stores nothing when the refresh token is in a cookie', async () => {
+  const calls = fakeApi({
+    '/auth/login/': () => [200, { access: 'a', user: {} }],
+    '/auth/refresh/': () => [200, { access: 'b', user: {} }],
+  })
+  await login({})
+  await refreshSession()
+  expect(calls[1].body).toBeUndefined()
+  expect(sessionStorage).toHaveLength(0)
 })

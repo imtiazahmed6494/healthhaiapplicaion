@@ -3,6 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import environ
+from botocore.config import Config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -17,6 +18,25 @@ if not SECRET_KEY:
     )
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
+# Render sets this name on its servers. HOSTED turns on everything the public site needs.
+# See documentation/hosting.md.
+RENDER_HOSTNAME = env.str("RENDER_EXTERNAL_HOSTNAME", default="")
+HOSTED = bool(RENDER_HOSTNAME)
+if HOSTED:
+    if DEBUG:
+        raise environ.ImproperlyConfigured("DEBUG must not be on for the public site.")
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
+    # Render ends HTTPS in front of the app and passes the original scheme in this header.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_HSTS_SECONDS = 365 * 24 * 60 * 60
+
+# Django admin has no login limit, so it stays off the public site.
+DJANGO_ADMIN_ENABLED = not HOSTED
+
+# The header in which a trusted proxy puts the visitor's address, for limits per IP.
+# Cloudflare, in front of Render, always overwrites this one, so visitors cannot fake it.
+CLIENT_IP_HEADER = "HTTP_CF_CONNECTING_IP" if HOSTED else ""
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -24,8 +44,10 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
+    "apps.common",
     "apps.accounts",
     "apps.profiles",
     "apps.health_records",
@@ -41,7 +63,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "apps.common.middleware.ClientAddressMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -70,6 +94,9 @@ TEMPLATES = [
 ]
 
 DATABASES = {"default": env.db("DATABASE_URL")}
+if HOSTED:
+    # Connecting to Supabase takes several round trips, so each server thread keeps its connection.
+    DATABASES["default"].update(CONN_MAX_AGE=300, CONN_HEALTH_CHECKS=True)
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.User"
@@ -97,6 +124,38 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Uploaded medical reports. There is no MEDIA_URL on purpose: files are private and
 # only leave through an endpoint that checks who owns them.
 MEDIA_ROOT = env.str("PRIVATE_FILES_DIR", default=str(BASE_DIR / "private_files"))
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+# With these set, files go to a private Supabase Storage bucket instead of the folder.
+S3_ENDPOINT = env.str("SUPABASE_S3_ENDPOINT", default="")
+if S3_ENDPOINT:
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "endpoint_url": S3_ENDPOINT,
+            "region_name": env.str("SUPABASE_S3_REGION"),
+            "access_key": env.str("SUPABASE_S3_ACCESS_KEY_ID"),
+            "secret_key": env.str("SUPABASE_S3_SECRET_ACCESS_KEY"),
+            "bucket_name": env.str("SUPABASE_S3_BUCKET", default="medical-reports"),
+            "client_config": Config(
+                signature_version="s3v4",
+                s3={"addressing_style": "path"},
+                # Supabase does not support the checksums that newer clients add.
+                request_checksum_calculation="when_required",
+                response_checksum_validation="when_required",
+                connect_timeout=5,
+                read_timeout=30,
+            ),
+        },
+    }
+elif HOSTED:
+    raise environ.ImproperlyConfigured(
+        "SUPABASE_S3_ENDPOINT is not set. The server's own disk is wiped at every restart, "
+        "so uploaded reports would be lost."
+    )
 
 REST_FRAMEWORK = {
     # Every endpoint requires a signed-in user unless a view opts out.
@@ -120,13 +179,21 @@ REST_FRAMEWORK = {
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1 if HOSTED else 7),
 }
 
-# The refresh token lives only in this HttpOnly cookie, so page scripts cannot read it.
+# Browsers such as Safari block cookies from another site. The public frontend and backend are on
+# different sites, so there the refresh token travels in the request and response bodies instead.
+CROSS_SITE_SESSIONS = HOSTED
+
+# Otherwise it lives only in this HttpOnly cookie, so page scripts cannot read it.
 REFRESH_COOKIE_NAME = "sb_refresh"
 REFRESH_COOKIE_PATH = "/api/auth/"
 FRONTEND_ORIGINS = env.list("FRONTEND_ORIGINS", default=[])
+
+# Lets pages on those origins, and no others, read the API's answers. No cookies are allowed.
+CORS_ALLOWED_ORIGINS = FRONTEND_ORIGINS
+CORS_URLS_REGEX = r"^/api/"
 
 # Address used for links in emails.
 FRONTEND_URL = env.str("FRONTEND_URL", default=(FRONTEND_ORIGINS or [""])[0]).rstrip("/")

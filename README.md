@@ -31,7 +31,8 @@ decisions in [phase-2.md](documentation/phase-2.md), [phase-3.md](documentation/
 [phase-7.md](documentation/phase-7.md),
 [report-upload.md](documentation/report-upload.md),
 [phone-app.md](documentation/phone-app.md),
-[languages.md](documentation/languages.md)
+[languages.md](documentation/languages.md),
+[hosting.md](documentation/hosting.md)
 and [admin-dashboard.md](documentation/admin-dashboard.md). The non-AI features were built before the AI phases (3 to 6).
 
 ## Structure
@@ -169,6 +170,11 @@ Start the frontend with `npm run dev -- --host`, then open `http://192.168.0.105
 the page does not load, allow Node.js through the computer's firewall for private networks. Anyone
 on that Wi-Fi can reach the app meanwhile, and traffic is not encrypted, so use synthetic data only.
 
+## Public site
+
+The frontend can run on GitHub Pages and the backend on Render, both free. Setup and limits are in
+[documentation/hosting.md](documentation/hosting.md).
+
 ## Checks
 
 ```bash
@@ -183,8 +189,8 @@ cd frontend && npm test && npm run lint && npm run build
 | GET | `/api/status/` | Public |
 | POST | `/api/auth/register/` | Public, 10 requests a minute per IP, shared with login. The account waits for approval |
 | POST | `/api/auth/login/` | Public, same limit. Optional `role`: `user`, `doctor` or `admin` |
-| POST | `/api/auth/refresh/` | Refresh cookie |
-| POST | `/api/auth/logout/` | Refresh cookie |
+| POST | `/api/auth/refresh/` | Refresh cookie, or `refresh` in the body on the public site |
+| POST | `/api/auth/logout/` | The same |
 | GET | `/api/auth/me/` | Access token |
 | POST | `/api/auth/change-password/` | Access token and current password |
 | POST | `/api/auth/delete-account/` | Access token and current password |

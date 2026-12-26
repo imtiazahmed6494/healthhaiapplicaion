@@ -1,9 +1,12 @@
 import axios from 'axios'
 import { getLanguage } from '../i18n/index.js'
+import { refreshTokenBody, setRefreshToken } from './refresh-token.js'
+import { API_BASE_URL, SERVER_CAN_SLEEP } from './server.js'
 
 /**
  * The access token is held in memory only. A page reload loses it, and the
- * HttpOnly refresh cookie, which scripts cannot read, is exchanged for a new one.
+ * refresh token is exchanged for a new one. That token is in an HttpOnly cookie, or see
+ * refresh-token.js for the public site.
  */
 let accessToken = null
 let onSessionExpired = () => {}
@@ -13,22 +16,33 @@ export const setAccessToken = (token) => {
   accessToken = token
 }
 
+/** Keeps the tokens of a new session. */
+export function startSession({ access, refresh }) {
+  setAccessToken(access)
+  setRefreshToken(refresh)
+}
+
+export function clearSession() {
+  setAccessToken(null)
+  setRefreshToken(null)
+}
+
 export const setSessionExpiredHandler = (handler) => {
   onSessionExpired = handler
 }
 
-const TIMEOUT_MS = 15_000
+const TIMEOUT_MS = SERVER_CAN_SLEEP ? 90_000 : 15_000
 
 /** For endpoints that do not need an access token. */
-export const publicClient = axios.create({ baseURL: '/api', timeout: TIMEOUT_MS })
+export const publicClient = axios.create({ baseURL: API_BASE_URL, timeout: TIMEOUT_MS })
 
 /** For everything else. Renews an expired access token once, then retries. */
-export const apiClient = axios.create({ baseURL: '/api', timeout: TIMEOUT_MS })
+export const apiClient = axios.create({ baseURL: API_BASE_URL, timeout: TIMEOUT_MS })
 
 /** Concurrent callers share one request. */
 export function refreshSession() {
   pendingRefresh ??= publicClient
-    .post('/auth/refresh/')
+    .post('/auth/refresh/', refreshTokenBody())
     .then(({ data }) => {
       setAccessToken(data.access)
       return data.user
@@ -59,7 +73,7 @@ apiClient.interceptors.response.use(undefined, async (error) => {
     await refreshSession()
   } catch (refreshError) {
     if (refreshError.response?.status === 401) {
-      setAccessToken(null)
+      clearSession()
       onSessionExpired()
     }
     throw error
