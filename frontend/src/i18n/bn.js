@@ -5,6 +5,8 @@
 export default {
   // Shared
   'Loading…': 'লোড হচ্ছে…',
+  'If nobody has used the site for a while, this can take about a minute.':
+    'কিছুক্ষণ কেউ সাইটটি ব্যবহার না করলে এতে প্রায় এক মিনিট লাগতে পারে।',
   'This list could not be loaded.': 'তালিকাটি লোড করা যায়নি।',
   'Try again': 'আবার চেষ্টা করুন',
   'Show more': 'আরও দেখান',

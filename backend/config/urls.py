@@ -1,10 +1,10 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
 from config.views import StatusView
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
     path("api/status/", StatusView.as_view(), name="status"),
     path("api/auth/", include("apps.accounts.urls")),
     path("api/profile/", include("apps.profiles.urls")),
@@ -19,3 +19,6 @@ urlpatterns = [
     path("api/admin/", include("apps.administration.urls")),
     path("api/admin/", include("apps.knowledge.urls")),
 ]
+
+if settings.DJANGO_ADMIN_ENABLED:
+    urlpatterns.append(path("admin/", admin.site.urls))

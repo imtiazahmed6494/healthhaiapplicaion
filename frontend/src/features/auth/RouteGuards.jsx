@@ -4,6 +4,7 @@ import Brand from '../../components/layout/Brand.jsx'
 import Button from '../../components/common/Button.jsx'
 import { useAuth } from '../../context/auth-context.js'
 import { t } from '../../i18n/index.js'
+import { SERVER_CAN_SLEEP } from '../../services/server.js'
 import { homeAfterLogin, readRole } from './login-roles.js'
 
 function SessionPending() {
@@ -16,11 +17,20 @@ function SessionPending() {
           <p role="status" className="text-muted">
             {t('Loading…')}
           </p>
+          {SERVER_CAN_SLEEP && (
+            <p className="max-w-xs text-sm text-muted">
+              {t('If nobody has used the site for a while, this can take about a minute.')}
+            </p>
+          )}
         </div>
       ) : (
         <div role="alert" className="card max-w-sm space-y-4">
           <h1 className="text-xl font-semibold">{t('We could not reach the server')}</h1>
-          <p className="text-muted">{t('Check that the backend is running, then try again.')}</p>
+          <p className="text-muted">
+            {SERVER_CAN_SLEEP
+              ? t('We could not reach the server. Try again in a moment.')
+              : t('Check that the backend is running, then try again.')}
+          </p>
           <Button icon={RotateCw} onClick={retry}>
             {t('Try again')}
           </Button>

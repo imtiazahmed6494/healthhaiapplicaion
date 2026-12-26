@@ -1,8 +1,9 @@
-import { apiClient, publicClient, setAccessToken } from './api-client.js'
+import { apiClient, clearSession, publicClient, startSession } from './api-client.js'
+import { refreshTokenBody } from './refresh-token.js'
 
 export async function login(credentials) {
   const { data } = await publicClient.post('/auth/login/', credentials)
-  setAccessToken(data.access)
+  startSession(data)
   return data.user
 }
 
@@ -10,8 +11,8 @@ export async function login(credentials) {
 export const register = (credentials) => publicClient.post('/auth/register/', credentials)
 
 export async function logout() {
-  await publicClient.post('/auth/logout/')
-  setAccessToken(null)
+  await publicClient.post('/auth/logout/', refreshTokenBody())
+  clearSession()
 }
 
 export const requestPasswordReset = (email) =>
@@ -24,10 +25,10 @@ export const confirmPasswordReset = (link, newPassword) =>
 /** Ends every other session. This one continues with new tokens. */
 export async function changePassword(passwords) {
   const { data } = await apiClient.post('/auth/change-password/', passwords)
-  setAccessToken(data.access)
+  startSession(data)
 }
 
 export async function deleteAccount(confirmation) {
   await apiClient.post('/auth/delete-account/', confirmation)
-  setAccessToken(null)
+  clearSession()
 }

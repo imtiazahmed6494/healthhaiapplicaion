@@ -7,7 +7,7 @@ Users can upload PDF, PNG and JPEG files up to 10 MB, open them, edit their deta
 | Decision | Reason |
 | --- | --- |
 | Files have no public address | An endpoint checks the owner on every download. |
-| Files are stored in `backend/private_files` under random names, and Git ignores the folder | Neither the path nor the repository reveals health data. |
+| Files are stored in `backend/private_files`, or online in a private Supabase bucket ([hosting.md](hosting.md)), under random names, and Git ignores the folder | Neither the path nor the repository reveals health data. |
 | The first bytes decide the file type, not the name or the browser's claim | A renamed web page or program is refused. |
 | Downloads are sent with the detected type, `nosniff` and `no-store` | Browsers cannot run a file as a web page, and do not keep a cached copy. |
 | Deleting a report or an account deletes the files too | Nothing is left behind. |

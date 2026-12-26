@@ -1,7 +1,7 @@
 """Issues, reads and revokes sign-in tokens.
 
-The short-lived access token goes to the frontend in the response body. The
-refresh token is only ever sent as an HttpOnly cookie.
+The short-lived access token goes to the frontend in the response body. The refresh token is
+sent as an HttpOnly cookie or, with CROSS_SITE_SESSIONS, in the bodies of requests and responses.
 """
 from django.conf import settings
 from rest_framework.request import Request
@@ -20,7 +20,10 @@ def session_payload(user: User, refresh: RefreshToken) -> dict:
 
 def start_session(user: User, status: int) -> Response:
     refresh = RefreshToken.for_user(user)
-    response = Response(session_payload(user, refresh), status=status)
+    payload = session_payload(user, refresh)
+    if settings.CROSS_SITE_SESSIONS:
+        return Response({**payload, "refresh": str(refresh)}, status=status)
+    response = Response(payload, status=status)
     response.set_cookie(
         settings.REFRESH_COOKIE_NAME,
         str(refresh),
@@ -35,8 +38,11 @@ def start_session(user: User, status: int) -> Response:
 
 def read_refresh_token(request: Request) -> RefreshToken | None:
     """Returns the request's refresh token, or None if missing, expired or revoked."""
-    raw = request.COOKIES.get(settings.REFRESH_COOKIE_NAME)
-    if not raw:
+    if settings.CROSS_SITE_SESSIONS:
+        raw = request.data.get("refresh") if isinstance(request.data, dict) else None
+    else:
+        raw = request.COOKIES.get(settings.REFRESH_COOKIE_NAME)
+    if not raw or not isinstance(raw, str):
         return None
     try:
         return RefreshToken(raw)
