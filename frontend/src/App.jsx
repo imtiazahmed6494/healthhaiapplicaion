@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, use, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import AuthLayout from './components/layout/AuthLayout.jsx'
 import { DoctorRoute, GuestRoute, PageLoading, ProtectedRoute, StaffRoute, SuperuserRoute } from './features/auth/RouteGuards.jsx'
@@ -10,9 +10,14 @@ import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
 import { useLanguage } from './i18n/index.js'
 
 // Visitors who are not signed in see the login page without waiting for the rest of the app.
-const loadSignedInPages = () => import('./signed-in-pages.js')
+let signedInPages
+const loadSignedInPages = () => (signedInPages ??= import('./signed-in-pages.js'))
+// `use` waits only for the first page. Unlike `lazy`, it then opens every other page at once.
 const signedInPage = (name) =>
-  lazy(() => loadSignedInPages().then((pages) => ({ default: pages[name] })))
+  function SignedInPage() {
+    const Page = use(loadSignedInPages())[name]
+    return <Page />
+  }
 
 const AppLayout = signedInPage('AppLayout')
 const AdminDatabasePage = signedInPage('AdminDatabasePage')
@@ -43,7 +48,7 @@ export default function App() {
   const language = useLanguage()
   // Fetched in the background, so the pages are ready when someone logs in.
   useEffect(() => {
-    loadSignedInPages().catch(() => {}) // opening a page tries again
+    loadSignedInPages().catch(() => {}) // main.jsx loads the site again
   }, [])
 
   return (
