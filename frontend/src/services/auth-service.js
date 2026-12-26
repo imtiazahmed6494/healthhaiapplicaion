@@ -1,14 +1,13 @@
 import { apiClient, publicClient, setAccessToken } from './api-client.js'
 
-async function startSession(path, credentials) {
-  const { data } = await publicClient.post(path, credentials)
+export async function login(credentials) {
+  const { data } = await publicClient.post('/auth/login/', credentials)
   setAccessToken(data.access)
   return data.user
 }
 
-export const login = (credentials) => startSession('/auth/login/', credentials)
-
-export const register = (credentials) => startSession('/auth/register/', credentials)
+/** Does not sign in. An administrator must approve the account first. */
+export const register = (credentials) => publicClient.post('/auth/register/', credentials)
 
 export async function logout() {
   await publicClient.post('/auth/logout/')

@@ -14,7 +14,7 @@ const signedIn = (isStaff) => ({
   ],
 })
 const overview = {
-  users: { total: 12, inactive: 1, new_this_week: 3 },
+  users: { total: 12, inactive: 1, awaiting_approval: 2, new_this_week: 3 },
   doctors: { sample: 24, unverified: 1, verified: 2 },
   consultations: { requested: 4, confirmed: 2, declined: 0, completed: 5, cancelled: 1 },
   sign_ups: [{ month: '2026-12-01', count: 12 }],
@@ -61,6 +61,10 @@ test('shows totals and recent activity', async () => {
   open('/admin-dashboard', { '/admin/overview/': () => [200, overview] })
   expect(await screen.findByRole('link', { name: /Requests to answer 4/ })).toBeVisible()
   expect(screen.getByRole('link', { name: /Doctors 27/ })).toBeVisible()
+  expect(screen.getByRole('link', { name: /Accounts to approve 2/ })).toHaveAttribute(
+    'href',
+    '/admin-dashboard/users?status=waiting',
+  )
   const requests = screen.getByRole('table', { name: 'Consultation requests' })
   expect(within(requests).getByRole('row', { name: 'Completed 5' })).toBeVisible()
   expect(screen.getByText('Changed a consultation request: Confirmed')).toBeVisible()
@@ -143,4 +147,27 @@ test('deactivates ordinary accounts but not administrators', async () => {
   await click('Deactivate')
   expect(await screen.findByText('synthetic.a@example.com deactivated.')).toBeVisible()
   expect(sent('/admin/users/u2/', 'PATCH')[0].body).toEqual({ is_active: false })
+})
+
+test('approves and rejects new accounts', async () => {
+  const account = {
+    id: 'u3',
+    email: 'new@example.com',
+    date_joined: '2026-12-25T08:00:00Z',
+    is_active: false,
+    awaiting_approval: true,
+    is_staff: false,
+  }
+  const sent = open('/admin-dashboard/users?status=waiting', {
+    '/admin/users/': () => pageOf([account]),
+    '/admin/users/u3/': () => [200, {}],
+  })
+  await click('Approve: new@example.com')
+  expect(await screen.findByText('new@example.com approved.')).toBeVisible()
+  await click('Reject: new@example.com')
+  await click('Reject')
+  expect(await screen.findByText('new@example.com rejected.')).toBeVisible()
+  const answers = sent('/admin/users/u3/', 'PATCH').map((call) => call.body)
+  expect(answers).toEqual([{ is_active: true }, { is_active: false }])
+  expect(sent('/admin/users/', 'GET')[0].params).toEqual({ status: 'waiting', page: 1 })
 })

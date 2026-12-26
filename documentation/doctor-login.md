@@ -11,8 +11,9 @@ The login page has three options. Each one opens its own start page.
 ## Giving a doctor access
 
 1. The doctor creates an ordinary account.
-2. An administrator opens Admin, Doctors, edits the entry and writes the email of that account.
-3. The doctor logs in with the Doctor option.
+2. An administrator approves the account in Admin, Users.
+3. The administrator opens Admin, Doctors, edits the entry and writes the email of that account.
+4. The doctor logs in with the Doctor option.
 
 Emptying the email field ends the access at once.
 

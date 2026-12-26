@@ -47,11 +47,11 @@ class OverviewView(APIView):
 
 
 class AccountViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
-    """Lists accounts, and blocks or restores ordinary ones."""
+    """Lists accounts, approves or rejects new ones, and blocks or restores ordinary ones."""
 
     permission_classes = [IsAdminUser]
     serializer_class = AccountSerializer
-    queryset = User.objects.order_by("-date_joined", "id")
+    queryset = User.objects.order_by("-awaiting_approval", "-date_joined", "id")
 
     def filter_queryset(self, queryset: QuerySet[User]) -> QuerySet[User]:
         if self.action != "list":
@@ -63,7 +63,9 @@ class AccountViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         if search:
             queryset = queryset.filter(email__icontains=search)
         if status:
-            queryset = queryset.filter(is_active=status == "active")
+            queryset = queryset.filter(
+                is_active=status == "active", awaiting_approval=status == "waiting"
+            )
         return queryset
 
     @transaction.atomic
@@ -74,11 +76,13 @@ class AccountViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
             raise ValidationError({"detail": _("Administrator accounts cannot be changed here.")})
         serializer = self.get_serializer(user, data=request.data)
         serializer.is_valid(raise_exception=True)
+        done = ("Approved", "Rejected") if user.awaiting_approval else ("Activated", "Deactivated")
         user.is_active = serializer.validated_data["is_active"]
-        user.save(update_fields=["is_active"])
+        user.awaiting_approval = False
+        user.save(update_fields=["is_active", "awaiting_approval"])
         if not user.is_active:
             revoke_all_sessions(user)
-        record(request.user, CHANGE, user, "Activated" if user.is_active else "Deactivated")
+        record(request.user, CHANGE, user, done[0] if user.is_active else done[1])
         return Response(serializer.data)
 
 

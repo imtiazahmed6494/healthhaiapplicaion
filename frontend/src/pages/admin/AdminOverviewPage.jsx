@@ -3,6 +3,7 @@ import {
   History,
   RotateCw,
   Stethoscope,
+  UserRound,
   UsersRound,
 } from '../../components/common/icons.js'
 import Button from '../../components/common/Button.jsx'
@@ -21,13 +22,20 @@ function Overview({ users, doctors, consultations, sign_ups: signUps, activity }
   const doctorCount = doctors.verified + doctors.unverified + doctors.sample
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <StatCard
           to="/admin-dashboard/requests"
           icon={CalendarClock}
           label={t('Requests to answer')}
           value={consultations.requested}
           note={t('{count} confirmed', { count: consultations.confirmed })}
+        />
+        <StatCard
+          to="/admin-dashboard/users?status=waiting"
+          icon={UserRound}
+          label={t('Accounts to approve')}
+          value={users.awaiting_approval}
+          note={t('They cannot log in yet')}
         />
         <StatCard
           to="/admin-dashboard/users"

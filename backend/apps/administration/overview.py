@@ -39,7 +39,8 @@ def overview() -> dict:
     return {
         "users": {
             "total": users.count(),
-            "inactive": users.filter(is_active=False).count(),
+            "inactive": users.filter(is_active=False, awaiting_approval=False).count(),
+            "awaiting_approval": users.filter(awaiting_approval=True).count(),
             "new_this_week": users.filter(date_joined__gte=now - timedelta(days=7)).count(),
         },
         "doctors": count_by(Doctor.objects.all(), "verification_status", Doctor.Status.values),

@@ -40,8 +40,6 @@ export function AuthProvider({ children }) {
       },
       login: async (credentials) =>
         setSession({ status: 'signed-in', user: await authService.login(credentials) }),
-      register: async (credentials) =>
-        setSession({ status: 'signed-in', user: await authService.register(credentials) }),
       logout: async () => {
         await authService.logout()
         setSession(SIGNED_OUT)

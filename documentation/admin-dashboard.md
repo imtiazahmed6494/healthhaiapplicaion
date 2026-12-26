@@ -8,7 +8,7 @@ lists what an administrator does.
 | Overview | Totals for requests, users and doctors, new users each month, recent admin changes |
 | Requests | Confirm, decline or complete consultation requests |
 | Doctors, Specialties | Add, edit, delete and search directory entries |
-| Users | Search accounts, deactivate and reactivate them |
+| Users | Approve or reject new accounts. Search, deactivate and reactivate accounts |
 | Database | View, add, edit, search and delete the rows of every table. Superusers only |
 
 ## Decisions
@@ -18,6 +18,10 @@ lists what an administrator does.
 | Only the Database section reads health records and chats | See below. |
 | Request messages are shown | The sender agreed to exactly that before sending. |
 | The server checks `is_staff` on every request | Hiding a menu link protects nothing. |
+| New accounts cannot log in until an administrator approves them | The project owner asked for it on 2026-12-26. Accounts from before that stay approved. |
+| A new account is stored as inactive | Every existing check already refuses inactive accounts, so none can be forgotten. |
+| Rejecting keeps the account, deactivated | It can be undone, and the same email cannot simply register again. |
+| Login explains a waiting or inactive account only after a correct password | It tells strangers nothing about an account. |
 | Accounts can be deactivated but not deleted | It can be undone. Only the owner can delete an account and its records. |
 | Deactivating ends every session at once | A blocked account must not keep working. |
 | Staff accounts cannot be changed here | Prevents lockouts and stops staff from giving themselves or others more rights. |
@@ -53,5 +57,6 @@ labels go in `frontend/src/features/admin/database/labels.js`.
 
 - Every staff account can use the whole dashboard, whatever its permissions in Django admin.
 - Giving someone staff access is only possible in Django admin (`http://localhost:8000/admin/`), by a superuser.
-- Users are not emailed when a request is answered or an account is deactivated.
+- Users are not emailed when a request is answered or an account is approved, rejected or deactivated.
+- Administrators are not emailed about a new account. The Overview page counts those waiting.
 - Managing knowledge documents belongs to Phase 5.

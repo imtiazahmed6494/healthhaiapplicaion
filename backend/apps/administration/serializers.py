@@ -14,8 +14,8 @@ class AccountSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "email", "date_joined", "is_active", "is_staff"]
-        read_only_fields = ["id", "email", "date_joined", "is_staff"]
+        fields = ["id", "email", "date_joined", "is_active", "awaiting_approval", "is_staff"]
+        read_only_fields = ["id", "email", "date_joined", "awaiting_approval", "is_staff"]
         extra_kwargs = {"is_active": {"required": True}}
 
 
@@ -23,7 +23,7 @@ class AccountEmailField(serializers.SlugRelatedField):
     """An account, read and written as its email address. Empty means no account."""
 
     default_error_messages = {
-        "does_not_exist": _("No active account uses this email. The doctor must register first.")
+        "does_not_exist": _("No active account uses this email. The doctor must register and be approved first.")
     }
 
     def __init__(self, **kwargs) -> None:
@@ -89,7 +89,7 @@ class SearchSerializer(serializers.Serializer):
 
 class AccountFilterSerializer(SearchSerializer):
     status = serializers.ChoiceField(
-        choices=["active", "inactive"], required=False, allow_blank=True
+        choices=["active", "inactive", "waiting"], required=False, allow_blank=True
     )
 
 

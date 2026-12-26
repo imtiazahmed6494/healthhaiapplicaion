@@ -117,6 +117,11 @@ export default {
   'Create account': 'অ্যাকাউন্ট খুলুন',
   'Creating account…': 'অ্যাকাউন্ট খোলা হচ্ছে…',
   'Already registered? [Log in]': 'আগেই অ্যাকাউন্ট খুলেছেন? [লগ ইন করুন]',
+  'An administrator must approve a new account before you can log in.':
+    'নতুন অ্যাকাউন্ট অ্যাডমিন অনুমোদন করার পরেই আপনি লগ ইন করতে পারবেন।',
+  'Waiting for approval': 'অনুমোদনের অপেক্ষায়',
+  'Your account {email} was created. An administrator must approve it before you can log in. Try again later.':
+    'আপনার অ্যাকাউন্ট {email} খোলা হয়েছে। অ্যাডমিন অনুমোদন করার পরে আপনি লগ ইন করতে পারবেন। পরে আবার চেষ্টা করুন।',
   'Reset your password': 'পাসওয়ার্ড রিসেট করুন',
   'We will email you a link to choose a new password.':
     'নতুন পাসওয়ার্ড ঠিক করার জন্য আমরা আপনাকে ইমেইলে একটি লিংক পাঠাব।',
@@ -417,7 +422,17 @@ export default {
   'No accounts match your search.': 'আপনার খোঁজার সঙ্গে মেলে এমন কোনো অ্যাকাউন্ট নেই।',
   Administrator: 'অ্যাডমিন',
   Active: 'সক্রিয়',
-  // Sent by the server, so it does not appear in the frontend code.
+  'Accounts to approve': 'অনুমোদন বাকি',
+  'They cannot log in yet': 'তাঁরা এখনও লগ ইন করতে পারেন না',
+  Approve: 'অনুমোদন করুন',
+  Reject: 'প্রত্যাখ্যান করুন',
+  'Reject this account? It cannot log in, but you can still activate it later.':
+    'এই অ্যাকাউন্ট প্রত্যাখ্যান করবেন? এটি লগ ইন করতে পারবে না, তবে আপনি পরে সক্রিয় করতে পারবেন।',
+  '{email} approved.': '{email} অনুমোদন করা হয়েছে।',
+  '{email} rejected.': '{email} প্রত্যাখ্যান করা হয়েছে।',
+  // Sent by the server, so these do not appear in the frontend code.
+  Approved: 'অনুমোদন করা হয়েছে',
+  Rejected: 'প্রত্যাখ্যান করা হয়েছে',
   Activated: 'সক্রিয় করা হয়েছে',
   Deactivated: 'নিষ্ক্রিয়',
   Activate: 'সক্রিয় করুন',

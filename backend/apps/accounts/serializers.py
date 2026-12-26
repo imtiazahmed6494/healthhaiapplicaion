@@ -1,4 +1,4 @@
-from django.contrib.auth import authenticate
+from django.contrib.auth.backends import AllowAllUsersModelBackend
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, models, transaction
@@ -44,7 +44,7 @@ class RegisterSerializer(serializers.Serializer):
     def create(self, validated_data: dict) -> User:
         try:
             with transaction.atomic():
-                return User.objects.create_user(**validated_data)
+                return User.objects.register(**validated_data)
         except IntegrityError as error:
             # Two simultaneous sign-ups can both pass validate_email.
             raise serializers.ValidationError({"email": [EMAIL_TAKEN]}) from error
@@ -66,16 +66,30 @@ class LoginSerializer(serializers.Serializer):
     role = serializers.ChoiceField(choices=Role.choices, default=Role.USER)
 
     def validate(self, attrs: dict) -> dict:
-        user = authenticate(
+        # Unlike the default backend, this one also returns inactive accounts. They are refused below.
+        user = AllowAllUsersModelBackend().authenticate(
             self.context.get("request"),
             username=attrs["email"].lower(),
             password=attrs["password"],
         )
         if user is None:
-            # Same answer for an unknown email, a wrong password and a disabled account.
+            # Same answer for an unknown email and a wrong password.
             raise AuthenticationFailed(_("Email or password is incorrect."))
+        # Everything below is shown only after a correct password, so it tells strangers nothing.
+        if user.awaiting_approval:
+            raise serializers.ValidationError(
+                {
+                    "detail": _(
+                        "Your account is waiting for an administrator to approve it. "
+                        "You can log in after that."
+                    )
+                }
+            )
+        if not user.is_active:
+            raise serializers.ValidationError(
+                {"detail": _("This account is not active. Ask an administrator about it.")}
+            )
         if attrs["role"] == self.Role.ADMIN and not user.is_staff:
-            # Shown only after a correct password, so it tells strangers nothing.
             raise serializers.ValidationError(
                 {"detail": _("This is not an administrator account. Choose User to log in.")}
             )

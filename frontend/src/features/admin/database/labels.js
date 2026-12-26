@@ -23,6 +23,7 @@ const COLUMN_LABELS = {
   email: msg('Email'),
   password: msg('Password'),
   is_active: msg('Active'),
+  awaiting_approval: msg('Waiting for approval'),
   is_staff: msg('Administrator'),
   is_superuser: msg('Full database access'),
   date_joined: msg('Joined'),

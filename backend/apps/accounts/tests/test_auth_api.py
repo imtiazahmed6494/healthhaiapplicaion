@@ -37,25 +37,16 @@ class AuthTestCase(APITestCase):
 
 
 class RegisterTests(AuthTestCase):
-    def test_creates_account_and_signs_in(self) -> None:
+    def test_new_account_waits_for_approval(self) -> None:
         response = self.register()
         self.assertEqual(response.status_code, 201)
-        self.assertEqual(set(response.data), {"access", "user"})
-        self.assertEqual(set(response.data["user"]), {"id", "email", "date_joined", "is_staff", "is_superuser", "doctor_name"})
-        self.assertEqual(self.me(response.data["access"]).data["email"], EMAIL)
+        self.assertEqual(response.data, {"email": EMAIL})
+        self.assertNotIn(settings.REFRESH_COOKIE_NAME, response.cookies)
         user = User.objects.get()
+        self.assertEqual((user.is_active, user.awaiting_approval), (False, True))
+        self.assertEqual(self.me(str(AccessToken.for_user(user))).status_code, 401)
         self.assertNotEqual(user.password, PASSWORD)
         self.assertTrue(user.check_password(PASSWORD))
-
-    def test_refresh_token_is_only_in_a_protected_cookie(self) -> None:
-        with self.settings(REFRESH_COOKIE_SECURE=True):
-            response = self.register()
-        cookie = response.cookies[settings.REFRESH_COOKIE_NAME]
-        self.assertTrue(cookie["httponly"])
-        self.assertTrue(cookie["secure"])
-        self.assertEqual(cookie["samesite"], "Lax")
-        self.assertEqual(cookie["path"], "/api/auth/")
-        self.assertNotIn(cookie.value, response.content.decode())
 
     def test_rejects_duplicate_email_ignoring_case(self) -> None:
         self.register()
@@ -81,14 +72,21 @@ class RegisterTests(AuthTestCase):
         self.assertIn("email", self.register(email="not-an-email").data)
         self.assertEqual(User.objects.count(), 0)
 
-    def test_cannot_grant_itself_staff_access(self) -> None:
+    def test_cannot_grant_itself_access(self) -> None:
         self.client.post(
             reverse("auth-register"),
-            {"email": EMAIL, "password": PASSWORD, "is_staff": True, "is_superuser": True},
+            {
+                "email": EMAIL,
+                "password": PASSWORD,
+                "is_staff": True,
+                "is_superuser": True,
+                "is_active": True,
+                "awaiting_approval": False,
+            },
             format="json",
         )
         user = User.objects.get()
-        self.assertFalse(user.is_staff or user.is_superuser)
+        self.assertFalse(user.is_staff or user.is_superuser or user.is_active)
 
 
 class LoginTests(AuthTestCase):
@@ -101,13 +99,41 @@ class LoginTests(AuthTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["user"]["id"], str(self.user.id))
 
+    def test_refresh_token_is_only_in_a_protected_cookie(self) -> None:
+        with self.settings(REFRESH_COOKIE_SECURE=True):
+            response = self.login()
+        self.assertEqual(set(response.data), {"access", "user"})
+        self.assertEqual(
+            set(response.data["user"]),
+            {"id", "email", "date_joined", "is_staff", "is_superuser", "doctor_name"},
+        )
+        cookie = response.cookies[settings.REFRESH_COOKIE_NAME]
+        self.assertTrue(cookie["httponly"])
+        self.assertTrue(cookie["secure"])
+        self.assertEqual(cookie["samesite"], "Lax")
+        self.assertEqual(cookie["path"], "/api/auth/")
+        self.assertNotIn(cookie.value, response.content.decode())
+
+    def test_inactive_accounts_learn_why_only_with_the_right_password(self) -> None:
+        User.objects.register("waiting@example.com", PASSWORD)
+        User.objects.create_user("blocked@example.com", PASSWORD, is_active=False)
+        for email, reason in (
+            ("waiting@example.com", "waiting for an administrator"),
+            ("blocked@example.com", "not active"),
+        ):
+            with self.subTest(email=email):
+                response = self.login(email=email)
+                self.assertEqual(response.status_code, 400)
+                self.assertIn(reason, response.data["detail"][0])
+                self.assertNotIn(settings.REFRESH_COOKIE_NAME, response.cookies)
+                self.assertEqual(self.login(email=email, password="wrong").status_code, 401)
+
     def test_failures_look_identical(self) -> None:
         wrong_password = self.login(password="wrong")
         unknown_email = self.login(email="nobody@example.com")
-        self.user.is_active = False
-        self.user.save()
-        disabled = self.login()
-        for response in (wrong_password, unknown_email, disabled):
+        User.objects.register("waiting@example.com", PASSWORD)
+        waiting = self.login(email="waiting@example.com", password="wrong")
+        for response in (wrong_password, unknown_email, waiting):
             self.assertEqual(response.status_code, 401)
             self.assertEqual(response.data, wrong_password.data)
             self.assertNotIn(settings.REFRESH_COOKIE_NAME, response.cookies)
