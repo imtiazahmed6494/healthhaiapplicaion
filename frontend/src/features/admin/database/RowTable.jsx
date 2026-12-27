@@ -18,7 +18,7 @@ export default function RowTable({ table, rows, onEdit, onDelete }) {
       aria-label={tableLabel(table)}
       tabIndex={0}
       // `relative` keeps the hidden heading inside, so that phones do not scroll the page sideways.
-      className="glass relative overflow-x-auto rounded-2xl"
+      className="surface relative overflow-x-auto rounded-2xl"
     >
       <table className="w-full text-left text-sm">
         <thead className="border-b border-line text-muted">
@@ -36,7 +36,7 @@ export default function RowTable({ table, rows, onEdit, onDelete }) {
         <tbody className="divide-y divide-line">
           {rows.map((row) => (
             <Fragment key={row.id}>
-              <tr className="hover:bg-white/80">
+              <tr className="hover:bg-primary-soft">
                 {columns.map((field) => (
                   <td key={field.name} className="max-w-64 truncate px-4 py-2">
                     {formatCell(row, field)}

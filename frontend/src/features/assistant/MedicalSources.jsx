@@ -5,7 +5,7 @@ import { formatDate } from '../../utils/dates.js'
 /** The approved passages that an answer cites. Everything here comes from the server's documents. */
 export default function MedicalSources({ sources }) {
   return (
-    <section aria-label={t('Medical sources')} className="glass rounded-2xl px-4 py-3">
+    <section aria-label={t('Medical sources')} className="surface rounded-2xl px-4 py-3">
       <p className="flex items-center gap-2 font-medium">
         <BookOpen aria-hidden="true" className="size-5 shrink-0 text-primary" strokeWidth={1.75} />
         {t('Medical sources')}

@@ -18,7 +18,7 @@ export default function IncidentProposal({ message }) {
 
   if (message.incident_saved || status === 'done') {
     return (
-      <p role="status" className="glass flex items-center gap-2 rounded-2xl px-4 py-3">
+      <p role="status" className="surface flex items-center gap-2 rounded-2xl px-4 py-3">
         <Check aria-hidden="true" className="size-5 shrink-0 text-primary" strokeWidth={1.75} />
         <span>
           <LinkedText
@@ -42,7 +42,7 @@ export default function IncidentProposal({ message }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass space-y-4 rounded-2xl p-4 sm:p-5">
+    <form onSubmit={handleSubmit} className="surface space-y-4 rounded-2xl p-4 sm:p-5">
       <div>
         <h2 className="flex items-center gap-2 font-semibold">
           <ClipboardList

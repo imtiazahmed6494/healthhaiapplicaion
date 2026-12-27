@@ -15,7 +15,7 @@ const KINDS = {
 /** The user's own records that were sent to the AI for an answer, and where each came from. */
 export default function PersonalContext({ records }) {
   return (
-    <details className="glass rounded-2xl px-4 py-1">
+    <details className="surface rounded-2xl px-4 py-1">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-medium text-primary">
         <ClipboardList aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
         {t('Your records it read ({count})', { count: records.length })}

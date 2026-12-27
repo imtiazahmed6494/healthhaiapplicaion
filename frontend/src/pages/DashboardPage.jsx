@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
-import { ClipboardList, HeartPulse, History } from '../components/common/icons.js'
+import { ClipboardList, History } from '../components/common/icons.js'
 import EmptyState from '../components/common/EmptyState.jsx'
 import PagedListStatus from '../components/common/PagedListStatus.jsx'
+import StitchedPulse from '../components/common/StitchedPulse.jsx'
 import SectionTitle from '../components/common/SectionTitle.jsx'
 import { useAuth } from '../context/auth-context.js'
 import QuickLinks from '../features/dashboard/QuickLinks.jsx'
@@ -21,15 +22,11 @@ export default function DashboardPage() {
   const isEmpty = timeline.status === 'ready' && timeline.count === 0
   return (
     <div>
-      <div className="relative mb-6 overflow-hidden rounded-2xl bg-linear-to-br from-primary to-primary-dark p-6 text-white shadow-glass sm:p-8">
-        <HeartPulse
-          aria-hidden="true"
-          className="absolute -right-6 -bottom-12 size-48 opacity-10"
-          strokeWidth={1}
-        />
-        <p className="text-sm">{formatDate(today())}</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{t('Dashboard')}</h1>
-        <p className="mt-2 break-words">{t('Signed in as {email}', { email: user.email })}</p>
+      <div className="rise on-dark relative overflow-hidden rounded-2xl bg-linear-to-r from-primary-dark to-primary px-6 pt-7 pb-18 sm:px-10 sm:pt-10 lg:pb-24">
+        <StitchedPulse className="sew absolute top-6 right-0 h-36 text-mint max-xl:hidden" />
+        <p className="font-mono text-sm">{formatDate(today())}</p>
+        <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-6xl">{t('Dashboard')}</h1>
+        <p className="relative mt-3 break-words">{t('Signed in as {email}', { email: user.email })}</p>
       </div>
       <QuickLinks />
       <div className="mt-10 grid items-start gap-10 xl:grid-cols-[20rem_minmax(0,1fr)] xl:gap-8">

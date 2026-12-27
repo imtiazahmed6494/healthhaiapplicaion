@@ -18,7 +18,7 @@ export default function MorePage() {
       <div className="card flex items-center gap-4">
         <span
           aria-hidden="true"
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-xl font-semibold text-white uppercase"
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-xl font-bold text-white uppercase"
         >
           {user.email[0]}
         </span>
@@ -28,12 +28,12 @@ export default function MorePage() {
         </div>
       </div>
       <InstallCard />
-      <ul className="glass divide-y divide-line overflow-hidden rounded-2xl">
+      <ul className="surface divide-y divide-line overflow-hidden rounded-2xl">
         {pages.map(([path, label, Icon]) => (
           <li key={path}>
             <Link
               to={path}
-              className="flex min-h-14 items-center gap-4 px-5 -outline-offset-2 transition-colors hover:bg-white active:bg-primary/10"
+              className="flex min-h-14 items-center gap-4 px-5 -outline-offset-2 transition-colors hover:bg-primary-soft active:bg-primary-soft"
             >
               <Icon
                 aria-hidden="true"

@@ -41,17 +41,17 @@ export default function FormPanel({ title, inlineClass, onClose, children }) {
       onClose={() => !dialogRef.current.open && onClose()}
       className={`form-panel ${inlineClass}`}
     >
-      <div className="sticky top-0 z-10 border-b border-line bg-white pt-[env(safe-area-inset-top)] lg:hidden">
+      <div className="on-dark sticky top-0 z-10 bg-navy pt-[env(safe-area-inset-top)] lg:hidden">
         <div className="flex h-14 items-center gap-1 px-4">
           <button
             type="button"
             aria-label={t('Close')}
             onClick={onClose}
-            className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-primary active:bg-primary/10"
+            className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full active:bg-white/20"
           >
             <X aria-hidden="true" className="size-6" strokeWidth={1.75} />
           </button>
-          <p aria-hidden="true" className="truncate text-lg font-semibold">
+          <p aria-hidden="true" className="truncate font-display text-lg font-bold">
             {title}
           </p>
         </div>
