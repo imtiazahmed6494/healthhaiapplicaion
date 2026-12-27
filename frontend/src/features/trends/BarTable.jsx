@@ -8,7 +8,7 @@ export default function BarTable({ caption, labelHeading, countHeading, rows }) 
   const highest = Math.max(1, ...rows.map((row) => row.count))
   return (
     <table className="w-full">
-      <caption className="mb-4 text-left text-lg font-semibold sm:text-xl">{caption}</caption>
+      <caption className="mb-4 text-left font-display text-xl font-bold tracking-tight text-navy">{caption}</caption>
       <thead className="sr-only">
         <tr>
           <th scope="col">{labelHeading}</th>
@@ -29,11 +29,11 @@ export default function BarTable({ caption, labelHeading, countHeading, rows }) 
                 {row.count > 0 && (
                   <div
                     aria-hidden="true"
-                    className="h-5 rounded-r-md bg-linear-to-r from-primary to-[#2b8fa6]"
+                    className="h-5 rounded-r-sm bg-primary"
                     style={{ width: `${(row.count / highest) * 85}%` }}
                   />
                 )}
-                <span className={`tabular-nums ${row.count === 0 ? 'pl-2 text-muted' : ''}`}>
+                <span className={`font-mono text-sm font-medium ${row.count === 0 ? 'pl-2 text-muted' : ''}`}>
                   {formatNumber(row.count)}
                 </span>
               </div>

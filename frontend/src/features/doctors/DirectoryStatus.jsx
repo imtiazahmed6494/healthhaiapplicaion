@@ -9,7 +9,7 @@ const LABELS = {
 
 export default function DirectoryStatus({ status }) {
   const tone =
-    status === 'verified' ? 'bg-primary-soft text-primary-dark' : 'bg-amber-100 text-amber-950'
+    status === 'verified' ? 'bg-leaf-soft text-leaf-dark' : 'bg-amber-100 text-amber-950'
   const Icon = status === 'verified' ? BadgeCheck : Info
   return (
     <div className={`inline-flex gap-2 rounded-lg px-2.5 py-1 text-sm font-medium ${tone}`}>

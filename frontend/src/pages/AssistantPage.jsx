@@ -18,7 +18,7 @@ const EXAMPLES = [
   msg('Record a headache I had yesterday'),
 ]
 const LINK =
-  'inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-medium text-primary hover:bg-white/80'
+  'inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-medium text-primary hover:bg-primary-soft'
 
 export default function AssistantPage() {
   const { conversationId } = useParams()
@@ -121,7 +121,7 @@ export default function AssistantPage() {
 function Welcome({ memory, onPick }) {
   return (
     <div className="card">
-      <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+      <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary">
         <MessageCircle aria-hidden="true" className="size-6" strokeWidth={1.75} />
       </span>
       <h2 className="mt-4 text-xl font-semibold">{t('Ask a general health question')}</h2>

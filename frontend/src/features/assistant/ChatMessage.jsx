@@ -26,7 +26,7 @@ export default function ChatMessage({ message }) {
   const searchedSources = message.tools_used.includes('search_medical_knowledge')
   return (
     <div className="max-w-[92%] space-y-3">
-      <div className="glass rounded-2xl rounded-bl-md px-4 py-3 break-words whitespace-pre-wrap">
+      <div className="surface rounded-2xl rounded-bl-md px-4 py-3 break-words whitespace-pre-wrap">
         <span className="sr-only">{t('Assistant:')} </span>
         {message.content}
       </div>

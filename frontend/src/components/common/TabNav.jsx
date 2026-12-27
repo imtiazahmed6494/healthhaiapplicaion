@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router'
 
 const tabClass = ({ isActive }) =>
   `flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 font-medium transition-colors ${
-    isActive ? 'bg-primary text-white' : 'text-muted hover:bg-white/80 hover:text-ink'
+    isActive ? 'bg-navy text-white' : 'text-muted hover:bg-primary-soft hover:text-ink'
   }`
 
 /** Links between sibling pages, in one row that scrolls sideways on phones. `tabs` is a list of { to, label, icon, end }. */
@@ -21,7 +21,7 @@ export default function TabNav({ label, tabs }) {
     <nav
       ref={navRef}
       aria-label={label}
-      className="glass relative mb-6 flex gap-1 overflow-x-auto rounded-2xl p-1.5 [scrollbar-width:none] lg:mb-8 lg:flex-wrap"
+      className="surface relative mb-6 flex gap-1 overflow-x-auto rounded-2xl p-1.5 [scrollbar-width:none] lg:mb-8 lg:flex-wrap"
     >
       {tabs.map(({ to, label: text, icon: Icon, end }) => (
         <NavLink key={to} to={to} end={end} className={tabClass}>

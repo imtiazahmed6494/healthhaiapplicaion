@@ -21,7 +21,7 @@ function DoctorDetails({ doctor }) {
   ].filter(([, value]) => value)
   return (
     <div className="card max-w-3xl">
-      <h1 className="mb-3 text-2xl font-semibold tracking-tight break-words sm:text-3xl">
+      <h1 className="mb-3 text-3xl font-bold tracking-tight break-words sm:text-4xl">
         {directoryText(doctor.name)}
       </h1>
       <DirectoryStatus status={doctor.verification_status} />

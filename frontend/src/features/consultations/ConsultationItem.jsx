@@ -33,7 +33,7 @@ export default function ConsultationItem({ consultation, onChange }) {
           className={`mb-2 w-fit rounded-lg px-2.5 py-1 text-sm font-medium ${
             CANCELLABLE.includes(requestStatus)
               ? 'bg-primary-soft text-primary-dark'
-              : 'bg-slate-200/70 text-ink'
+              : 'bg-line/60 text-ink'
           }`}
         >
           {t(STATUSES[requestStatus])}

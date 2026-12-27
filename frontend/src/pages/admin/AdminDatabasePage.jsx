@@ -13,9 +13,9 @@ export default function AdminDatabasePage() {
             <li key={table.name}>
               <Link
                 to={`/admin-dashboard/database/${table.name}`}
-                className="glass flex h-full items-center gap-4 rounded-2xl p-4 transition-colors hover:bg-white"
+                className="surface flex h-full items-center gap-4 rounded-2xl p-4 transition-colors hover:border-primary"
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
                   <Database aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
                 </span>
                 {/* The spaces separate the parts for screen readers. */}

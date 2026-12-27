@@ -15,8 +15,8 @@ import LanguageSwitch from '../common/LanguageSwitch.jsx'
 const navClass = ({ isActive }) =>
   `flex min-h-11 items-center gap-3 rounded-xl px-3 transition-colors ${
     isActive
-      ? 'bg-primary font-medium text-white shadow-sm'
-      : 'text-muted hover:bg-white/80 hover:text-ink'
+      ? 'bg-white font-semibold text-navy'
+      : 'text-white/85 hover:bg-white/10 hover:text-white'
   }`
 
 export default function AppLayout() {
@@ -44,10 +44,10 @@ export default function AppLayout() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
       <MobileTopBar screen={screen} />
-      <header className="sticky top-0 z-10 hidden h-dvh p-4 pr-0 lg:block">
-        <div className="glass glass-blur flex h-full flex-col overflow-y-auto rounded-2xl p-4">
-          <Link to="/dashboard" className="mb-6 min-w-0 rounded-xl">
-            <Brand />
+      <header className="on-dark sticky top-0 z-10 hidden h-dvh bg-navy lg:block">
+        <div className="flex h-full flex-col overflow-y-auto px-4 py-6">
+          <Link to="/dashboard" className="mb-8 min-w-0 rounded-xl px-1">
+            <Brand onDark />
           </Link>
           <div className="flex flex-1 flex-col gap-4">
             <nav aria-label={t('Main')} className="grid gap-1">
@@ -58,27 +58,27 @@ export default function AppLayout() {
                 </NavLink>
               ))}
             </nav>
-            <div className="mt-auto space-y-3 border-t border-line pt-4">
+            <div className="mt-auto space-y-3 border-t border-white/20 pt-4">
               <div className="flex items-center gap-3 px-1">
                 <span
                   aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 font-semibold text-primary-dark uppercase"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-mint font-bold text-navy uppercase"
                 >
                   {user.email[0]}
                 </span>
-                <span className="min-w-0 truncate text-sm text-muted" title={user.email}>
+                <span className="min-w-0 truncate text-sm text-white/85" title={user.email}>
                   {user.email}
                 </span>
               </div>
               <LanguageSwitch className="w-full" />
-              <Button variant="secondary" icon={LogOut} onClick={handleLogout} className="w-full">
+              <Button variant="onDark" icon={LogOut} onClick={handleLogout} className="w-full">
                 {t('Log out')}
               </Button>
             </div>
           </div>
         </div>
       </header>
-      <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-col px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-col px-4 sm:px-6 lg:px-12">
         {failed && (
           <div className="mt-4 lg:mt-6">
             <ErrorMessage>
@@ -88,7 +88,7 @@ export default function AppLayout() {
             </ErrorMessage>
           </div>
         )}
-        <main key={screen.path} className="screen-enter w-full flex-1 py-5 lg:py-10">
+        <main key={screen.path} className="screen-enter w-full flex-1 py-5 lg:py-12">
           <Outlet context={{ onLogout: handleLogout }} />
         </main>
         <footer className="mt-4 flex gap-3 border-t border-line pt-6 pb-[calc(var(--tab-bar-space)+5rem)] text-muted lg:py-8">

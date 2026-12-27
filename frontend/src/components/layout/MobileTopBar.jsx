@@ -15,24 +15,24 @@ export default function MobileTopBar({ screen }) {
   }
 
   return (
-    <header className="glass-blur sticky top-0 z-10 border-b border-line bg-white/85 pt-[env(safe-area-inset-top)] select-none lg:hidden">
+    <header className="on-dark sticky top-0 z-10 bg-navy pt-[env(safe-area-inset-top)] select-none lg:hidden">
       <div className="flex h-14 items-center gap-1 px-4">
         {screen.nested && (
           <button
             type="button"
             aria-label={t('Back')}
             onClick={goBack}
-            className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-primary active:bg-primary/10"
+            className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full active:bg-white/20"
           >
             <ArrowLeft aria-hidden="true" className="size-6" strokeWidth={1.75} />
           </button>
         )}
         {screen.title ? (
-          <p aria-hidden="true" className="truncate text-lg font-semibold">
+          <p aria-hidden="true" className="truncate font-display text-lg font-bold">
             {t(screen.title)}
           </p>
         ) : (
-          <Brand />
+          <Brand onDark />
         )}
         <LanguageSwitch className="-mr-3 ml-auto" />
       </div>

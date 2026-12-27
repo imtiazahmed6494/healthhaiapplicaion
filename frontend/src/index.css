@@ -1,30 +1,44 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/noto-sans-bengali';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/anek-bangla';
 
 /*
- * Design tokens. Every text color here keeps at least 4.5:1 contrast (WCAG AA)
- * on the page background, on glass and on the soft teal tint.
+ * Design tokens. Body text keeps at least 7:1 contrast on the page and on white. Links, labels
+ * and buttons keep at least 4.5:1. Red is only for emergencies, errors and deleting.
+ * The Latin fonts have no Bangla letters, so Bangla always falls through to Anek Bangla.
  */
 @theme {
   --font-sans:
-    'Inter Variable', 'Noto Sans Bengali Variable', 'Nirmala UI', system-ui, sans-serif;
+    'IBM Plex Sans Variable', 'Anek Bangla Variable', 'Nirmala UI', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Anek Bangla Variable', 'Nirmala UI', sans-serif;
+  /* Dates, times and counts, where 0 and O or 1 and l must not be mixed up. */
+  --font-mono: 'JetBrains Mono Variable', 'Anek Bangla Variable', 'Nirmala UI', monospace;
 
-  --color-canvas: #eef6fb;
-  --color-ink: #12303d;
-  --color-muted: #46596a;
-  --color-line: #cfdfe8; /* decoration only */
-  --color-control: #5f7889; /* input borders need 3:1 */
-  --color-primary: #0f6e84;
-  --color-primary-dark: #0a5366;
-  --color-primary-soft: #dceff4;
+  --color-canvas: #f3f7fc;
+  --color-ink: #0b2239;
+  --color-muted: #3d5166;
+  --color-line: #cddceb; /* decoration only */
+  --color-control: #5c7690; /* input borders need 3:1 */
+  --color-navy: #003366;
+  --color-primary: #0066cc;
+  --color-primary-dark: #004c99;
+  --color-primary-soft: #e1eefb;
+  --color-leaf: #00a86b; /* shapes only, too light for text on white */
+  --color-leaf-dark: #00633f;
+  --color-leaf-soft: #dcf5e9;
+  --color-mint: #7debbe; /* the thread and focus ring on navy and blue */
 
-  --shadow-glass:
-    0 0 0 1px rgb(15 110 132 / 0.07), 0 1px 2px rgb(18 48 61 / 0.05),
-    0 14px 34px -14px rgb(15 80 100 / 0.22);
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+
+  --shadow-card: 0 1px 2px rgb(0 51 102 / 0.06), 0 8px 20px -12px rgb(0 51 102 / 0.2);
 }
 
 :root {
+  --focus: var(--color-primary);
   --tab-bar-height: 4rem;
   /* What the phone tab bar covers, including the iPhone home indicator. */
   --tab-bar-space: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
@@ -51,61 +65,66 @@
     @apply bg-canvas text-ink antialiased;
   }
 
-  /* Soft light behind the glass. A fixed layer scrolls smoothly on phones. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(40rem 32rem at 8% 0%, #cfe9f4 0%, transparent 70%),
-      radial-gradient(44rem 36rem at 100% 30%, #d3ecf0 0%, transparent 70%),
-      radial-gradient(40rem 32rem at 30% 100%, #dbeafa 0%, transparent 70%),
-      linear-gradient(#f5fafd, #eaf4fa);
+  h1,
+  h2 {
+    @apply font-display text-navy;
   }
 
   /* One arrow for every menu, in place of each browser's own. */
   select {
     appearance: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346596a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d5166' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
       no-repeat right 0.75rem center / 1.25rem;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
   }
+}
+
+/* A white sheet on the page. */
+@utility surface {
+  @apply border border-line bg-white shadow-card;
+}
+
+/* Navy and blue areas: white text and a focus ring that shows up there. */
+@utility on-dark {
+  --focus: var(--color-mint);
+  color: white;
 }
 
 /*
- * A frosted white surface. It has no live blur, which is slow on modest computers and
- * looks the same over the smooth page background. Add `glass-blur` where content scrolls behind.
+ * The running stitch of a nakshi kantha quilt, the app's own mark. It joins things that belong
+ * together. The color is the current text color.
  */
-@utility glass {
-  border: 1px solid rgb(255 255 255 / 0.9);
-  background-color: rgb(255 255 255 / 0.72);
-  box-shadow: var(--shadow-glass);
+@utility stitch-y {
+  width: 2px;
+  background: repeating-linear-gradient(currentcolor 0 7px, transparent 7px 12px);
+}
 
-  @media (prefers-reduced-transparency: reduce) {
-    background-color: white;
+/* One quiet entrance for the first screenful. Set `animation-delay` on later parts. */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 360ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 }
 
-@utility glass-blur {
-  backdrop-filter: blur(14px);
-
-  @media (prefers-reduced-transparency: reduce) {
-    backdrop-filter: none;
+/* Sews a stitched line from left to right. */
+@utility sew {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sew 900ms 200ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
   }
 }
 
-/* A glass card with the standard corners and padding. */
+/* A card with the standard corners and padding. */
 @utility card {
-  @apply glass rounded-2xl p-5 sm:p-7;
+  @apply surface rounded-2xl p-5 sm:p-7;
 }
 
-/* A glass card holding divided rows. It disappears while the list is empty. */
+/* A card holding divided rows. It disappears while the list is empty. */
 @utility card-list {
-  @apply glass divide-y divide-line rounded-2xl px-5 empty:hidden sm:px-7;
+  @apply surface divide-y divide-line rounded-2xl px-5 empty:hidden sm:px-7;
 }
 
 @utility text-link {
@@ -139,5 +158,21 @@
 @keyframes screen-enter {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+
+@keyframes sew {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }

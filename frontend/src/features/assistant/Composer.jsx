@@ -24,7 +24,7 @@ export default function Composer({ text, onChange, onSend, busy, inputRef, recor
   return (
     <form
       onSubmit={submit}
-      className="sticky bottom-[calc(var(--tab-bar-space)+0.5rem)] z-5 mt-6 rounded-2xl border border-line bg-white/95 p-2 shadow-glass lg:bottom-4"
+      className="sticky bottom-[calc(var(--tab-bar-space)+0.5rem)] z-5 mt-6 rounded-2xl border border-line bg-white p-2 shadow-card lg:bottom-4"
     >
       <div className="flex items-end gap-2">
         <textarea

@@ -36,7 +36,7 @@ export default function TodaysReminders() {
           <ul className="space-y-3">
             {data.results.map((reminder) => (
               <li key={reminder.id} className="flex gap-4">
-                <time className="font-semibold text-primary tabular-nums">
+                <time className="font-mono font-semibold text-primary">
                   {localDigits(reminder.time_of_day)}
                 </time>
                 <span className="min-w-0 break-words">{reminder.title}</span>

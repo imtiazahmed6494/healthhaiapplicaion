@@ -27,7 +27,7 @@ export default function SymptomFields({ symptoms, onChange, error }) {
           key={symptom.key}
           role="group"
           aria-label={t('Symptom {number}', { number: index + 1 })}
-          className="grid items-end gap-4 rounded-xl border border-line bg-white/50 p-4 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto]"
+          className="grid items-end gap-4 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto]"
         >
           {SYMPTOM_FIELDS.map(({ name, ...field }) => (
             <TextField

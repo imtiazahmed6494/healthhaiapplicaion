@@ -29,7 +29,7 @@ export default function DoctorResults({ search, specialty, city }) {
       <ul className="mt-4 grid gap-4 xl:grid-cols-2">
         {list.items.map((doctor) => (
           <li key={doctor.id} className="card flex gap-4 sm:p-6">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
               <Stethoscope aria-hidden="true" className="size-5.5" strokeWidth={1.75} />
             </span>
             <div className="min-w-0 break-words">

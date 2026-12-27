@@ -71,7 +71,7 @@ function Choice({ loaded }) {
             <li key={name}>
               <Link
                 to={`/health-records/${name}`}
-                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-white/70 px-4 hover:border-primary"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 hover:border-primary"
               >
                 <span className="font-medium text-primary">{t(label)}</span>
                 <span className="text-muted">{formatNumber(state.records[name])}</span>
