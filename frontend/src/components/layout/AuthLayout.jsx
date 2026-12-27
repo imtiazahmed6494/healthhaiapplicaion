@@ -1,6 +1,5 @@
 import { Outlet } from 'react-router'
 import { Bell, ClipboardList, Stethoscope } from '../common/icons.js'
-import SafetyNotice from '../common/SafetyNotice.jsx'
 import { Heartbeat, HealthPattern, LotusHeart } from './auth-art.jsx'
 import Brand from './Brand.jsx'
 import { msg, t } from '../../i18n/index.js'
@@ -23,7 +22,7 @@ export default function AuthLayout() {
           <LanguageSwitch />
         </div>
         <Heartbeat className="-mx-6 h-16 text-mint sm:-mx-10 lg:hidden" />
-        <div className="relative hidden lg:block">
+        <div className="relative my-auto hidden lg:block">
           <p lang="bn" className="rise font-display text-7xl leading-tight font-bold xl:text-8xl">
             স্বাস্থ্যবন্ধু
           </p>
@@ -40,7 +39,6 @@ export default function AuthLayout() {
             ))}
           </ul>
         </div>
-        <SafetyNotice className="relative hidden max-w-md text-white/85 lg:block" />
       </header>
       <main className="relative -mt-12 flex flex-col items-center px-4 pb-8 sm:px-10 lg:mt-0 lg:justify-center lg:py-12">
         <HealthPattern className="text-primary/10 max-lg:hidden" />
@@ -48,7 +46,6 @@ export default function AuthLayout() {
           <div className="card sm:p-10">
             <Outlet />
           </div>
-          <SafetyNotice className="mt-8 px-2 text-muted lg:hidden" />
         </div>
       </main>
     </div>

@@ -1,10 +1,9 @@
 import { useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
-import { LogOut, ShieldCheck } from '../common/icons.js'
+import { LogOut } from '../common/icons.js'
 import { useAuth } from '../../context/auth-context.js'
 import Button from '../common/Button.jsx'
 import ErrorMessage from '../common/ErrorMessage.jsx'
-import SafetyNotice from '../common/SafetyNotice.jsx'
 import Brand from './Brand.jsx'
 import MobileTabBar from './MobileTabBar.jsx'
 import MobileTopBar from './MobileTopBar.jsx'
@@ -88,17 +87,12 @@ export default function AppLayout() {
             </ErrorMessage>
           </div>
         )}
-        <main key={screen.path} className="screen-enter w-full flex-1 py-5 lg:py-12">
+        <main
+          key={screen.path}
+          className="screen-enter w-full flex-1 pt-5 pb-[calc(var(--tab-bar-space)+5rem)] lg:py-12"
+        >
           <Outlet context={{ onLogout: handleLogout }} />
         </main>
-        <footer className="mt-4 flex gap-3 border-t border-line pt-6 pb-[calc(var(--tab-bar-space)+5rem)] text-muted lg:py-8">
-          <ShieldCheck
-            aria-hidden="true"
-            className="size-5 shrink-0 text-primary"
-            strokeWidth={1.75}
-          />
-          <SafetyNotice className="max-w-2xl" />
-        </footer>
       </div>
       <MobileTabBar activeTab={screen.tab} />
     </div>
