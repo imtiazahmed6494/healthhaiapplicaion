@@ -148,6 +148,64 @@
   }
 }
 
+/*
+ * The moving parts of the login pages: one heartbeat every 2.4 seconds. They rest while a form
+ * field has focus, so that nothing moves next to someone who is typing.
+ */
+@utility heartbeat-light {
+  mask: linear-gradient(90deg, transparent, black 70%, transparent) no-repeat -60% 0 / 40% 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: heartbeat-light 4.8s linear infinite;
+  }
+}
+
+@utility heart-beat {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: heart-beat 2.4s ease-in-out infinite;
+  }
+}
+
+@utility lotus-turn {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lotus-turn 120s linear infinite;
+  }
+}
+
+.auth-page:has(main input:not([type='radio']):focus)
+  :is(.heartbeat-light, .heart-beat, .lotus-turn) {
+  animation-play-state: paused;
+}
+
+@keyframes heartbeat-light {
+  to {
+    mask-position: 160% 0;
+  }
+}
+
+@keyframes heart-beat {
+  0%,
+  36%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.18);
+  }
+  18% {
+    transform: scale(1.04);
+  }
+  26% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes lotus-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 @keyframes panel-enter {
   from {
     transform: translateY(2rem);
