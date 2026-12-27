@@ -52,10 +52,8 @@ export default {
   'Choose {limit} or earlier.': '{limit} বা তার আগের তারিখ বেছে নিন।',
   'Choose {limit} or later.': '{limit} বা তার পরের তারিখ বেছে নিন।',
 
-  // Name, notices and navigation
+  // Name and navigation
   'SwasthoBondhu AI': 'স্বাস্থ্যবন্ধু AI',
-  'SwasthoBondhu AI is a student project, not a medical service. It does not diagnose conditions or prescribe treatment. In an emergency, contact your local emergency service.':
-    'স্বাস্থ্যবন্ধু AI একটি শিক্ষার্থী প্রকল্প, চিকিৎসা সেবা নয়। এটি রোগ নির্ণয় করে না, চিকিৎসা বা ওষুধও দেয় না। জরুরি অবস্থায় আপনার এলাকার জরুরি সেবায় যোগাযোগ করুন।',
   'Conditions, medicines and reports together': 'রোগ, ওষুধ ও রিপোর্ট এক জায়গায়',
   'Reminders for each day': 'প্রতিদিনের রিমাইন্ডার',
   'A doctor directory you can search': 'ডাক্তার খোঁজার তালিকা',
